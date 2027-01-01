@@ -1,0 +1,2423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mulai OS — Nana's 2027 Productivity Command Center</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,400&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    /* =====================================================================
+       DESIGN TOKENS: PARCHMENT LIGHT & MIDNIGHT STUDY DARK
+       ===================================================================== */
+    :root {
+      --bg: #F6F3EC;
+      --card: #FFFFFF;
+      --surface: #ECE7DC;
+      --border: #DED8CA;
+      --text: #23221D;
+      --muted: #6A655A;
+      --primary: #B85C38;       /* Terracotta — Mulai Aja Dulu / ignition */
+      --primary-soft: rgba(184, 92, 56, 0.12);
+      --sage: #3E6B5C;          /* Growth / completed */
+      --sage-soft: rgba(62, 107, 92, 0.12);
+      --indigo: #485D7E;        /* UT / study */
+      --indigo-soft: rgba(72, 93, 126, 0.12);
+      --ochre: #B8832E;         /* Mandarin / creative */
+      --ochre-soft: rgba(184, 131, 46, 0.14);
+      --kraft: #EAD8BE;
+      --kraft-border: #CEB38E;
+      --kraft-text: #4F3A22;
+      --shadow: 0 8px 24px -10px rgba(35, 34, 29, 0.08);
+      --shadow-lg: 0 18px 44px -14px rgba(35, 34, 29, 0.14);
+      --font-serif: 'Fraunces', Georgia, 'Palatino Linotype', serif;
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+      --radius: 16px;
+      --radius-sm: 10px;
+    }
+
+    html[data-theme="dark"] {
+      --bg: #13151A;
+      --card: #1B1F27;
+      --surface: #232833;
+      --border: #2E3442;
+      --text: #ECE9E2;
+      --muted: #9A958A;
+      --primary: #DC8A63;
+      --primary-soft: rgba(220, 138, 99, 0.16);
+      --sage: #6DA892;
+      --sage-soft: rgba(109, 168, 146, 0.16);
+      --indigo: #7B95BD;
+      --indigo-soft: rgba(123, 149, 189, 0.16);
+      --ochre: #DCB05C;
+      --ochre-soft: rgba(220, 176, 92, 0.16);
+      --kraft: #332B21;
+      --kraft-border: #594935;
+      --kraft-text: #EAD5B7;
+      --shadow: 0 8px 24px -10px rgba(0, 0, 0, 0.45);
+      --shadow-lg: 0 18px 48px -14px rgba(0, 0, 0, 0.65);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      line-height: 1.5;
+      transition: background-color 0.3s ease, color 0.3s ease;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    .serif { font-family: var(--font-serif); }
+    .mono { font-family: var(--font-mono); }
+
+    /* Tactile Pinned Kraft Note */
+    .kraft-pill {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 11px;
+      background: var(--kraft);
+      border: 1px solid var(--kraft-border);
+      color: var(--kraft-text);
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      transform: rotate(-1.5deg);
+      box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+    }
+    .kraft-pill::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--primary);
+      box-shadow: inset 0 1px 1px rgba(255,255,255,0.4);
+    }
+
+    /* Container & Layout */
+    .app-shell {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 18px 64px;
+    }
+
+    /* Sticky Top Command Bar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: color-mix(in srgb, var(--bg) 90%, transparent);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 10px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand-group { display: flex; align-items: center; gap: 12px; }
+    .brand-title { font-family: var(--font-serif); font-size: 20px; font-weight: 700; letter-spacing: -0.02em; }
+
+    .clock-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 12px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      box-shadow: var(--shadow);
+    }
+    .clock-time { font-family: var(--font-mono); font-size: 13px; font-weight: 600; color: var(--text); }
+    .clock-date { font-size: 11px; color: var(--muted); }
+    .phase-badge {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      border: 1px solid color-mix(in srgb, var(--primary) 30%, transparent);
+    }
+
+    .controls-group { display: flex; align-items: center; gap: 8px; position: relative; }
+
+    /* Segmented Control */
+    .segmented {
+      display: inline-flex;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 3px;
+    }
+    .segmented button {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .segmented button.active {
+      background: var(--card);
+      color: var(--text);
+      box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 7px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .btn:hover { border-color: var(--primary); color: var(--primary); }
+    .btn:active { transform: scale(0.97); }
+    .btn-primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #FFFFFF;
+    }
+    html[data-theme="dark"] .btn-primary { color: #13151A; }
+    .btn-primary:hover { filter: brightness(1.06); color: #FFFFFF; }
+    html[data-theme="dark"] .btn-primary:hover { color: #13151A; }
+    .btn-sage {
+      background: var(--sage);
+      border-color: var(--sage);
+      color: #FFFFFF;
+    }
+    html[data-theme="dark"] .btn-sage { color: #13151A; }
+    .btn-sm { padding: 4px 10px; font-size: 11px; }
+    .btn-ghost { background: transparent; border-color: transparent; color: var(--muted); }
+    .btn-ghost:hover { background: var(--surface); color: var(--text); border-color: transparent; }
+
+    /* Popover */
+    .popover {
+      position: absolute;
+      top: calc(100% + 8px);
+      right: 0;
+      width: 240px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      box-shadow: var(--shadow-lg);
+      padding: 12px;
+      display: none;
+      flex-direction: column;
+      gap: 8px;
+      z-index: 60;
+    }
+    .popover.open { display: flex; }
+
+    /* Navigation Tabs */
+    .nav-tabs {
+      display: flex;
+      gap: 6px;
+      padding: 16px 0 18px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .nav-tabs::-webkit-scrollbar { display: none; }
+    .tab-btn {
+      white-space: nowrap;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--muted);
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 8px 16px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .tab-btn:hover { background: var(--surface); color: var(--text); }
+    .tab-btn.active {
+      background: var(--card);
+      color: var(--text);
+      border-color: var(--border);
+      box-shadow: var(--shadow);
+    }
+
+    /* Cards & Grids */
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      transition: border-color 0.2s ease, opacity 0.25s ease;
+    }
+    .card-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .card-title { font-family: var(--font-serif); font-size: 20px; font-weight: 600; letter-spacing: -0.01em; }
+    .card-sub { font-size: 12px; color: var(--muted); }
+
+    .grid-today {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: 18px;
+      align-items: start;
+    }
+    .col-stack { display: flex; flex-direction: column; gap: 18px; }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    .grid-week { display: grid; grid-template-columns: repeat(7, minmax(150px, 1fr)); gap: 10px; overflow-x: auto; padding-bottom: 6px; }
+
+    /* Pills & Tags */
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+    }
+    .pill-ut { background: var(--indigo-soft); color: var(--indigo); border-color: color-mix(in srgb, var(--indigo) 30%, transparent); }
+    .pill-en { background: var(--sage-soft); color: var(--sage); border-color: color-mix(in srgb, var(--sage) 30%, transparent); }
+    .pill-zh { background: var(--ochre-soft); color: var(--ochre); border-color: color-mix(in srgb, var(--ochre) 35%, transparent); }
+    .pill-wr { background: var(--primary-soft); color: var(--primary); border-color: color-mix(in srgb, var(--primary) 30%, transparent); }
+    .pill-li { background: var(--surface); color: var(--muted); }
+
+    .chip-btn {
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .chip-btn:hover { border-color: var(--primary); }
+    .chip-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #FFFFFF;
+    }
+    html[data-theme="dark"] .chip-btn.active { color: #13151A; }
+
+    /* Inputs */
+    .input, .select, .textarea {
+      width: 100%;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 13px;
+      padding: 8px 11px;
+      outline: none;
+      transition: border-color 0.2s ease;
+    }
+    .input:focus, .select:focus, .textarea:focus { border-color: var(--primary); }
+    .textarea { resize: vertical; min-height: 62px; }
+
+    /* Range Slider */
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 6px;
+      background: var(--surface);
+      border-radius: 999px;
+      outline: none;
+      border: 1px solid var(--border);
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: var(--primary);
+      cursor: pointer;
+      border: 2px solid var(--card);
+      box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    }
+
+    /* Task Row */
+    .task-item {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding: 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      transition: opacity 0.25s ease, border-color 0.2s ease;
+    }
+    .task-item.dimmed { opacity: 0.36; }
+    .task-item.done { opacity: 0.65; }
+    .task-item.done .task-title-input { text-decoration: line-through; color: var(--muted); }
+    .task-row-top { display: flex; align-items: center; gap: 10px; }
+    .task-title-input {
+      flex: 1;
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 13.5px;
+      font-weight: 500;
+      padding: 3px 6px;
+      border-radius: 6px;
+    }
+    .task-title-input:focus { background: var(--card); border-color: var(--border); outline: none; }
+    .task-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding-left: 28px; }
+
+    /* Custom Checkbox */
+    .check-circle {
+      width: 19px;
+      height: 19px;
+      border-radius: 50%;
+      border: 2px solid var(--muted);
+      background: transparent;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      color: #FFFFFF;
+      font-size: 11px;
+      transition: all 0.2s ease;
+    }
+    .check-circle.checked {
+      background: var(--sage);
+      border-color: var(--sage);
+    }
+
+    /* Toggle Switch */
+    .switch-label { display: inline-flex; align-items: center; gap: 8px; font-size: 12px; color: var(--muted); cursor: pointer; user-select: none; }
+    .switch {
+      position: relative;
+      width: 36px;
+      height: 20px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      transition: background 0.2s ease;
+    }
+    .switch::after {
+      content: "";
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: var(--muted);
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+    .switch.on { background: var(--sage-soft); border-color: var(--sage); }
+    .switch.on::after { transform: translateX(16px); background: var(--sage); }
+
+    /* Daily Anchor Pills */
+    .anchor-pill {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      width: 100%;
+      text-align: left;
+      padding: 9px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 12.5px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .anchor-pill.checked {
+      background: var(--sage-soft);
+      border-color: var(--sage);
+      color: var(--sage);
+      font-weight: 600;
+    }
+
+    /* Week Planner Day Column */
+    .day-col {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      min-height: 210px;
+    }
+    .day-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 700;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border);
+    }
+    .block-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--primary);
+      border-radius: 8px;
+      padding: 8px;
+      font-size: 11.5px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .block-card.done { opacity: 0.58; text-decoration: line-through; }
+
+    /* Module Dots (UT S1) */
+    .mod-dot {
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--muted);
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .mod-dot.done {
+      background: var(--indigo);
+      border-color: var(--indigo);
+      color: #FFFFFF;
+    }
+
+    /* Habit Matrix Dot */
+    .habit-dot {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: 1.5px solid var(--border);
+      background: var(--bg);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .habit-dot.done {
+      background: var(--sage);
+      border-color: var(--sage);
+    }
+
+    /* Tab Panels */
+    .tab-panel { display: none; animation: fadeIn 0.25s ease; }
+    .tab-panel.active { display: block; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Builder Mode Overlay */
+    #builder-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      background: var(--bg);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      overflow-y: auto;
+    }
+    #builder-overlay.active { display: flex; }
+    .builder-card {
+      width: 100%;
+      max-width: 560px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 28px;
+      box-shadow: var(--shadow-lg);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+      text-align: center;
+    }
+
+    /* Toast */
+    #toast {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--text);
+      color: var(--bg);
+      padding: 9px 18px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 120;
+      box-shadow: var(--shadow-lg);
+    }
+    #toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    /* Modal (Add Block) */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      background: rgba(19, 21, 26, 0.55);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-box {
+      width: 100%;
+      max-width: 400px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 20px;
+      box-shadow: var(--shadow-lg);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    /* Responsive */
+    @media (max-width: 960px) {
+      .grid-today { grid-template-columns: 1fr; }
+      .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 640px) {
+      .grid-2, .grid-3 { grid-template-columns: 1fr; }
+      .topbar-inner { padding: 10px 12px; }
+      .clock-group { order: 3; width: 100%; justify-content: center; }
+      .card { padding: 16px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- =====================================================================
+       TOP COMMAND BAR
+       ===================================================================== -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-group">
+        <span class="kraft-pill">Mulai Aja Dulu!!!</span>
+        <span class="brand-title">Mulai OS</span>
+      </div>
+
+      <div class="clock-group" aria-live="polite">
+        <span id="wit-time" class="clock-time">00:00:00</span>
+        <span id="wit-date" class="clock-date">Sat, 2 Jan 2027 · WIT</span>
+        <span id="wit-phase" class="phase-badge">Night Wind-Down / Rest</span>
+      </div>
+
+      <div class="controls-group">
+        <div class="segmented" role="group" aria-label="Workspace Mode">
+          <button id="mode-architect-btn" class="active" type="button">Architect</button>
+          <button id="mode-builder-btn" type="button">Builder</button>
+        </div>
+
+        <button id="theme-btn" class="btn" type="button" title="Toggle Parchment / Midnight theme">
+          <span id="theme-icon">🌙</span>
+          <span id="theme-text">Midnight</span>
+        </button>
+
+        <button id="data-btn" class="btn" type="button" title="Data & Persistence">Data ▾</button>
+
+        <div id="data-popover" class="popover">
+          <div style="font-size: 11px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em;">Local Storage · mulai_os_2027_v1</div>
+          <button id="export-json-btn" class="btn btn-sm" type="button">Export JSON Backup</button>
+          <button id="import-json-btn" class="btn btn-sm" type="button">Import JSON Backup</button>
+          <input id="import-file-input" type="file" accept="application/json" style="display:none;" />
+          <hr style="border:none; border-top:1px solid var(--border);" />
+          <button id="reset-state-btn" class="btn btn-sm" style="color: var(--primary);" type="button">Reset to Starter State</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- =====================================================================
+       ARCHITECT MODE: 5-TAB COMMAND CENTER
+       ===================================================================== -->
+  <div id="architect-shell" class="app-shell">
+    <nav class="nav-tabs" aria-label="Primary sections">
+      <button class="tab-btn active" data-tab="today" type="button">Today · Cockpit</button>
+      <button class="tab-btn" data-tab="week" type="button">Week · Blocks &amp; Habits</button>
+      <button class="tab-btn" data-tab="projects" type="button">Projects · 2027 Roadmap</button>
+      <button class="tab-btn" data-tab="lifemap" type="button">Life Map · 6 Domains</button>
+      <button class="tab-btn" data-tab="os" type="button">OS &amp; Review</button>
+    </nav>
+
+    <!-- =================================================================
+         TAB 1: TODAY (FOCUS COCKPIT)
+         ================================================================= -->
+    <section id="tab-today" class="tab-panel active">
+      <div class="grid-today">
+        <!-- Left/Main Column -->
+        <div class="col-stack">
+          <!-- a) Inertia Breaker -->
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Inertia Breaker</h2>
+                <p class="card-sub">Stuck at zero velocity? Name the friction and trigger a 5-minute ignition.</p>
+              </div>
+              <span class="pill pill-wr">Zero Force → 5m Ignition</span>
+            </div>
+
+            <div id="friction-chips" style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
+              <button type="button" class="chip-btn active" data-friction="Too big / vague">Too big / vague</button>
+              <button type="button" class="chip-btn" data-friction="Perfectionism">Perfectionism</button>
+              <button type="button" class="chip-btn" data-friction="Overthinking loop">Overthinking loop</button>
+              <button type="button" class="chip-btn" data-friction="Low energy">Low energy</button>
+            </div>
+
+            <div id="friction-reframe" style="padding:12px 14px; border-radius:12px; background:var(--surface); border-left:3px solid var(--primary); font-size:13px; margin-bottom:12px;">
+              Shrink it to a 2-minute physical first step: open the doc and type the heading.
+            </div>
+
+            <div style="display:flex; flex-wrap:wrap; gap:8px;">
+              <input id="micro-step-input" class="input" style="flex:1; min-width:200px;" placeholder="Tiny concrete first step..." />
+              <button id="start-ignition-btn" class="btn btn-primary" type="button">Start 5-Min Ignition</button>
+            </div>
+          </div>
+
+          <!-- b) Rule of 3 — Two-Pass Anchoring -->
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Rule of 3 — Two-Pass Anchoring</h2>
+                <p class="card-sub">Three intentional anchors per day. Pass 1 ships the ugly draft.</p>
+              </div>
+              <label class="switch-label" id="floor-mode-toggle">
+                <span>Low-Energy Floor Mode</span>
+                <span class="switch" id="floor-mode-switch"></span>
+              </label>
+            </div>
+
+            <div id="rule3-list" style="display:flex; flex-direction:column; gap:10px;"></div>
+          </div>
+
+          <!-- c) Compact Focus Timer -->
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Focus Timer</h2>
+                <p class="card-sub">Synced live with Builder Mode. Pure Web Audio chime &amp; soft brown noise.</p>
+              </div>
+              <button id="jump-builder-btn" class="btn btn-sm" type="button">Open Builder Mode ↗</button>
+            </div>
+
+            <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:16px;">
+              <div style="display:flex; align-items:center; gap:16px;">
+                <span id="compact-timer-display" class="mono" style="font-size:32px; font-weight:700; letter-spacing:-0.02em;">25:00</span>
+                <div style="display:flex; flex-wrap:wrap; gap:6px;">
+                  <button class="btn btn-sm timer-preset" data-mins="5" type="button">5m</button>
+                  <button class="btn btn-sm timer-preset" data-mins="25" type="button">25m</button>
+                  <button class="btn btn-sm timer-preset" data-mins="45" type="button">45m</button>
+                  <input id="compact-custom-mins" type="number" min="1" max="180" value="15" class="input" style="width:62px; padding:4px 7px; font-size:11px;" title="Custom minutes" />
+                  <button id="compact-set-custom" class="btn btn-sm" type="button">Set</button>
+                </div>
+              </div>
+              <div style="display:flex; gap:8px;">
+                <button id="compact-start-btn" class="btn btn-primary" type="button">Start</button>
+                <button id="compact-reset-btn" class="btn" type="button">Reset</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column -->
+        <div class="col-stack">
+          <!-- a) Circadian Energy Curve SVG -->
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Circadian Energy Curve</h2>
+                <p class="card-sub">24-hour WIT rhythm. Hover or tap any band for guidance.</p>
+              </div>
+              <span class="mono" style="font-size:11px; color:var(--muted);">UTC+9</span>
+            </div>
+            <svg id="circadian-svg" viewBox="0 0 420 185" style="width:100%; height:auto; display:block;"></svg>
+            <div id="circadian-tip" style="margin-top:8px; padding:8px 12px; border-radius:10px; background:var(--surface); font-size:12px; color:var(--muted);">
+              Peak Focus Band (19:00–00:00 WIT): protect this window for single-task deep work.
+            </div>
+          </div>
+
+          <!-- b) Daily Anchors -->
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Daily Anchors</h2>
+                <p class="card-sub">Light, movement, caffeine timing, and evening wind-down.</p>
+              </div>
+              <span id="anchors-count" class="pill pill-en">0 / 5</span>
+            </div>
+            <div id="daily-anchors-list" style="display:flex; flex-direction:column; gap:7px;"></div>
+          </div>
+
+          <!-- c) Brain Dump Parking Lot -->
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Brain Dump Parking Lot</h2>
+                <p class="card-sub">Park stray thoughts so single-tasking stays unbroken.</p>
+              </div>
+            </div>
+
+            <div style="display:flex; flex-direction:column; gap:8px; margin-bottom:12px;">
+              <input id="dump-input" class="input" placeholder="Drop an idea, question, friction, or link..." />
+              <div style="display:flex; gap:8px;">
+                <select id="dump-category" class="select" style="flex:1;">
+                  <option value="Idea">Idea</option>
+                  <option value="Question">Question</option>
+                  <option value="Friction">Friction</option>
+                  <option value="To Research">To Research</option>
+                </select>
+                <button id="dump-add-btn" class="btn btn-primary" type="button">Park It</button>
+              </div>
+            </div>
+
+            <div id="dump-list" style="display:flex; flex-direction:column; gap:8px; max-height:240px; overflow-y:auto;"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         TAB 2: WEEK (TIME BLOCKS & HABITS)
+         ================================================================= -->
+    <section id="tab-week" class="tab-panel">
+      <div class="card" style="margin-bottom:18px;">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Weekly Time-Block Budget</h2>
+            <p class="card-sub">Balanced core target (12–15 hrs/wk), adjustable for cyclical sprints.</p>
+          </div>
+          <span class="pill pill-zh">Phase 1 (Dec 2026 – May 2027): Foundational skills only — teaching methods intentionally paused.</span>
+        </div>
+
+        <div class="grid-2" style="align-items:center;">
+          <div>
+            <div style="display:flex; justify-content:space-between; font-size:13px; margin-bottom:6px;">
+              <span style="color:var(--muted);">Weekly Target Hours</span>
+              <span id="week-target-label" class="mono" style="font-weight:700; color:var(--primary);">14 hrs / week</span>
+            </div>
+            <input id="week-target-slider" type="range" min="6" max="22" step="1" value="14" />
+            <div style="display:flex; gap:14px; margin-top:14px; flex-wrap:wrap; font-size:12px;">
+              <span>Planned: <strong id="week-planned-hrs" class="mono">0.0h</strong></span>
+              <span>Completed: <strong id="week-done-hrs" class="mono" style="color:var(--sage);">0.0h</strong></span>
+              <span>Completion: <strong id="week-done-pct" class="mono">0%</strong></span>
+            </div>
+          </div>
+          <div id="week-charts-container" style="display:flex; align-items:center; gap:16px; flex-wrap:wrap;"></div>
+        </div>
+      </div>
+
+      <!-- Mon-Sun Grid -->
+      <div class="card" style="margin-bottom:18px;">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Mon–Sun Thematic Block Planner</h2>
+            <p class="card-sub">Click any block to toggle done, or add a new block to any day.</p>
+          </div>
+        </div>
+        <div id="week-grid" class="grid-week"></div>
+      </div>
+
+      <!-- Forgiving Weekly Habits Matrix -->
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Forgiving Weekly Habits Matrix</h2>
+            <p class="card-sub">Rolling ratios over harsh broken streaks — consistency without guilt.</p>
+          </div>
+          <span id="habits-overall-pill" class="pill pill-en">0% Weekly Ratio</span>
+        </div>
+        <div style="overflow-x:auto;">
+          <table style="width:100%; border-collapse:collapse; min-width:560px; font-size:12.5px;">
+            <thead>
+              <tr style="border-bottom:1px solid var(--border); color:var(--muted);">
+                <th style="text-align:left; padding:8px;">Habit</th>
+                <th style="padding:8px;">Mon</th><th style="padding:8px;">Tue</th><th style="padding:8px;">Wed</th>
+                <th style="padding:8px;">Thu</th><th style="padding:8px;">Fri</th><th style="padding:8px;">Sat</th><th style="padding:8px;">Sun</th>
+                <th style="text-align:right; padding:8px;">Rolling Ratio</th>
+              </tr>
+            </thead>
+            <tbody id="habits-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         TAB 3: PROJECTS (2027 ROADMAP)
+         ================================================================= -->
+    <section id="tab-projects" class="tab-panel">
+      <!-- Phase Switcher -->
+      <div class="card" style="margin-bottom:18px;">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">2027 Two-Phase Roadmap</h2>
+            <p class="card-sub">Deliberate sequencing protects foundational mastery before applied pedagogy.</p>
+          </div>
+          <div class="segmented">
+            <button id="phase1-btn" class="active" type="button">Phase 1 · Dec '26–May '27</button>
+            <button id="phase2-btn" type="button">Phase 2 · Jun–Nov '27</button>
+          </div>
+        </div>
+        <div id="phase-banner" style="padding:12px 14px; border-radius:12px; background:var(--surface); font-size:13px; color:var(--muted);"></div>
+      </div>
+
+      <!-- Phase 1 Content -->
+      <div id="phase1-section">
+        <!-- Section A: UT S1 -->
+        <div class="card" style="margin-bottom:18px;">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Universitas Terbuka — S1 Pendidikan Bahasa Inggris</h2>
+              <p class="card-sub">Semester 1 (17 SKS provisional) · Track modules M1–M9 and assignments.</p>
+            </div>
+            <span id="ut-overall-pct" class="pill pill-ut">0% Complete</span>
+          </div>
+          <div id="ut-progress-bar" style="height:8px; border-radius:999px; background:var(--surface); overflow:hidden; margin-bottom:16px;">
+            <div id="ut-progress-fill" style="height:100%; width:0%; background:var(--indigo); transition:width 0.3s ease;"></div>
+          </div>
+          <div id="ut-courses-grid" class="grid-3"></div>
+        </div>
+
+        <!-- Section B: Language Benchmarks -->
+        <div class="grid-2" style="margin-bottom:18px;">
+          <!-- English C1->C2 -->
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">English C1 → C2 Mastery</h2>
+                <p class="card-sub">British Council EnglishScore Core Skills &amp; Writing diagnostics.</p>
+              </div>
+              <span class="pill pill-en">Active Language 1/2</span>
+            </div>
+
+            <svg id="english-trend-svg" viewBox="0 0 380 140" style="width:100%; height:auto; margin-bottom:10px;"></svg>
+
+            <div style="display:flex; flex-wrap:wrap; gap:6px; margin-bottom:12px;">
+              <input id="new-score-date" class="input" style="flex:1; min-width:110px;" placeholder="e.g. Mar 2027" />
+              <input id="new-score-val" type="number" min="100" max="600" class="input" style="width:82px;" placeholder="Score" />
+              <input id="new-score-cefr" class="input" style="width:72px;" placeholder="C1/C2" />
+              <button id="add-score-btn" class="btn btn-sm btn-primary" type="button">+ Log</button>
+            </div>
+
+            <div style="font-size:12px; font-weight:600; margin:10px 0 6px;">EnglishScore Writing 370 (Dec 2026) Sub-scores</div>
+            <svg id="writing-bars-svg" viewBox="0 0 380 96" style="width:100%; height:auto; margin-bottom:10px;"></svg>
+
+            <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; padding:10px 12px; border-radius:10px; background:var(--surface); font-size:12px;">
+              <span><strong>ELSA Speak:</strong> <span id="elsa-val">66 / IELTS 6.0 eq. (Dec 2026)</span></span>
+              <button id="edit-elsa-btn" class="btn btn-sm" type="button">Update</button>
+            </div>
+            <div style="display:flex; flex-wrap:wrap; gap:6px; margin-top:10px;">
+              <span class="pill pill-en">C2 Reading/Listening</span>
+              <span class="pill pill-en">Intonation &amp; Shadowing</span>
+              <span class="pill pill-en">Structured Writing Output</span>
+            </div>
+          </div>
+
+          <!-- Mandarin Foundation -->
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Mandarin Chinese (睿睿 / 思思)</h2>
+                <p class="card-sub">Foundational literacy built slowly with tones &amp; components.</p>
+              </div>
+              <span class="pill pill-zh">Active Language 2/2</span>
+            </div>
+
+            <div id="mandarin-trackers" style="display:flex; flex-direction:column; gap:14px; margin-top:8px;"></div>
+
+            <div style="margin-top:16px; padding:10px 12px; border-radius:10px; background:var(--ochre-soft); color:var(--ochre); font-size:12px; font-weight:600;">
+              Active 2-language cap: English &amp; Mandarin Chinese only.
+            </div>
+          </div>
+        </div>
+
+        <!-- Section C: Writing & Portfolio Ecosystem -->
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Writing &amp; Portfolio Ecosystem</h2>
+              <p class="card-sub">Click any piece's stage badge to cycle: Seed → Ugly Draft → Edited → Published.</p>
+            </div>
+          </div>
+          <div id="writing-grid" class="grid-3"></div>
+        </div>
+      </div>
+
+      <!-- Phase 2 Content -->
+      <div id="phase2-section" style="display:none;">
+        <div class="grid-2" style="margin-bottom:18px;">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Project 2027 Year-End Counters</h2>
+                <p class="card-sub">Update live progress anytime once Phase 2 begins.</p>
+              </div>
+            </div>
+            <div id="phase2-counters" style="display:flex; flex-direction:column; gap:14px;"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Credentials Roadmap (Queued)</h2>
+                <p class="card-sub">Long-term credentials queued cleanly under Phase 2.</p>
+              </div>
+            </div>
+            <div id="credentials-list" style="display:flex; flex-direction:column; gap:8px;"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         TAB 4: LIFE MAP (6 CORE DOMAINS)
+         ================================================================= -->
+    <section id="tab-lifemap" class="tab-panel">
+      <div class="grid-today">
+        <div class="card" style="display:flex; flex-direction:column; align-items:center;">
+          <div class="card-header" style="width:100%;">
+            <div>
+              <h2 class="card-title">6 Core Life Domains</h2>
+              <p class="card-sub">Current polygon vs. dashed baseline snapshot.</p>
+            </div>
+            <button id="save-snapshot-btn" class="btn btn-sm btn-primary" type="button">Save Snapshot</button>
+          </div>
+          <svg id="radar-svg" viewBox="0 0 380 340" style="width:100%; max-width:390px; height:auto;"></svg>
+          <div style="display:flex; gap:14px; font-size:11.5px; color:var(--muted); margin-top:6px;">
+            <span style="display:flex; align-items:center; gap:5px;"><span style="width:12px; height:4px; background:var(--primary); border-radius:2px;"></span>Current</span>
+            <span style="display:flex; align-items:center; gap:5px;"><span style="width:12px; height:0; border-top:2px dashed var(--sage);"></span>Baseline Snapshot</span>
+          </div>
+          <div id="snapshot-history" style="width:100%; margin-top:14px; font-size:11.5px; color:var(--muted);"></div>
+        </div>
+
+        <div id="domains-grid" class="grid-2"></div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         TAB 5: OS & REVIEW (7-PART OPERATING SYSTEM & DIAGNOSTICS)
+         ================================================================= -->
+    <section id="tab-os" class="tab-panel">
+      <div class="card" style="margin-bottom:18px;">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">7-Part Operating System</h2>
+            <p class="card-sub">Toggle any principle you leaned on today.</p>
+          </div>
+        </div>
+        <div id="os-grid" class="grid-3"></div>
+      </div>
+
+      <div class="grid-2" style="margin-bottom:18px;">
+        <!-- Interactive Self-Diagnostic -->
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Self-Diagnostic Check</h2>
+              <p class="card-sub">Name the exact drag before trying to fix it.</p>
+            </div>
+          </div>
+
+          <div style="display:flex; flex-direction:column; gap:12px;">
+            <div>
+              <div style="display:flex; justify-content:space-between; font-size:12px; margin-bottom:4px;">
+                <span>Energy (1–5)</span><strong id="diag-energy-val" class="mono">3</strong>
+              </div>
+              <input id="diag-energy" type="range" min="1" max="5" value="3" />
+            </div>
+            <div>
+              <div style="display:flex; justify-content:space-between; font-size:12px; margin-bottom:4px;">
+                <span>Mental Clarity (1–5)</span><strong id="diag-clarity-val" class="mono">3</strong>
+              </div>
+              <input id="diag-clarity" type="range" min="1" max="5" value="3" />
+            </div>
+            <div>
+              <label style="font-size:12px; color:var(--muted); display:block; margin-bottom:4px;">Active Friction</label>
+              <select id="diag-friction" class="select">
+                <option value="Overthinking">Overthinking</option>
+                <option value="Ambiguity">Ambiguity</option>
+                <option value="Perfectionism">Perfectionism</option>
+                <option value="Fatigue">Fatigue</option>
+                <option value="Novelty Drift">Novelty Drift</option>
+              </select>
+            </div>
+            <input id="diag-note" class="input" placeholder="Optional 1-line note..." />
+            <button id="run-diag-btn" class="btn btn-primary" type="button">Run Diagnostic</button>
+            <div id="diag-output" style="display:none; padding:12px; border-radius:12px; background:var(--surface); border-left:3px solid var(--sage); font-size:12.5px;"></div>
+          </div>
+        </div>
+
+        <!-- Cyclical Focus Burst Card -->
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Cyclical Focus Burst</h2>
+              <p class="card-sub">Current season sprint &amp; consciously parked interests.</p>
+            </div>
+          </div>
+          <label style="font-size:11.5px; color:var(--muted); display:block; margin-bottom:4px;">Current Season Sprint</label>
+          <input id="sprint-title-input" class="input" style="margin-bottom:14px;" />
+          <label style="font-size:11.5px; color:var(--muted); display:block; margin-bottom:6px;">Consciously Parked Interests</label>
+          <div id="parked-chips" style="display:flex; flex-wrap:wrap; gap:6px; margin-bottom:10px;"></div>
+          <div style="display:flex; gap:8px;">
+            <input id="parked-add-input" class="input" placeholder="Add parked interest..." />
+            <button id="parked-add-btn" class="btn btn-sm" type="button">Add</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Weekly Sunday Reflection Log -->
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Weekly Sunday Reflection Log</h2>
+            <p class="card-sub">Four honest prompts to close the week cleanly.</p>
+          </div>
+        </div>
+
+        <form id="reflection-form" class="grid-2" style="margin-bottom:16px;">
+          <textarea id="ref-win" class="textarea" placeholder="1. One Honest Win"></textarea>
+          <textarea id="ref-friction" class="textarea" placeholder="2. Friction & Diagnosis"></textarea>
+          <textarea id="ref-draft" class="textarea" placeholder="3. Ugly Draft Shipped"></textarea>
+          <textarea id="ref-next" class="textarea" placeholder="4. One Priority for Next Week"></textarea>
+          <div style="grid-column: 1 / -1;">
+            <button class="btn btn-primary" type="submit">Save Reflection Entry</button>
+          </div>
+        </form>
+
+        <div id="reflection-log" style="display:flex; flex-direction:column; gap:10px;"></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- =====================================================================
+       BUILDER MODE: DISTRACTION-FREE FULL-SCREEN FOCUS ROOM
+       ===================================================================== -->
+  <div id="builder-overlay" aria-hidden="true">
+    <div style="width:100%; max-width:560px; display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+      <span class="kraft-pill">Builder Mode · Single Task</span>
+      <button id="exit-builder-btn" class="btn btn-sm" type="button">Esc · Exit to Architect</button>
+    </div>
+
+    <div class="builder-card">
+      <div style="width:100%; display:flex; flex-direction:column; gap:8px;">
+        <div style="display:flex; justify-content:center; gap:8px; flex-wrap:wrap;">
+          <select id="builder-task-select" class="select" style="max-width:340px;"></select>
+          <button id="builder-pass-btn" class="pill pill-wr" style="cursor:pointer;" type="button">Pass 1: Ugly Draft</button>
+        </div>
+        <h2 id="builder-task-title" class="serif" style="font-size:24px; font-weight:600; line-height:1.25;"></h2>
+      </div>
+
+      <!-- Circular SVG Progress Ring Timer -->
+      <div style="position:relative; width:220px; height:220px; display:flex; align-items:center; justify-content:center;">
+        <svg viewBox="0 0 200 200" style="width:100%; height:100%; transform:rotate(-90deg);">
+          <circle cx="100" cy="100" r="88" fill="none" stroke="var(--surface)" stroke-width="12" />
+          <circle id="builder-ring-arc" cx="100" cy="100" r="88" fill="none" stroke="var(--primary)" stroke-width="12" stroke-linecap="round" stroke-dasharray="552.92" stroke-dashoffset="0" style="transition: stroke-dashoffset 0.5s linear;" />
+        </svg>
+        <div style="position:absolute; text-align:center;">
+          <div id="builder-timer-display" class="mono" style="font-size:40px; font-weight:700;">25:00</div>
+          <div id="builder-timer-status" style="font-size:11px; color:var(--muted);">Ready · Press Space</div>
+        </div>
+      </div>
+
+      <!-- Presets -->
+      <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:6px;">
+        <button class="btn btn-sm timer-preset" data-mins="5" type="button">5m Ignition</button>
+        <button class="btn btn-sm timer-preset" data-mins="25" type="button">25m Pomodoro</button>
+        <button class="btn btn-sm timer-preset" data-mins="45" type="button">45m Deep</button>
+        <input id="builder-custom-mins" type="number" min="1" max="180" value="15" class="input" style="width:58px; padding:4px 6px; font-size:11px;" />
+        <button id="builder-set-custom" class="btn btn-sm" type="button">Custom</button>
+      </div>
+
+      <!-- Controls -->
+      <div style="display:flex; gap:10px; flex-wrap:wrap; justify-content:center;">
+        <button id="builder-start-btn" class="btn btn-primary" style="padding:10px 26px; font-size:14px;" type="button">Start</button>
+        <button id="builder-reset-btn" class="btn" type="button">Reset</button>
+        <button id="builder-complete-btn" class="btn btn-sage" type="button">Mark Complete ✓</button>
+      </div>
+
+      <!-- Pure Web Audio Controls -->
+      <div style="width:100%; display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:16px; padding-top:12px; border-top:1px solid var(--border); font-size:12px; color:var(--muted);">
+        <label style="display:flex; align-items:center; gap:6px; cursor:pointer;">
+          <input id="chime-toggle" type="checkbox" checked /> Chime on finish
+        </label>
+        <label style="display:flex; align-items:center; gap:8px;">
+          <span>Brown noise</span>
+          <input id="noise-slider" type="range" min="0" max="0.25" step="0.01" value="0" style="width:90px;" />
+        </label>
+      </div>
+
+      <!-- Park a Distraction -->
+      <div style="width:100%; display:flex; gap:8px;">
+        <input id="builder-park-input" class="input" placeholder="Park a distraction straight into Brain Dump..." />
+        <button id="builder-park-btn" class="btn btn-sm" type="button">Park</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add Block Modal -->
+  <div id="add-block-modal" class="modal-backdrop">
+    <div class="modal-box">
+      <h3 class="serif" style="font-size:20px;">Add Time Block (<span id="modal-day-label">Mon</span>)</h3>
+      <input id="modal-block-title" class="input" placeholder="Block title..." />
+      <div style="display:flex; gap:8px;">
+        <select id="modal-block-pillar" class="select">
+          <option value="UT S1">UT S1</option>
+          <option value="English">English</option>
+          <option value="Mandarin">Mandarin</option>
+          <option value="Writing">Writing</option>
+          <option value="Life/Admin">Life/Admin</option>
+        </select>
+        <input id="modal-block-mins" type="number" min="15" max="240" step="15" value="60" class="input" style="width:90px;" />
+      </div>
+      <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:4px;">
+        <button id="modal-cancel-btn" class="btn btn-sm" type="button">Cancel</button>
+        <button id="modal-save-btn" class="btn btn-sm btn-primary" type="button">Add Block</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const STORAGE_KEY = 'mulai_os_2027_v1';
+      const DAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+      const PILLAR_COLORS = {
+        'UT S1': { var: 'var(--indigo)', cls: 'pill-ut' },
+        'English': { var: 'var(--sage)', cls: 'pill-en' },
+        'Mandarin': { var: 'var(--ochre)', cls: 'pill-zh' },
+        'Writing': { var: 'var(--primary)', cls: 'pill-wr' },
+        'Life/Admin': { var: 'var(--muted)', cls: 'pill-li' }
+      };
+
+      const FRICTION_REFRAMES = {
+        'Too big / vague': 'Shrink it to a 2-minute physical first step: open the doc and type the heading.',
+        'Perfectionism': 'Give yourself permission for Visible Imperfection: write an ugly 3-sentence skeleton first.',
+        'Overthinking loop': 'Park the looping question in the Brain Dump and touch just the first concrete verb.',
+        'Low energy': 'Drop down to your Low-Energy Floor task—15 minutes of gentle input still preserves momentum.'
+      };
+
+      const DEFAULT_STATE = {
+        theme: null, // null = auto-suggest based on WIT hour
+        mode: 'architect',
+        activeTab: 'today',
+        floorMode: false,
+        builderTaskId: 0,
+        chimeEnabled: true,
+        selectedFriction: 'Too big / vague',
+        microStep: 'Open Verb Patterns Module 1 and type the heading',
+        rule3: [
+          { id: 0, title: 'Skim Verb Patterns in Texts Module 1 & note 3 patterns', pillar: 'UT S1', pass: 'Pass 1', mins: 30, done: false },
+          { id: 1, title: '15m short-chunk intonation shadowing with audio', pillar: 'English', pass: 'Pass 1', mins: 15, done: false },
+          { id: 2, title: 'Capture 3 rough bullet seeds for Noemakata', pillar: 'Writing', pass: 'Pass 1', mins: 20, done: false }
+        ],
+        dailyAnchors: [
+          { id: 'sun', label: 'Morning sunlight (10–15 min)', done: false },
+          { id: 'stretch', label: 'Gentle stretch / short walk', done: false },
+          { id: 'coffee', label: 'Coffee 60–90m after waking', done: false },
+          { id: 'peak', label: 'Evening peak block (19:00–00:00)', done: false },
+          { id: 'light', label: 'Structured evening warm lighting', done: false }
+        ],
+        brainDump: [
+          { id: 1, text: 'Draft a short thread on "Two-Pass Anchoring" vs perfectionism', cat: 'Idea', done: false },
+          { id: 2, text: 'Compare audio shadowing clips for connected speech practice', cat: 'To Research', done: false }
+        ],
+        weekTargetHrs: 14,
+        weekBlocks: [
+          { id: 101, day: 'Mon', title: 'Intensive Reading / Basic Composition', pillar: 'UT S1', mins: 90, done: false },
+          { id: 102, day: 'Mon', title: 'English shadowing', pillar: 'English', mins: 45, done: false },
+          { id: 103, day: 'Tue', title: 'Verb Patterns in Texts', pillar: 'UT S1', mins: 90, done: false },
+          { id: 104, day: 'Tue', title: 'Mandarin radicals & pinyin', pillar: 'Mandarin', mins: 45, done: false },
+          { id: 105, day: 'Wed', title: 'Listening for General Purposes', pillar: 'UT S1', mins: 75, done: false },
+          { id: 106, day: 'Wed', title: 'Noemakata Pass 1 draft', pillar: 'Writing', mins: 60, done: false },
+          { id: 107, day: 'Thu', title: 'Pancasila / Religious Education reading', pillar: 'UT S1', mins: 90, done: false },
+          { id: 108, day: 'Thu', title: 'English Writing drill', pillar: 'English', mins: 45, done: false },
+          { id: 109, day: 'Fri', title: 'Mandarin tones & characters', pillar: 'Mandarin', mins: 45, done: false },
+          { id: 110, day: 'Fri', title: 'Stella Nana Bianca garden note', pillar: 'Writing', mins: 45, done: false },
+          { id: 111, day: 'Sat', title: 'Catch-up / Flexible buffer', pillar: 'Life/Admin', mins: 60, done: false },
+          { id: 112, day: 'Sat', title: 'Discussion room prep', pillar: 'UT S1', mins: 45, done: false },
+          { id: 113, day: 'Sun', title: 'Weekly Architect Review (30m)', pillar: 'Life/Admin', mins: 30, done: false },
+          { id: 114, day: 'Sun', title: '6-Domain check-in & curiosity reading', pillar: 'Writing', mins: 60, done: false }
+        ],
+        habits: [
+          { name: 'Morning Sunlight (10–15m)', days: [true, true, false, false, false, false, false] },
+          { name: 'Delayed Coffee (60–90m)', days: [true, false, false, false, false, false, false] },
+          { name: 'English Shadowing / Audio', days: [true, true, true, false, false, false, false] },
+          { name: 'Mandarin Characters & Tones', days: [false, true, false, false, false, false, false] },
+          { name: 'Writing / Reflection Seed', days: [true, false, true, false, false, false, false] },
+          { name: 'Single-Task Peak Block', days: [true, true, false, false, false, false, false] },
+          { name: 'Warm Evening Lighting', days: [true, true, true, false, false, false, false] }
+        ],
+        activePhase: 1,
+        utCourses: [
+          { name: 'Religious Education', mods: [true, false, false, false, false, false, false, false, false], quiz: false, note: '' },
+          { name: 'Listening for General Purposes', mods: [true, false, false, false, false, false, false, false, false], quiz: false, note: '' },
+          { name: 'Pancasila', mods: [false, false, false, false, false, false, false, false, false], quiz: false, note: '' },
+          { name: 'Intensive Reading', mods: [true, false, false, false, false, false, false, false, false], quiz: false, note: '' },
+          { name: 'Basic Composition', mods: [false, false, false, false, false, false, false, false, false], quiz: false, note: '' },
+          { name: 'Verb Patterns in Texts', mods: [true, false, false, false, false, false, false, false, false], quiz: false, note: '' }
+        ],
+        englishScores: [
+          { date: 'Baseline', score: 424, cefr: 'B2' },
+          { date: 'Nov 2026', score: 555, cefr: 'C1' }
+        ],
+        elsaText: '66 / IELTS 6.0 eq. (Dec 2026)',
+        mandarin: [
+          { label: 'Pinyin & 4 Tones', val: 35, max: 100 },
+          { label: 'Radical-Component Patterns', val: 20, max: 100 },
+          { label: 'HSK 1 Core Characters', val: 28, max: 150 },
+          { label: 'Listening/Shadowing Sessions', val: 6, max: 40 }
+        ],
+        writingSpaces: [
+          {
+            name: 'Noemakata',
+            sub: 'Indonesian · WP / IG / Threads',
+            items: [
+              { id: 1, title: 'Kenapa Mulai Aja Dulu Terasa Berat', stage: 'Seed' },
+              { id: 2, title: 'Micro-essay: Dua Putaran Menulis', stage: 'Ugly Draft' }
+            ]
+          },
+          {
+            name: 'Stella Nana Bianca',
+            sub: 'Digital Garden · Essays & Cognition',
+            items: [
+              { id: 3, title: 'Notes on Visible Imperfection', stage: 'Edited' }
+            ]
+          },
+          {
+            name: 'Siti Nadiah Archive',
+            sub: 'Teaching Portfolio & Systems',
+            items: [
+              { id: 4, title: '2027 Learning Architecture Index', stage: 'Seed' }
+            ]
+          }
+        ],
+        phase2Counters: [
+          { label: 'Documented Teaching Hours', val: 0, max: 60, targetText: '30–60 target' },
+          { label: 'Lesson Plans Designed', val: 0, max: 20, targetText: '20 target' },
+          { label: 'Teaching Portfolio Samples', val: 0, max: 20, targetText: '12–20 target' }
+        ],
+        credentials: [
+          { label: '120-hr TEFL/TESOL', done: false },
+          { label: 'Google Certified Educator Level 1', done: false },
+          { label: 'Google Certified Educator Level 2', done: false },
+          { label: 'Instructional Design Certification', done: false },
+          { label: 'Educational Data Analytics', done: false },
+          { label: 'Cambridge CELTA', done: false },
+          { label: 'ISO 21001', done: false }
+        ],
+        domains: [
+          { name: 'Connection', score: 6, note: '', action: 'Send one thoughtful check-in message' },
+          { name: 'Skills', score: 7, note: 'Creative life & bilingual fluency', action: '15m focused intonation drill' },
+          { name: 'Life Direction', score: 7, note: 'Agency, choices & resources', action: 'Protect 19:00–00:00 peak block' },
+          { name: 'Energy', score: 6, note: '', action: 'Morning sunlight + delayed coffee' },
+          { name: 'Emotions', score: 6, note: '', action: 'Name friction before judging it' },
+          { name: 'Mind', score: 7, note: '', action: 'Park loops in Brain Dump' }
+        ],
+        snapshots: [
+          { label: 'Jan 2027 Baseline', scores: [6, 7, 7, 6, 6, 7] }
+        ],
+        osPrinciples: [
+          { title: 'Time-Boxed First Principles', desc: 'Map the mechanism fast, cap research time so planning never replaces doing.', used: false },
+          { title: 'Two-Pass Anchoring', desc: 'Pass 1 finishes an ugly draft; Pass 2 refines structure and precision.', used: true },
+          { title: 'Forgiving Structure', desc: 'Use elastic floors and rolling ratios instead of brittle all-or-nothing streaks.', used: false },
+          { title: 'Architect vs. Builder Split', desc: 'Separate designing the system from executing inside it.', used: false },
+          { title: 'Self-Diagnostics', desc: 'Name the exact drag (ambiguity, perfectionism, fatigue, drift) before fixing.', used: false },
+          { title: 'Sustainable Pacing', desc: 'Protect the 19:00–00:00 peak and honor cyclical bursts without burnout.', used: false },
+          { title: 'Visible Imperfection', desc: 'Publish and test unfinished edges; feedback teaches faster than rumination.', used: false }
+        ],
+        sprintTitle: 'Jan 2027 Sprint: UT S1 Onboarding + Intonation & Pass-1 Writing',
+        parkedInterests: ['Applied Pedagogy (Phase 2)', 'Advanced Data Viz', 'Third Language (Capped)'],
+        reflections: []
+      };
+
+      let state = loadState();
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return structuredClone(DEFAULT_STATE);
+          return Object.assign(structuredClone(DEFAULT_STATE), JSON.parse(raw));
+        } catch {
+          return structuredClone(DEFAULT_STATE);
+        }
+      }
+      function saveState() {
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {}
+      }
+
+      /* -------------------------------------------------------------------
+         TOAST UTILITY
+         ------------------------------------------------------------------- */
+      let toastTimer = null;
+      function showToast(msg) {
+        const el = document.getElementById('toast');
+        el.textContent = msg;
+        el.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.remove('show'), 2600);
+      }
+
+      /* -------------------------------------------------------------------
+         WIT LIVE CLOCK (UTC+9) & THEME AUTO-SUGGEST
+         ------------------------------------------------------------------- */
+      function getWITParts() {
+        const now = new Date();
+        const utcMs = now.getTime() + now.getTimezoneOffset() * 60000;
+        const wit = new Date(utcMs + 9 * 3600000);
+        return {
+          h: wit.getHours(),
+          m: wit.getMinutes(),
+          s: wit.getSeconds(),
+          dateStr: wit.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' }),
+          decHour: wit.getHours() + wit.getMinutes() / 60
+        };
+      }
+
+      function getPhaseLabel(decH) {
+        if (decH >= 5.5 && decH < 7.5) return 'Morning Anchor';
+        if (decH >= 7.5 && decH < 9.0) return 'Coffee Window';
+        if (decH >= 9.0 && decH < 13.0) return 'Steady Morning';
+        if (decH >= 13.0 && decH < 18.5) return 'Low-Friction Afternoon';
+        if (decH >= 18.5 && decH < 19.0) return 'Warm-Light Transition';
+        if (decH >= 19.0 && decH <= 24.0) return 'Peak Deep Focus (19:00–00:00)';
+        return 'Night Wind-Down / Rest';
+      }
+
+      function updateClock() {
+        const p = getWITParts();
+        const pad = n => String(n).padStart(2, '0');
+        document.getElementById('wit-time').textContent = `${pad(p.h)}:${pad(p.m)}:${pad(p.s)}`;
+        document.getElementById('wit-date').textContent = `${p.dateStr} · WIT`;
+        document.getElementById('wit-phase').textContent = getPhaseLabel(p.decHour);
+      }
+
+      function applyTheme() {
+        let t = state.theme;
+        if (!t) {
+          const { decHour } = getWITParts();
+          t = (decHour >= 18.5 || decHour < 5.5) ? 'dark' : 'light';
+        }
+        document.documentElement.setAttribute('data-theme', t);
+        document.getElementById('theme-icon').textContent = t === 'dark' ? '☀️' : '🌙';
+        document.getElementById('theme-text').textContent = t === 'dark' ? 'Parchment' : 'Midnight';
+      }
+
+      document.getElementById('theme-btn').addEventListener('click', () => {
+        const current = document.documentElement.getAttribute('data-theme');
+        state.theme = current === 'dark' ? 'light' : 'dark';
+        saveState();
+        applyTheme();
+      });
+
+      applyTheme();
+      updateClock();
+      setInterval(() => { updateClock(); renderCircadianSVG(); }, 1000);
+
+      /* -------------------------------------------------------------------
+         DATA POPOVER (EXPORT / IMPORT / RESET)
+         ------------------------------------------------------------------- */
+      const dataPopover = document.getElementById('data-popover');
+      document.getElementById('data-btn').addEventListener('click', (e) => {
+        e.stopPropagation();
+        dataPopover.classList.toggle('open');
+      });
+      document.addEventListener('click', () => dataPopover.classList.remove('open'));
+      dataPopover.addEventListener('click', e => e.stopPropagation());
+
+      document.getElementById('export-json-btn').addEventListener('click', () => {
+        const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `mulai-os-backup-${new Date().toISOString().slice(0, 10)}.json`;
+        a.click();
+        URL.revokeObjectURL(url);
+        showToast('Exported JSON backup');
+      });
+
+      document.getElementById('import-json-btn').addEventListener('click', () => {
+        document.getElementById('import-file-input').click();
+      });
+      document.getElementById('import-file-input').addEventListener('change', (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const parsed = JSON.parse(reader.result);
+            state = Object.assign(structuredClone(DEFAULT_STATE), parsed);
+            saveState();
+            applyTheme();
+            renderAll();
+            showToast('Imported backup cleanly');
+          } catch {
+            showToast('Invalid JSON file');
+          }
+        };
+        reader.readAsText(file);
+        e.target.value = '';
+      });
+
+      document.getElementById('reset-state-btn').addEventListener('click', () => {
+        state = structuredClone(DEFAULT_STATE);
+        saveState();
+        applyTheme();
+        renderAll();
+        showToast('Reset to starter state');
+        dataPopover.classList.remove('open');
+      });
+
+      /* -------------------------------------------------------------------
+         WEB AUDIO API (CHIME & BROWN NOISE)
+         ------------------------------------------------------------------- */
+      let audioCtx = null;
+      let noiseGain = null;
+      let noiseSource = null;
+
+      function ensureAudio() {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+      }
+
+      function playChime() {
+        if (!state.chimeEnabled) return;
+        ensureAudio();
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const g = audioCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(523.25, now);
+        osc.frequency.exponentialRampToValueAtTime(659.25, now + 0.18);
+        g.gain.setValueAtTime(0.001, now);
+        g.gain.exponentialRampToValueAtTime(0.18, now + 0.05);
+        g.gain.exponentialRampToValueAtTime(0.0001, now + 1.2);
+        osc.connect(g);
+        g.connect(audioCtx.destination);
+        osc.start(now);
+        osc.stop(now + 1.25);
+      }
+
+      function setBrownNoise(level) {
+        if (level <= 0) {
+          if (noiseGain) noiseGain.gain.value = 0;
+          return;
+        }
+        ensureAudio();
+        if (!noiseSource) {
+          const bufferSize = audioCtx.sampleRate * 2;
+          const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+          const data = buffer.getChannelData(0);
+          let lastOut = 0;
+          for (let i = 0; i < bufferSize; i++) {
+            const white = Math.random() * 2 - 1;
+            data[i] = (lastOut + 0.02 * white) / 1.02;
+            lastOut = data[i];
+            data[i] *= 3.5;
+          }
+          noiseSource = audioCtx.createBufferSource();
+          noiseSource.buffer = buffer;
+          noiseSource.loop = true;
+          const filter = audioCtx.createBiquadFilter();
+          filter.type = 'lowpass';
+          filter.frequency.value = 420;
+          noiseGain = audioCtx.createGain();
+          noiseGain.gain.value = level;
+          noiseSource.connect(filter);
+          filter.connect(noiseGain);
+          noiseGain.connect(audioCtx.destination);
+          noiseSource.start();
+        } else {
+          noiseGain.gain.value = level;
+        }
+      }
+
+      document.getElementById('chime-toggle').checked = state.chimeEnabled;
+      document.getElementById('chime-toggle').addEventListener('change', (e) => {
+        state.chimeEnabled = e.target.checked;
+        saveState();
+      });
+      document.getElementById('noise-slider').addEventListener('input', (e) => {
+        setBrownNoise(parseFloat(e.target.value));
+      });
+
+      /* -------------------------------------------------------------------
+         SHARED TIMER (SYNCED BETWEEN COMPACT & BUILDER MODE)
+         ------------------------------------------------------------------- */
+      let timerTotalSecs = 25 * 60;
+      let timerRemSecs = 25 * 60;
+      let timerInterval = null;
+      const RING_CIRC = 552.92;
+
+      function fmtSecs(s) {
+        const m = Math.floor(s / 60);
+        const sec = s % 60;
+        return `${String(m).padStart(2, '0')}:${String(sec).padStart(2, '0')}`;
+      }
+
+      function updateTimerUI() {
+        const txt = fmtSecs(timerRemSecs);
+        document.getElementById('compact-timer-display').textContent = txt;
+        document.getElementById('builder-timer-display').textContent = txt;
+        const pct = timerTotalSecs > 0 ? (timerTotalSecs - timerRemSecs) / timerTotalSecs : 0;
+        document.getElementById('builder-ring-arc').setAttribute('stroke-dashoffset', (RING_CIRC * pct).toFixed(2));
+        const running = Boolean(timerInterval);
+        document.getElementById('compact-start-btn').textContent = running ? 'Pause' : 'Start';
+        document.getElementById('builder-start-btn').textContent = running ? 'Pause' : 'Start';
+        document.getElementById('builder-timer-status').textContent = running ? 'Focusing · Space to pause' : 'Paused · Space to start';
+      }
+
+      function setTimerMinutes(mins) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+        timerTotalSecs = Math.max(1, Math.min(180, mins)) * 60;
+        timerRemSecs = timerTotalSecs;
+        updateTimerUI();
+      }
+
+      function toggleTimer() {
+        if (timerInterval) {
+          clearInterval(timerInterval);
+          timerInterval = null;
+        } else {
+          if (timerRemSecs <= 0) timerRemSecs = timerTotalSecs;
+          timerInterval = setInterval(() => {
+            timerRemSecs--;
+            updateTimerUI();
+            if (timerRemSecs <= 0) {
+              clearInterval(timerInterval);
+              timerInterval = null;
+              playChime();
+              showToast('Focus block complete — nice work!');
+              updateTimerUI();
+            }
+          }, 1000);
+        }
+        updateTimerUI();
+      }
+
+      function resetTimer() {
+        clearInterval(timerInterval);
+        timerInterval = null;
+        timerRemSecs = timerTotalSecs;
+        updateTimerUI();
+      }
+
+      document.querySelectorAll('.timer-preset').forEach(btn => {
+        btn.addEventListener('click', () => setTimerMinutes(parseInt(btn.dataset.mins, 10)));
+      });
+      document.getElementById('compact-set-custom').addEventListener('click', () => {
+        setTimerMinutes(parseInt(document.getElementById('compact-custom-mins').value, 10) || 15);
+      });
+      document.getElementById('builder-set-custom').addEventListener('click', () => {
+        setTimerMinutes(parseInt(document.getElementById('builder-custom-mins').value, 10) || 15);
+      });
+      document.getElementById('compact-start-btn').addEventListener('click', toggleTimer);
+      document.getElementById('builder-start-btn').addEventListener('click', toggleTimer);
+      document.getElementById('compact-reset-btn').addEventListener('click', resetTimer);
+      document.getElementById('builder-reset-btn').addEventListener('click', resetTimer);
+
+      /* -------------------------------------------------------------------
+         ARCHITECT / BUILDER MODE SWITCHING & SHORTCUTS
+         ------------------------------------------------------------------- */
+      function setMode(mode) {
+        state.mode = mode;
+        const overlay = document.getElementById('builder-overlay');
+        const archBtn = document.getElementById('mode-architect-btn');
+        const bldBtn = document.getElementById('mode-builder-btn');
+        if (mode === 'builder') {
+          overlay.classList.add('active');
+          overlay.setAttribute('aria-hidden', 'false');
+          bldBtn.classList.add('active');
+          archBtn.classList.remove('active');
+          renderBuilderTask();
+        } else {
+          overlay.classList.remove('active');
+          overlay.setAttribute('aria-hidden', 'true');
+          archBtn.classList.add('active');
+          bldBtn.classList.remove('active');
+        }
+        saveState();
+      }
+
+      function renderBuilderTask() {
+        const sel = document.getElementById('builder-task-select');
+        sel.innerHTML = state.rule3.map((t, i) => `<option value="${i}" ${i === state.builderTaskId ? 'selected' : ''}>[${t.pillar}] ${t.title}</option>`).join('');
+        const t = state.rule3[state.builderTaskId] || state.rule3[0];
+        document.getElementById('builder-task-title').textContent = t.title;
+        document.getElementById('builder-pass-btn').textContent = t.pass === 'Pass 1' ? 'Pass 1: Ugly Draft' : 'Pass 2: Refine';
+      }
+
+      document.getElementById('mode-architect-btn').addEventListener('click', () => setMode('architect'));
+      document.getElementById('mode-builder-btn').addEventListener('click', () => setMode('builder'));
+      document.getElementById('jump-builder-btn').addEventListener('click', () => setMode('builder'));
+      document.getElementById('exit-builder-btn').addEventListener('click', () => setMode('architect'));
+
+      document.getElementById('builder-task-select').addEventListener('change', (e) => {
+        state.builderTaskId = parseInt(e.target.value, 10);
+        saveState();
+        renderBuilderTask();
+      });
+
+      document.getElementById('builder-pass-btn').addEventListener('click', () => {
+        const t = state.rule3[state.builderTaskId];
+        if (!t) return;
+        t.pass = t.pass === 'Pass 1' ? 'Pass 2' : 'Pass 1';
+        saveState();
+        renderBuilderTask();
+        renderRule3();
+      });
+
+      document.getElementById('builder-complete-btn').addEventListener('click', () => {
+        const t = state.rule3[state.builderTaskId];
+        if (!t) return;
+        t.done = true;
+        saveState();
+        renderRule3();
+        showToast('Task completed — momentum preserved!');
+      });
+
+      document.getElementById('builder-park-btn').addEventListener('click', () => {
+        const inp = document.getElementById('builder-park-input');
+        const txt = inp.value.trim();
+        if (!txt) return;
+        state.brainDump.unshift({ id: Date.now(), text: txt, cat: 'Idea', done: false });
+        inp.value = '';
+        saveState();
+        renderBrainDump();
+        showToast('Parked safely in Brain Dump');
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (state.mode !== 'builder') return;
+        const tag = (e.target.tagName || '').toLowerCase();
+        if (e.key === 'Escape') {
+          setMode('architect');
+        } else if (e.code === 'Space' && !['input', 'textarea', 'select'].includes(tag)) {
+          e.preventDefault();
+          toggleTimer();
+        }
+      });
+
+      /* -------------------------------------------------------------------
+         TAB NAVIGATION
+         ------------------------------------------------------------------- */
+      function setTab(tabId) {
+        state.activeTab = tabId;
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tabId));
+        document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('active', p.id === `tab-${tabId}`));
+        saveState();
+      }
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => setTab(btn.dataset.tab));
+      });
+
+      /* -------------------------------------------------------------------
+         TAB 1: TODAY
+         ------------------------------------------------------------------- */
+      function renderInertia() {
+        document.querySelectorAll('#friction-chips .chip-btn').forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.friction === state.selectedFriction);
+        });
+        document.getElementById('friction-reframe').textContent = FRICTION_REFRAMES[state.selectedFriction] || '';
+        document.getElementById('micro-step-input').value = state.microStep || '';
+      }
+
+      document.querySelectorAll('#friction-chips .chip-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.selectedFriction = btn.dataset.friction;
+          saveState();
+          renderInertia();
+        });
+      });
+      document.getElementById('micro-step-input').addEventListener('input', (e) => {
+        state.microStep = e.target.value;
+        saveState();
+      });
+      document.getElementById('start-ignition-btn').addEventListener('click', () => {
+        setTimerMinutes(5);
+        setMode('builder');
+        toggleTimer();
+        showToast('5-Minute Ignition started!');
+      });
+
+      function renderRule3() {
+        const sw = document.getElementById('floor-mode-switch');
+        sw.classList.toggle('on', state.floorMode);
+        const list = document.getElementById('rule3-list');
+        list.innerHTML = state.rule3.map((t, i) => {
+          const dimmed = state.floorMode && i > 0;
+          const pInfo = PILLAR_COLORS[t.pillar] || PILLAR_COLORS['UT S1'];
+          return `
+            <div class="task-item ${t.done ? 'done' : ''} ${dimmed ? 'dimmed' : ''}">
+              <div class="task-row-top">
+                <button type="button" class="check-circle ${t.done ? 'checked' : ''}" data-r3-check="${i}">${t.done ? '✓' : ''}</button>
+                <input type="text" class="task-title-input" value="${t.title.replace(/"/g, '&quot;')}" data-r3-title="${i}" />
+                <button type="button" class="btn btn-sm" data-r3-focus="${i}" title="Focus in Builder Mode">Focus</button>
+              </div>
+              <div class="task-meta">
+                <select class="select" style="width:auto; padding:2px 8px; font-size:11px;" data-r3-pillar="${i}">
+                  ${Object.keys(PILLAR_COLORS).map(p => `<option value="${p}" ${t.pillar === p ? 'selected' : ''}>${p}</option>`).join('')}
+                </select>
+                <button type="button" class="pill ${pInfo.cls}" style="cursor:pointer;" data-r3-pass="${i}">${t.pass === 'Pass 1' ? 'Pass 1 · Ugly' : 'Pass 2 · Polish'}</button>
+                <span class="mono" style="font-size:11px; color:var(--muted);">${t.mins}m</span>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        list.querySelectorAll('[data-r3-check]').forEach(el => el.addEventListener('click', () => {
+          const i = +el.dataset.r3Check;
+          state.rule3[i].done = !state.rule3[i].done;
+          saveState(); renderRule3();
+        }));
+        list.querySelectorAll('[data-r3-title]').forEach(el => el.addEventListener('input', () => {
+          state.rule3[+el.dataset.r3Title].title = el.value;
+          saveState();
+        }));
+        list.querySelectorAll('[data-r3-pillar]').forEach(el => el.addEventListener('change', () => {
+          state.rule3[+el.dataset.r3Pillar].pillar = el.value;
+          saveState(); renderRule3();
+        }));
+        list.querySelectorAll('[data-r3-pass]').forEach(el => el.addEventListener('click', () => {
+          const t = state.rule3[+el.dataset.r3Pass];
+          t.pass = t.pass === 'Pass 1' ? 'Pass 2' : 'Pass 1';
+          saveState(); renderRule3();
+        }));
+        list.querySelectorAll('[data-r3-focus]').forEach(el => el.addEventListener('click', () => {
+          state.builderTaskId = +el.dataset.r3Focus;
+          setMode('builder');
+        }));
+      }
+
+      document.getElementById('floor-mode-toggle').addEventListener('click', () => {
+        state.floorMode = !state.floorMode;
+        saveState(); renderRule3();
+      });
+
+      function renderCircadianSVG() {
+        const svg = document.getElementById('circadian-svg');
+        const { decHour } = getWITParts();
+        const W = 420, H = 185, padL = 22, padR = 16, base = 152, top = 26;
+        const xFor = h => padL + (h / 24) * (W - padL - padR);
+        const yFor = e => base - e * (base - top);
+
+        const curvePts = [
+          [0, 0.25], [3, 0.15], [5.5, 0.35], [7, 0.55], [9, 0.65],
+          [11, 0.72], [14, 0.42], [16.5, 0.48], [18.5, 0.68], [21, 0.96], [23.5, 0.85], [24, 0.45]
+        ];
+        let d = `M ${xFor(curvePts[0][0])} ${yFor(curvePts[0][1])}`;
+        for (let i = 1; i < curvePts.length; i++) {
+          const prev = curvePts[i - 1], curr = curvePts[i];
+          const cx = (xFor(prev[0]) + xFor(curr[0])) / 2;
+          d += ` C ${cx} ${yFor(prev[1])}, ${cx} ${yFor(curr[1])}, ${xFor(curr[0])} ${yFor(curr[1])}`;
+        }
+
+        const nowX = xFor(decHour);
+        const nowY = yFor(decHour >= 19 ? 0.92 : decHour >= 9 && decHour < 13 ? 0.7 : 0.42);
+
+        svg.innerHTML = `
+          <rect x="${xFor(6)}" y="${top}" width="${xFor(7)-xFor(6)}" height="${base-top}" fill="var(--ochre)" opacity="0.14"/>
+          <rect x="${xFor(19)}" y="${top}" width="${xFor(24)-xFor(19)}" height="${base-top}" fill="var(--primary)" opacity="0.16"/>
+          <line x1="${padL}" y1="${base}" x2="${W-padR}" y2="${base}" stroke="var(--border)" />
+          <path d="${d}" fill="none" stroke="var(--sage)" stroke-width="2.6" stroke-linecap="round"/>
+          <line x1="${nowX}" y1="${top}" x2="${nowX}" y2="${base}" stroke="var(--primary)" stroke-dasharray="3 3" opacity="0.7"/>
+          <circle cx="${nowX}" cy="${nowY}" r="9" fill="var(--primary)" opacity="0.25"/>
+          <circle cx="${nowX}" cy="${nowY}" r="4.5" fill="var(--primary)" stroke="var(--card)" stroke-width="2"/>
+          <text x="${xFor(0)}" y="172" font-size="9" fill="var(--muted)" font-family="JetBrains Mono, monospace">00:00</text>
+          <text x="${xFor(6)}" y="172" font-size="9" fill="var(--muted)" font-family="JetBrains Mono, monospace" text-anchor="middle">06:00</text>
+          <text x="${xFor(12)}" y="172" font-size="9" fill="var(--muted)" font-family="JetBrains Mono, monospace" text-anchor="middle">12:00</text>
+          <text x="${xFor(19)}" y="172" font-size="9" fill="var(--primary)" font-family="JetBrains Mono, monospace" text-anchor="middle">19:00</text>
+          <text x="${xFor(24)}" y="172" font-size="9" fill="var(--muted)" font-family="JetBrains Mono, monospace" text-anchor="end">24:00</text>
+        `;
+      }
+
+      function renderDailyAnchors() {
+        const list = document.getElementById('daily-anchors-list');
+        const doneCount = state.dailyAnchors.filter(a => a.done).length;
+        document.getElementById('anchors-count').textContent = `${doneCount} / ${state.dailyAnchors.length}`;
+        list.innerHTML = state.dailyAnchors.map((a, i) => `
+          <button type="button" class="anchor-pill ${a.done ? 'checked' : ''}" data-anchor-i="${i}">
+            <span>${a.done ? '✓' : '○'}</span><span>${a.label}</span>
+          </button>
+        `).join('');
+        list.querySelectorAll('[data-anchor-i]').forEach(el => el.addEventListener('click', () => {
+          state.dailyAnchors[+el.dataset.anchorI].done = !state.dailyAnchors[+el.dataset.anchorI].done;
+          saveState(); renderDailyAnchors();
+        }));
+      }
+
+      function renderBrainDump() {
+        const list = document.getElementById('dump-list');
+        list.innerHTML = state.brainDump.map((d, i) => `
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; padding:8px 10px; border-radius:10px; background:var(--bg); border:1px solid var(--border); font-size:12px;">
+            <div style="flex:1; ${d.done ? 'text-decoration:line-through; opacity:0.55;' : ''}">
+              <span class="pill" style="font-size:10px; padding:1px 7px; margin-right:6px;">${d.cat}</span>${d.text}
+            </div>
+            <div style="display:flex; gap:4px;">
+              <button class="btn btn-sm" style="padding:2px 6px;" title="Promote to Today" data-dp-prom="${i}">↑</button>
+              <button class="btn btn-sm" style="padding:2px 6px;" title="Toggle Done" data-dp-done="${i}">✓</button>
+              <button class="btn btn-sm" style="padding:2px 6px;" title="Delete" data-dp-del="${i}">×</button>
+            </div>
+          </div>
+        `).join('');
+        list.querySelectorAll('[data-dp-done]').forEach(el => el.addEventListener('click', () => {
+          state.brainDump[+el.dataset.dpDone].done = !state.brainDump[+el.dataset.dpDone].done;
+          saveState(); renderBrainDump();
+        }));
+        list.querySelectorAll('[data-dp-del]').forEach(el => el.addEventListener('click', () => {
+          state.brainDump.splice(+el.dataset.dpDel, 1);
+          saveState(); renderBrainDump();
+        }));
+        list.querySelectorAll('[data-dp-prom]').forEach(el => el.addEventListener('click', () => {
+          const item = state.brainDump[+el.dataset.dpProm];
+          state.rule3[2].title = item.text;
+          state.rule3[2].done = false;
+          saveState(); renderRule3();
+          showToast('Promoted to Rule of 3 slot #3');
+        }));
+      }
+
+      document.getElementById('dump-add-btn').addEventListener('click', () => {
+        const inp = document.getElementById('dump-input');
+        const txt = inp.value.trim();
+        if (!txt) return;
+        state.brainDump.unshift({ id: Date.now(), text: txt, cat: document.getElementById('dump-category').value, done: false });
+        inp.value = '';
+        saveState(); renderBrainDump();
+      });
+
+      /* -------------------------------------------------------------------
+         TAB 2: WEEK
+         ------------------------------------------------------------------- */
+      let modalTargetDay = 'Mon';
+      function renderWeek() {
+        document.getElementById('week-target-slider').value = state.weekTargetHrs;
+        document.getElementById('week-target-label').textContent = `${state.weekTargetHrs} hrs / week`;
+
+        const totalMins = state.weekBlocks.reduce((s, b) => s + b.mins, 0);
+        const doneMins = state.weekBlocks.filter(b => b.done).reduce((s, b) => s + b.mins, 0);
+        const pct = totalMins ? Math.round((doneMins / totalMins) * 100) : 0;
+        document.getElementById('week-planned-hrs').textContent = `${(totalMins / 60).toFixed(1)}h`;
+        document.getElementById('week-done-hrs').textContent = `${(doneMins / 60).toFixed(1)}h`;
+        document.getElementById('week-done-pct').textContent = `${pct}%`;
+
+        // SVG Donut + Stacked Bar
+        const circ = 2 * Math.PI * 30;
+        const offset = circ * (1 - pct / 100);
+        const byPillar = {};
+        Object.keys(PILLAR_COLORS).forEach(p => byPillar[p] = 0);
+        state.weekBlocks.forEach(b => { byPillar[b.pillar] = (byPillar[b.pillar] || 0) + b.mins; });
+
+        const barSegs = Object.entries(byPillar).map(([p, m]) => {
+          const w = totalMins ? (m / totalMins) * 100 : 0;
+          return `<div title="${p}: ${(m/60).toFixed(1)}h" style="width:${w}%; background:${PILLAR_COLORS[p].var}; height:100%;"></div>`;
+        }).join('');
+
+        document.getElementById('week-charts-container').innerHTML = `
+          <svg viewBox="0 0 80 80" width="76" height="76">
+            <circle cx="40" cy="40" r="30" fill="none" stroke="var(--surface)" stroke-width="8"/>
+            <circle cx="40" cy="40" r="30" fill="none" stroke="var(--sage)" stroke-width="8" stroke-linecap="round"
+              stroke-dasharray="${circ}" stroke-dashoffset="${offset}" transform="rotate(-90 40 40)"/>
+            <text x="40" y="44" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="13" font-weight="700" fill="var(--text)">${pct}%</text>
+          </svg>
+          <div style="flex:1; min-width:180px;">
+            <div style="font-size:11px; color:var(--muted); margin-bottom:6px;">Hours by Pillar</div>
+            <div style="display:flex; height:12px; border-radius:999px; overflow:hidden; background:var(--surface);">${barSegs}</div>
+          </div>
+        `;
+
+        // Day Grid
+        const grid = document.getElementById('week-grid');
+        grid.innerHTML = DAYS.map(day => {
+          const blocks = state.weekBlocks.filter(b => b.day === day);
+          return `
+            <div class="day-col">
+              <div class="day-head">
+                <span>${day}</span>
+                <button class="btn btn-sm" style="padding:1px 7px;" data-add-day="${day}">+</button>
+              </div>
+              ${blocks.map(b => `
+                <div class="block-card ${b.done ? 'done' : ''}" style="border-left-color:${(PILLAR_COLORS[b.pillar]||PILLAR_COLORS['UT S1']).var};">
+                  <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:4px; cursor:pointer;" data-toggle-block="${b.id}">
+                    <span style="font-weight:600;">${b.title}</span>
+                    <span style="font-size:10px; color:var(--muted);">${b.done ? '✓' : '○'}</span>
+                  </div>
+                  <div style="display:flex; justify-content:space-between; align-items:center; font-size:10px; color:var(--muted);">
+                    <span>${b.pillar} · ${b.mins}m</span>
+                    <button style="background:none; border:none; color:var(--muted); cursor:pointer;" data-del-block="${b.id}">×</button>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          `;
+        }).join('');
+
+        grid.querySelectorAll('[data-add-day]').forEach(el => el.addEventListener('click', () => {
+          modalTargetDay = el.dataset.addDay;
+          document.getElementById('modal-day-label').textContent = modalTargetDay;
+          document.getElementById('add-block-modal').classList.add('open');
+        }));
+        grid.querySelectorAll('[data-toggle-block]').forEach(el => el.addEventListener('click', () => {
+          const b = state.weekBlocks.find(x => x.id === +el.dataset.toggleBlock);
+          if (b) { b.done = !b.done; saveState(); renderWeek(); }
+        }));
+        grid.querySelectorAll('[data-del-block]').forEach(el => el.addEventListener('click', (e) => {
+          e.stopPropagation();
+          state.weekBlocks = state.weekBlocks.filter(x => x.id !== +el.dataset.delBlock);
+          saveState(); renderWeek();
+        }));
+
+        // Habits
+        let hDone = 0, hTot = state.habits.length * 7;
+        document.getElementById('habits-tbody').innerHTML = state.habits.map((h, hi) => {
+          const count = h.days.filter(Boolean).length;
+          hDone += count;
+          const ratio = Math.round((count / 7) * 100);
+          return `
+            <tr style="border-bottom:1px solid var(--border);">
+              <td style="padding:9px 8px; font-weight:500;">${h.name}</td>
+              ${h.days.map((d, di) => `<td style="text-align:center;"><button class="habit-dot ${d ? 'done' : ''}" data-hi="${hi}" data-di="${di}"></button></td>`).join('')}
+              <td style="text-align:right; padding:8px;"><span class="pill ${ratio >= 57 ? 'pill-en' : 'pill-zh'} mono">${count}/7 (${ratio}%)</span></td>
+            </tr>
+          `;
+        }).join('');
+        document.getElementById('habits-overall-pill').textContent = `${Math.round((hDone / hTot) * 100)}% Weekly Ratio`;
+
+        document.querySelectorAll('.habit-dot').forEach(el => el.addEventListener('click', () => {
+          const hi = +el.dataset.hi, di = +el.dataset.di;
+          state.habits[hi].days[di] = !state.habits[hi].days[di];
+          saveState(); renderWeek();
+        }));
+      }
+
+      document.getElementById('week-target-slider').addEventListener('input', (e) => {
+        state.weekTargetHrs = parseInt(e.target.value, 10);
+        saveState(); renderWeek();
+      });
+      document.getElementById('modal-cancel-btn').addEventListener('click', () => {
+        document.getElementById('add-block-modal').classList.remove('open');
+      });
+      document.getElementById('modal-save-btn').addEventListener('click', () => {
+        const title = document.getElementById('modal-block-title').value.trim();
+        if (!title) return;
+        state.weekBlocks.push({
+          id: Date.now(),
+          day: modalTargetDay,
+          title,
+          pillar: document.getElementById('modal-block-pillar').value,
+          mins: parseInt(document.getElementById('modal-block-mins').value, 10) || 60,
+          done: false
+        });
+        document.getElementById('modal-block-title').value = '';
+        document.getElementById('add-block-modal').classList.remove('open');
+        saveState(); renderWeek();
+      });
+
+      /* -------------------------------------------------------------------
+         TAB 3: PROJECTS
+         ------------------------------------------------------------------- */
+      function renderProjects() {
+        const p1 = state.activePhase === 1;
+        document.getElementById('phase1-btn').classList.toggle('active', p1);
+        document.getElementById('phase2-btn').classList.toggle('active', !p1);
+        document.getElementById('phase1-section').style.display = p1 ? 'block' : 'none';
+        document.getElementById('phase2-section').style.display = p1 ? 'none' : 'block';
+        document.getElementById('phase-banner').textContent = p1
+          ? 'Phase 1 (Dec 2026 – May 2027, Active): Foundational English, UT S1, Mandarin Chinese (睿睿/思思), and Writing. Teaching methods & pedagogy are intentionally paused for the first 6 months.'
+          : 'Phase 2 (Jun – Nov 2027, Queued): Applied pedagogy & career targets (30–60 teaching hours, 20+ lesson plans, 12–20 portfolio samples, specialized credentials).';
+
+        // UT S1 Courses
+        let modDone = 0, modTot = state.utCourses.length * 9;
+        document.getElementById('ut-courses-grid').innerHTML = state.utCourses.map((c, ci) => {
+          const done = c.mods.filter(Boolean).length;
+          modDone += done;
+          return `
+            <div style="background:var(--bg); border:1px solid var(--border); border-radius:12px; padding:12px; display:flex; flex-direction:column; gap:8px;">
+              <div style="font-weight:700; font-size:13px;">${c.name}</div>
+              <div style="display:flex; flex-wrap:wrap; gap:4px;">
+                ${c.mods.map((m, mi) => `<button class="mod-dot ${m ? 'done' : ''}" data-ci="${ci}" data-mi="${mi}">M${mi+1}</button>`).join('')}
+              </div>
+              <label style="font-size:11.5px; color:var(--muted); display:flex; align-items:center; gap:6px; cursor:pointer;">
+                <input type="checkbox" ${c.quiz ? 'checked' : ''} data-cquiz="${ci}" /> Assignment / Quiz Done
+              </label>
+              <input class="input" style="font-size:11.5px; padding:5px 8px;" placeholder="Quick note..." value="${c.note}" data-cnote="${ci}" />
+            </div>
+          `;
+        }).join('');
+        const utPct = Math.round((modDone / modTot) * 100);
+        document.getElementById('ut-overall-pct').textContent = `${utPct}% Complete (${modDone}/${modTot})`;
+        document.getElementById('ut-progress-fill').style.width = `${utPct}%`;
+
+        document.querySelectorAll('.mod-dot').forEach(el => el.addEventListener('click', () => {
+          state.utCourses[+el.dataset.ci].mods[+el.dataset.mi] = !state.utCourses[+el.dataset.ci].mods[+el.dataset.mi];
+          saveState(); renderProjects();
+        }));
+        document.querySelectorAll('[data-cquiz]').forEach(el => el.addEventListener('change', () => {
+          state.utCourses[+el.dataset.cquiz].quiz = el.checked; saveState();
+        }));
+        document.querySelectorAll('[data-cnote]').forEach(el => el.addEventListener('input', () => {
+          state.utCourses[+el.dataset.cnote].note = el.value; saveState();
+        }));
+
+        // English Trend SVG
+        const es = state.englishScores;
+        const pts = es.map((s, i) => ({
+          x: 34 + (es.length > 1 ? (i * 310) / (es.length - 1) : 155),
+          y: 112 - ((s.score - 300) / 300) * 86,
+          ...s
+        }));
+        const line = pts.map((p, i) => `${i === 0 ? 'M' : 'L'} ${p.x} ${p.y}`).join(' ');
+        document.getElementById('english-trend-svg').innerHTML = `
+          <line x1="20" y1="112" x2="365" y2="112" stroke="var(--border)"/>
+          <path d="${line}" fill="none" stroke="var(--sage)" stroke-width="2.5"/>
+          ${pts.map(p => `
+            <circle cx="${p.x}" cy="${p.y}" r="5" fill="var(--sage)" stroke="var(--card)" stroke-width="2"/>
+            <text x="${p.x}" y="${p.y - 10}" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" fill="var(--text)">${p.score} (${p.cefr})</text>
+            <text x="${p.x}" y="130" text-anchor="middle" font-size="9.5" fill="var(--muted)">${p.date}</text>
+          `).join('')}
+        `;
+
+        // Writing Sub-score bars
+        const wSubs = [
+          { label: 'Reading', val: 386, color: 'var(--sage)' },
+          { label: 'Organization', val: 371, color: 'var(--indigo)' },
+          { label: 'Communication', val: 354, color: 'var(--primary)' }
+        ];
+        document.getElementById('writing-bars-svg').innerHTML = wSubs.map((w, i) => {
+          const y = 14 + i * 28;
+          const bw = ((w.val - 200) / 400) * 230;
+          return `
+            <text x="0" y="${y + 11}" font-size="11" fill="var(--muted)">${w.label}</text>
+            <rect x="104" y="${y}" width="230" height="14" rx="7" fill="var(--surface)"/>
+            <rect x="104" y="${y}" width="${bw}" height="14" rx="7" fill="${w.color}"/>
+            <text x="344" y="${y + 11}" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="var(--text)">${w.val}</text>
+          `;
+        }).join('');
+        document.getElementById('elsa-val').textContent = state.elsaText;
+
+        // Mandarin Trackers
+        document.getElementById('mandarin-trackers').innerHTML = state.mandarin.map((m, i) => `
+          <div>
+            <div style="display:flex; justify-content:space-between; font-size:12.5px; margin-bottom:5px;">
+              <span>${m.label}</span>
+              <span class="mono" style="font-weight:700; color:var(--ochre);">${m.val} / ${m.max}</span>
+            </div>
+            <input type="range" min="0" max="${m.max}" value="${m.val}" data-zh-i="${i}" />
+          </div>
+        `).join('');
+        document.querySelectorAll('[data-zh-i]').forEach(el => el.addEventListener('input', () => {
+          state.mandarin[+el.dataset.zhI].val = parseInt(el.value, 10);
+          saveState(); renderProjects();
+        }));
+
+        // Writing Spaces
+        const STAGES = ['Seed', 'Ugly Draft', 'Edited', 'Published'];
+        document.getElementById('writing-grid').innerHTML = state.writingSpaces.map((sp, si) => `
+          <div style="background:var(--bg); border:1px solid var(--border); border-radius:12px; padding:12px; display:flex; flex-direction:column; gap:8px;">
+            <div>
+              <div style="font-weight:700; font-size:13.5px;">${sp.name}</div>
+              <div style="font-size:11px; color:var(--muted);">${sp.sub}</div>
+            </div>
+            ${sp.items.map((it, ii) => `
+              <div style="background:var(--card); border:1px solid var(--border); border-radius:8px; padding:8px; font-size:12px; display:flex; justify-content:space-between; align-items:center; gap:6px;">
+                <span>${it.title}</span>
+                <button class="pill pill-wr" style="cursor:pointer; font-size:10px; padding:2px 7px;" data-w-si="${si}" data-w-ii="${ii}">${it.stage}</button>
+              </div>
+            `).join('')}
+            <div style="display:flex; gap:6px;">
+              <input class="input" style="font-size:11px; padding:5px 8px;" placeholder="+ Add piece..." id="add-wp-${si}" />
+              <button class="btn btn-sm" data-add-wp="${si}">Add</button>
+            </div>
+          </div>
+        `).join('');
+        document.querySelectorAll('[data-w-si]').forEach(el => el.addEventListener('click', () => {
+          const it = state.writingSpaces[+el.dataset.wSi].items[+el.dataset.wIi];
+          it.stage = STAGES[(STAGES.indexOf(it.stage) + 1) % STAGES.length];
+          saveState(); renderProjects();
+        }));
+        document.querySelectorAll('[data-add-wp]').forEach(el => el.addEventListener('click', () => {
+          const si = +el.dataset.addWp;
+          const inp = document.getElementById(`add-wp-${si}`);
+          const t = inp.value.trim();
+          if (!t) return;
+          state.writingSpaces[si].items.push({ id: Date.now(), title: t, stage: 'Seed' });
+          inp.value = '';
+          saveState(); renderProjects();
+        }));
+
+        // Phase 2 Counters & Credentials
+        document.getElementById('phase2-counters').innerHTML = state.phase2Counters.map((c, i) => `
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; padding:10px 12px; border-radius:10px; background:var(--bg); border:1px solid var(--border);">
+            <div>
+              <div style="font-weight:600; font-size:13px;">${c.label}</div>
+              <div style="font-size:11px; color:var(--muted);">${c.targetText}</div>
+            </div>
+            <div style="display:flex; align-items:center; gap:8px;">
+              <button class="btn btn-sm" data-p2-dec="${i}">−</button>
+              <span class="mono" style="font-weight:700; min-width:44px; text-align:center;">${c.val}/${c.max}</span>
+              <button class="btn btn-sm" data-p2-inc="${i}">+</button>
+            </div>
+          </div>
+        `).join('');
+        document.querySelectorAll('[data-p2-dec]').forEach(el => el.addEventListener('click', () => {
+          const c = state.phase2Counters[+el.dataset.p2Dec]; c.val = Math.max(0, c.val - 1); saveState(); renderProjects();
+        }));
+        document.querySelectorAll('[data-p2-inc]').forEach(el => el.addEventListener('click', () => {
+          const c = state.phase2Counters[+el.dataset.p2Inc]; c.val = Math.min(c.max, c.val + 1); saveState(); renderProjects();
+        }));
+
+        document.getElementById('credentials-list').innerHTML = state.credentials.map((cr, i) => `
+          <label style="display:flex; align-items:center; gap:9px; padding:8px 10px; border-radius:10px; background:var(--bg); border:1px solid var(--border); font-size:12.5px; cursor:pointer;">
+            <input type="checkbox" ${cr.done ? 'checked' : ''} data-cred="${i}" />
+            <span style="${cr.done ? 'text-decoration:line-through; color:var(--muted);' : ''}">${cr.label}</span>
+          </label>
+        `).join('');
+        document.querySelectorAll('[data-cred]').forEach(el => el.addEventListener('change', () => {
+          state.credentials[+el.dataset.cred].done = el.checked; saveState(); renderProjects();
+        }));
+      }
+
+      document.getElementById('phase1-btn').addEventListener('click', () => { state.activePhase = 1; saveState(); renderProjects(); });
+      document.getElementById('phase2-btn').addEventListener('click', () => { state.activePhase = 2; saveState(); renderProjects(); });
+      document.getElementById('add-score-btn').addEventListener('click', () => {
+        const date = document.getElementById('new-score-date').value.trim();
+        const score = parseInt(document.getElementById('new-score-val').value, 10);
+        const cefr = document.getElementById('new-score-cefr').value.trim() || 'C1';
+        if (!date || !score) return;
+        state.englishScores.push({ date, score, cefr });
+        document.getElementById('new-score-date').value = '';
+        document.getElementById('new-score-val').value = '';
+        document.getElementById('new-score-cefr').value = '';
+        saveState(); renderProjects();
+        showToast('Logged new EnglishScore');
+      });
+      document.getElementById('edit-elsa-btn').addEventListener('click', () => {
+        const next = prompt('Update ELSA Speak / IELTS eq. text:', state.elsaText);
+        if (next && next.trim()) { state.elsaText = next.trim(); saveState(); renderProjects(); }
+      });
+
+      /* -------------------------------------------------------------------
+         TAB 4: LIFE MAP (6-DOMAIN HEXAGONAL RADAR)
+         ------------------------------------------------------------------- */
+      function renderLifeMap() {
+        const cx = 190, cy = 170, maxR = 115;
+        const pt = (val, i) => {
+          const angle = (-90 + i * 60) * Math.PI / 180;
+          const r = (val / 10) * maxR;
+          return [cx + r * Math.cos(angle), cy + r * Math.sin(angle)];
+        };
+        const poly = scores => scores.map((v, i) => pt(v, i).join(',')).join(' ');
+        const baseSnap = state.snapshots[0] || { scores: [5, 5, 5, 5, 5, 5] };
+
+        const rings = [2, 4, 6, 8, 10].map(lvl => `<polygon points="${poly([lvl,lvl,lvl,lvl,lvl,lvl])}" fill="none" stroke="var(--border)" />`).join('');
+        const axes = state.domains.map((d, i) => {
+          const [x, y] = pt(10, i);
+          const [lx, ly] = pt(11.9, i);
+          return `<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="var(--border)"/>
+                  <text x="${lx}" y="${ly + 4}" text-anchor="middle" font-size="11" font-weight="600" fill="var(--text)">${d.name}</text>`;
+        }).join('');
+
+        document.getElementById('radar-svg').innerHTML = `
+          ${rings}${axes}
+          <polygon points="${poly(baseSnap.scores)}" fill="none" stroke="var(--sage)" stroke-width="2" stroke-dasharray="5 4"/>
+          <polygon points="${poly(state.domains.map(d => d.score))}" fill="var(--primary)" fill-opacity="0.24" stroke="var(--primary)" stroke-width="2.5"/>
+          ${state.domains.map((d, i) => {
+            const [x, y] = pt(d.score, i);
+            return `<circle cx="${x}" cy="${y}" r="4.5" fill="var(--primary)" stroke="var(--card)" stroke-width="2"/>`;
+          }).join('')}
+        `;
+
+        document.getElementById('snapshot-history').innerHTML = state.snapshots.map(s => `<span class="pill" style="margin:2px;">${s.label}</span>`).join('');
+
+        document.getElementById('domains-grid').innerHTML = state.domains.map((d, i) => `
+          <div class="card" style="padding:14px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+              <strong style="font-size:14px;">${d.name}</strong>
+              <span class="mono" style="color:var(--primary); font-weight:700;">${d.score}/10</span>
+            </div>
+            <input type="range" min="1" max="10" value="${d.score}" data-dom-s="${i}" style="margin-bottom:8px;" />
+            <input class="input" style="font-size:11.5px; padding:5px 8px; margin-bottom:6px;" placeholder="Reflection note..." value="${d.note}" data-dom-n="${i}" />
+            <input class="input" style="font-size:11.5px; padding:5px 8px;" placeholder="Anchor action..." value="${d.action}" data-dom-a="${i}" />
+          </div>
+        `).join('');
+
+        document.querySelectorAll('[data-dom-s]').forEach(el => el.addEventListener('input', () => {
+          state.domains[+el.dataset.domS].score = parseInt(el.value, 10); saveState(); renderLifeMap();
+        }));
+        document.querySelectorAll('[data-dom-n]').forEach(el => el.addEventListener('input', () => {
+          state.domains[+el.dataset.domN].note = el.value; saveState();
+        }));
+        document.querySelectorAll('[data-dom-a]').forEach(el => el.addEventListener('input', () => {
+          state.domains[+el.dataset.domA].action = el.value; saveState();
+        }));
+      }
+
+      document.getElementById('save-snapshot-btn').addEventListener('click', () => {
+        const label = new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+        state.snapshots.push({ label, scores: state.domains.map(d => d.score) });
+        saveState(); renderLifeMap();
+        showToast('Saved Life Map snapshot');
+      });
+
+      /* -------------------------------------------------------------------
+         TAB 5: OS & REVIEW
+         ------------------------------------------------------------------- */
+      function renderOS() {
+        document.getElementById('os-grid').innerHTML = state.osPrinciples.map((p, i) => `
+          <div style="background:var(--bg); border:1px solid ${p.used ? 'var(--sage)' : 'var(--border)'}; border-radius:12px; padding:12px; display:flex; flex-direction:column; gap:6px;">
+            <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:6px;">
+              <strong style="font-size:13px;">${i+1}. ${p.title}</strong>
+              <button class="pill ${p.used ? 'pill-en' : ''}" style="cursor:pointer; font-size:10px;" data-os-i="${i}">${p.used ? 'Used Today' : 'Check'}</button>
+            </div>
+            <p style="font-size:11.5px; color:var(--muted);">${p.desc}</p>
+          </div>
+        `).join('');
+        document.querySelectorAll('[data-os-i]').forEach(el => el.addEventListener('click', () => {
+          state.osPrinciples[+el.dataset.osI].used = !state.osPrinciples[+el.dataset.osI].used;
+          saveState(); renderOS();
+        }));
+
+        document.getElementById('sprint-title-input').value = state.sprintTitle;
+        document.getElementById('parked-chips').innerHTML = state.parkedInterests.map((pk, i) => `
+          <span class="pill">${pk} <button style="background:none; border:none; cursor:pointer; color:var(--muted);" data-pk-del="${i}">×</button></span>
+        `).join('');
+        document.querySelectorAll('[data-pk-del]').forEach(el => el.addEventListener('click', () => {
+          state.parkedInterests.splice(+el.dataset.pkDel, 1); saveState(); renderOS();
+        }));
+
+        document.getElementById('reflection-log').innerHTML = state.reflections.map((r, i) => `
+          <div style="background:var(--bg); border:1px solid var(--border); border-radius:12px; padding:12px; font-size:12px;">
+            <div style="display:flex; justify-content:space-between; margin-bottom:6px;">
+              <strong class="mono" style="color:var(--primary);">${r.date}</strong>
+              <button class="btn btn-sm" style="padding:1px 6px;" data-ref-del="${i}">Delete</button>
+            </div>
+            <div><strong>Win:</strong> ${r.win || '—'}</div>
+            <div><strong>Friction:</strong> ${r.friction || '—'}</div>
+            <div><strong>Ugly Draft:</strong> ${r.draft || '—'}</div>
+            <div><strong>Next Priority:</strong> ${r.next || '—'}</div>
+          </div>
+        `).join('');
+        document.querySelectorAll('[data-ref-del]').forEach(el => el.addEventListener('click', () => {
+          state.reflections.splice(+el.dataset.refDel, 1); saveState(); renderOS();
+        }));
+      }
+
+      document.getElementById('sprint-title-input').addEventListener('input', (e) => {
+        state.sprintTitle = e.target.value; saveState();
+      });
+      document.getElementById('parked-add-btn').addEventListener('click', () => {
+        const inp = document.getElementById('parked-add-input');
+        if (!inp.value.trim()) return;
+        state.parkedInterests.push(inp.value.trim()); inp.value = ''; saveState(); renderOS();
+      });
+
+      document.getElementById('diag-energy').addEventListener('input', e => document.getElementById('diag-energy-val').textContent = e.target.value);
+      document.getElementById('diag-clarity').addEventListener('input', e => document.getElementById('diag-clarity-val').textContent = e.target.value);
+      document.getElementById('run-diag-btn').addEventListener('click', () => {
+        const fr = document.getElementById('diag-friction').value;
+        const out = document.getElementById('diag-output');
+        const map = {
+          Overthinking: 'Park the looping question in the Brain Dump, then start a 5-minute ignition.',
+          Ambiguity: 'Shrink the next move to one physical verb inside Pass 1.',
+          Perfectionism: 'Switch to Builder Mode and ship an ugly 3-sentence skeleton.',
+          Fatigue: 'Enable Low-Energy Floor Mode and complete just 1 gentle anchor.',
+          'Novelty Drift': 'Log the shiny idea under Consciously Parked Interests and return to your Rule of 3.'
+        };
+        out.style.display = 'block';
+        out.innerHTML = `<strong>Diagnosis (${fr}):</strong> ${map[fr]}`;
+      });
+
+      document.getElementById('reflection-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        state.reflections.unshift({
+          date: new Date().toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' }),
+          win: document.getElementById('ref-win').value.trim(),
+          friction: document.getElementById('ref-friction').value.trim(),
+          draft: document.getElementById('ref-draft').value.trim(),
+          next: document.getElementById('ref-next').value.trim()
+        });
+        e.target.reset();
+        saveState(); renderOS();
+        showToast('Saved Weekly Reflection');
+      });
+
+      /* -------------------------------------------------------------------
+         INITIAL RENDER
+         ------------------------------------------------------------------- */
+      function renderAll() {
+        setTab(state.activeTab || 'today');
+        renderInertia();
+        renderRule3();
+        renderCircadianSVG();
+        renderDailyAnchors();
+        renderBrainDump();
+        renderWeek();
+        renderProjects();
+        renderLifeMap();
+        renderOS();
+        updateTimerUI();
+      }
+
+      renderAll();
+    })();
+  </script>
+</body>
+</html>
