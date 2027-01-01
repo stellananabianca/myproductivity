@@ -1,0 +1,2221 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nana's Brain Dump &amp; Ideas Constellation — Cloud-Synced</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;0,6..72,700;1,6..72,400&display=swap" rel="stylesheet" />
+  <style>
+    /* =====================================================================
+       DESIGN SYSTEM: PARCHMENT LIGHT & MIDNIGHT STUDY DARK
+       ===================================================================== */
+    :root {
+      --bg: #FAF7F2;
+      --surface: #FFFFFF;
+      --surface-2: #FFFDF9;
+      --surface-3: #F2ECE1;
+      --glass: rgba(255, 253, 249, 0.90);
+      --border: #E6DFD3;
+      --ink: #1E1B18;
+      --muted: #6C655D;
+      --accent: #C26B27;
+      --accent-2: #9A3412;
+      --accent-soft: rgba(194, 107, 39, 0.12);
+      --danger: #DC2626;
+      --success: #059669;
+      --warn: #D97706;
+      --serif: 'Newsreader', Georgia, 'Palatino Linotype', serif;
+      --sans: 'Inter', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+      --mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+      --shadow-sm: 0 2px 10px rgba(30, 27, 24, 0.05);
+      --shadow-md: 0 12px 30px -12px rgba(30, 27, 24, 0.12);
+      --shadow-lg: 0 24px 54px -18px rgba(30, 27, 24, 0.22);
+      --radius: 16px;
+      --radius-sm: 10px;
+      --header-h: 62px;
+    }
+
+    html[data-theme="dark"] {
+      --bg: #0E1117;
+      --surface: #161B26;
+      --surface-2: #1C2332;
+      --surface-3: #222B3D;
+      --glass: rgba(22, 27, 38, 0.88);
+      --border: #273042;
+      --ink: #EDE8DF;
+      --muted: #9AA3B5;
+      --accent: #F59E0B;
+      --accent-2: #60A5FA;
+      --accent-soft: rgba(245, 158, 11, 0.14);
+      --danger: #F87171;
+      --success: #34D399;
+      --warn: #FBBF24;
+      --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.35);
+      --shadow-md: 0 12px 32px -12px rgba(0, 0, 0, 0.55);
+      --shadow-lg: 0 24px 54px -18px rgba(0, 0, 0, 0.72);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { height: 100%; }
+    body {
+      background-color: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 14px;
+      line-height: 1.55;
+      transition: background-color 0.25s ease, color 0.25s ease;
+      overflow-x: hidden;
+    }
+    html[data-theme="light"] body {
+      background-image: radial-gradient(rgba(108, 101, 93, 0.10) 1px, transparent 0);
+      background-size: 24px 24px;
+    }
+
+    .serif { font-family: var(--serif); }
+    .mono { font-family: var(--mono); }
+    .muted { color: var(--muted); }
+
+    ::-webkit-scrollbar { width: 7px; height: 7px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 999px; }
+
+    /* =====================================================================
+       STICKY TOP BAR
+       ===================================================================== */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      height: var(--header-h);
+      background: var(--glass);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+      padding: 0 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .brand { display: flex; align-items: center; gap: 9px; min-width: 0; }
+    .brand-mark {
+      width: 30px; height: 30px; border-radius: 10px;
+      background: linear-gradient(135deg, #F59E0B, #8B5CF6, #3B82F6);
+      display: flex; align-items: center; justify-content: center;
+      color: #FFFFFF; font-size: 15px; flex-shrink: 0;
+      box-shadow: var(--shadow-sm);
+    }
+    .brand-title {
+      font-family: var(--serif); font-size: 16.5px; font-weight: 700;
+      letter-spacing: -0.02em; white-space: nowrap;
+      overflow: hidden; text-overflow: ellipsis;
+    }
+    .mulai-badge {
+      display: inline-flex; align-items: center; gap: 4px;
+      padding: 3px 10px; border-radius: 999px;
+      font-size: 10.5px; font-weight: 700; letter-spacing: 0.02em;
+      background: var(--accent-soft);
+      border: 1px solid color-mix(in srgb, var(--accent) 40%, transparent);
+      color: var(--accent);
+      white-space: nowrap;
+    }
+
+    .nav-pills {
+      display: flex; align-items: center; gap: 3px;
+      background: var(--surface-3); padding: 4px;
+      border-radius: 999px; border: 1px solid var(--border);
+      overflow-x: auto; scrollbar-width: none;
+    }
+    .nav-pills::-webkit-scrollbar { display: none; }
+    .nav-pill {
+      border: none; background: transparent; color: var(--muted);
+      font-family: var(--sans); font-size: 12px; font-weight: 600;
+      padding: 6px 12px; border-radius: 999px; cursor: pointer;
+      white-space: nowrap; transition: all 0.16s ease;
+    }
+    .nav-pill:hover { color: var(--ink); }
+    .nav-pill.active {
+      background: var(--surface); color: var(--ink);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .topbar-right { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+
+    /* Sync status pill */
+    .sync-pill {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 4px 10px; border-radius: 999px;
+      font-family: var(--mono); font-size: 10.5px; font-weight: 600;
+      border: 1px solid var(--border); background: var(--surface-2);
+      color: var(--muted); cursor: pointer; white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+    .sync-pill .sdot { width: 7px; height: 7px; border-radius: 50%; background: var(--muted); }
+    .sync-pill.synced .sdot { background: var(--success); box-shadow: 0 0 6px var(--success); }
+    .sync-pill.saving .sdot { background: var(--warn); animation: blink 0.9s infinite; }
+    .sync-pill.error .sdot { background: var(--danger); }
+    .sync-pill.guest .sdot { background: #60A5FA; }
+    @keyframes blink { 0%,100% { opacity: 1; } 50% { opacity: 0.35; } }
+
+    /* Buttons, Inputs, Chips */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 7px 13px; border-radius: var(--radius-sm);
+      border: 1px solid var(--border); background: var(--surface);
+      color: var(--ink); font-family: var(--sans); font-size: 12.5px; font-weight: 600;
+      cursor: pointer; transition: all 0.15s ease; white-space: nowrap;
+    }
+    .btn:hover { border-color: var(--accent); color: var(--accent); }
+    .btn:active { transform: scale(0.97); }
+    .btn-primary {
+      background: linear-gradient(135deg, #D97706, #B45309);
+      border-color: transparent; color: #FFFFFF;
+    }
+    html[data-theme="dark"] .btn-primary {
+      background: linear-gradient(135deg, #F59E0B, #D97706);
+      color: #0E1117;
+    }
+    .btn-primary:hover { filter: brightness(1.08); color: #FFFFFF; }
+    html[data-theme="dark"] .btn-primary:hover { color: #0E1117; }
+    .btn-danger { border-color: color-mix(in srgb, var(--danger) 45%, transparent); color: var(--danger); }
+    .btn-danger:hover { background: color-mix(in srgb, var(--danger) 12%, transparent); border-color: var(--danger); color: var(--danger); }
+    .btn-sm { padding: 4.5px 9.5px; font-size: 11.5px; }
+    .btn-xs { padding: 3px 7px; font-size: 10.5px; }
+    .btn-pill { border-radius: 999px; }
+
+    .pill {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 2.5px 9px; border-radius: 999px;
+      font-size: 11px; font-weight: 600;
+      border: 1px solid var(--border); background: var(--surface-3);
+      color: var(--muted); white-space: nowrap;
+    }
+    .chip {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 4px 10px; border-radius: 999px;
+      font-size: 11.5px; font-weight: 600;
+      border: 1px solid var(--border); background: var(--surface);
+      color: var(--muted); cursor: pointer;
+      transition: all 0.14s ease; white-space: nowrap;
+    }
+    .chip:hover { border-color: var(--ink); color: var(--ink); }
+    .chip.active { background: var(--accent-soft); border-color: var(--accent); color: var(--ink); }
+    .dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; flex-shrink: 0; }
+
+    .input, .select, .textarea {
+      width: 100%; background: var(--surface-2); border: 1px solid var(--border);
+      border-radius: var(--radius-sm); color: var(--ink);
+      font-family: var(--sans); font-size: 13.5px; padding: 8.5px 12px;
+      outline: none; transition: border-color 0.15s ease;
+    }
+    .input:focus, .select:focus, .textarea:focus { border-color: var(--accent); }
+    .textarea { resize: vertical; min-height: 86px; line-height: 1.55; }
+
+    /* Guest sync banner */
+    .sync-banner {
+      background: linear-gradient(90deg, var(--accent-soft), rgba(96, 165, 250, 0.10));
+      border-bottom: 1px solid var(--border);
+      padding: 8px 18px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+      font-size: 12.5px;
+    }
+
+    /* Layout & Cards */
+    .main-wrap { max-width: 1340px; margin: 0 auto; padding: 20px 18px 80px; }
+    .main-wrap.full-bleed { max-width: none; padding: 12px 14px 20px; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 16px;
+      box-shadow: var(--shadow-sm);
+      transition: border-color 0.16s ease, box-shadow 0.16s ease, transform 0.16s ease;
+    }
+    .card-hover:hover { border-color: var(--accent); box-shadow: var(--shadow-md); transform: translateY(-1px); }
+
+    .grid-5 { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 11px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 13px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 13px; }
+
+    /* Idea Card */
+    .idea-card {
+      display: flex; flex-direction: column; gap: 8px;
+      cursor: pointer; position: relative;
+    }
+    .idea-card .quick-actions {
+      display: flex; align-items: center; gap: 4px; opacity: 0.72;
+      transition: opacity 0.15s ease;
+    }
+    .idea-card:hover .quick-actions { opacity: 1; }
+    .icon-btn {
+      border: 1px solid transparent; background: transparent; color: var(--muted);
+      cursor: pointer; padding: 3px 6px; border-radius: 7px; font-size: 12px;
+      transition: all 0.12s ease;
+    }
+    .icon-btn:hover { background: var(--surface-3); color: var(--ink); border-color: var(--border); }
+
+    /* Kanban */
+    .kanban-board {
+      display: flex; gap: 12px; overflow-x: auto;
+      padding-bottom: 14px; align-items: flex-start;
+    }
+    .kanban-col {
+      min-width: 280px; max-width: 280px;
+      background: var(--surface-3); border: 1px solid var(--border);
+      border-radius: 14px; padding: 10px;
+      display: flex; flex-direction: column; gap: 8px;
+      max-height: 72vh;
+    }
+    .kanban-col.drag-over { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-soft); }
+    .kanban-cards { overflow-y: auto; display: flex; flex-direction: column; gap: 7px; min-height: 44px; padding-right: 2px; }
+    .k-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 11px; padding: 10px; cursor: grab;
+      transition: border-color 0.14s ease, transform 0.14s ease;
+    }
+    .k-card:hover { border-color: var(--accent); }
+    .k-card:active { cursor: grabbing; opacity: 0.8; }
+
+    /* Constellation */
+    .constellation-shell {
+      position: relative; height: calc(100vh - var(--header-h) - 32px); min-height: 540px;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 18px; overflow: hidden; box-shadow: var(--shadow-md);
+    }
+    #constellation-canvas { width: 100%; height: 100%; display: block; cursor: grab; touch-action: none; }
+    #constellation-canvas:active { cursor: grabbing; }
+    .canvas-hud-top, .canvas-hud-bottom {
+      position: absolute; left: 12px; right: 12px;
+      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px;
+      pointer-events: none; z-index: 10;
+    }
+    .canvas-hud-top { top: 12px; align-items: center; }
+    .canvas-hud-bottom { bottom: 12px; align-items: flex-end; }
+    .canvas-hud-top > *, .canvas-hud-bottom > * { pointer-events: auto; }
+    .hud-glass {
+      background: var(--glass); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--border); border-radius: 12px; padding: 6px 8px;
+      display: flex; flex-wrap: wrap; align-items: center; gap: 6px;
+      box-shadow: var(--shadow-sm);
+    }
+    #node-tooltip {
+      position: fixed; z-index: 80; pointer-events: none; display: none;
+      max-width: 280px; background: var(--glass); backdrop-filter: blur(12px);
+      border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px;
+      box-shadow: var(--shadow-lg); font-size: 12px;
+    }
+
+    /* Slide-Over Drawer */
+    .drawer-backdrop {
+      position: fixed; inset: 0; z-index: 90;
+      background: rgba(10, 14, 23, 0.48); backdrop-filter: blur(3px);
+      display: none; justify-content: flex-end;
+    }
+    .drawer-backdrop.open { display: flex; }
+    .drawer-panel {
+      width: 100%; max-width: 470px; height: 100%;
+      background: var(--surface); border-left: 1px solid var(--border);
+      box-shadow: var(--shadow-lg); padding: 20px;
+      overflow-y: auto; display: flex; flex-direction: column; gap: 12px;
+      animation: slideIn 0.2s ease;
+    }
+    @keyframes slideIn { from { transform: translateX(30px); opacity: 0.7; } to { transform: translateX(0); opacity: 1; } }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed; inset: 0; z-index: 100;
+      background: rgba(10, 14, 23, 0.56); backdrop-filter: blur(4px);
+      display: none; align-items: center; justify-content: center; padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-box {
+      width: 100%; max-width: 540px; max-height: 88vh; overflow-y: auto;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 18px; padding: 22px; box-shadow: var(--shadow-lg);
+      display: flex; flex-direction: column; gap: 12px;
+    }
+
+    /* Mic animation */
+    .mic-recording { background: #EF4444 !important; color: #FFFFFF !important; border-color: #EF4444 !important; animation: pulse 1.2s infinite; }
+    @keyframes pulse { 0%,100% { box-shadow: 0 0 0 0 rgba(239,68,68,0.55); } 50% { box-shadow: 0 0 0 8px rgba(239,68,68,0); } }
+
+    /* Toast */
+    #toast {
+      position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(20px);
+      background: var(--ink); color: var(--bg);
+      padding: 10px 16px; border-radius: 999px; font-size: 12.5px; font-weight: 600;
+      display: flex; align-items: center; gap: 10px; opacity: 0; pointer-events: none;
+      transition: all 0.22s ease; z-index: 160; box-shadow: var(--shadow-lg);
+    }
+    #toast.show { opacity: 1; transform: translateX(-50%) translateY(0); pointer-events: auto; }
+    #toast-undo {
+      border: none; background: var(--accent); color: #FFFFFF;
+      padding: 3px 10px; border-radius: 999px; font-size: 11px; font-weight: 700; cursor: pointer;
+    }
+
+    /* Mobile bottom nav */
+    .mobile-nav { display: none; }
+    @media (max-width: 1080px) {
+      .grid-5 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .mulai-badge { display: none; }
+    }
+    @media (max-width: 780px) {
+      .topbar { padding: 0 10px; }
+      .brand-title { font-size: 14.5px; }
+      .nav-pills { display: none; }
+      .grid-5, .grid-4, .grid-3, .grid-2 { grid-template-columns: 1fr; }
+      .main-wrap { padding: 14px 12px 92px; }
+      .constellation-shell { height: 70vh; }
+      .mobile-nav {
+        position: fixed; bottom: 0; left: 0; right: 0; z-index: 60;
+        background: var(--glass); backdrop-filter: blur(14px);
+        border-top: 1px solid var(--border);
+        display: flex; justify-content: space-around; padding: 6px 4px;
+      }
+      .mobile-nav button {
+        border: none; background: transparent; color: var(--muted);
+        font-size: 10px; font-weight: 600; display: flex; flex-direction: column;
+        align-items: center; gap: 2px; padding: 4px 8px; border-radius: 10px; cursor: pointer;
+      }
+      .mobile-nav button.active { color: var(--accent); background: var(--accent-soft); }
+    }
+
+    .footer-note {
+      text-align: center; font-size: 11.5px; color: var(--muted);
+      padding: 20px 16px 32px; border-top: 1px solid var(--border);
+      margin-top: 28px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- STICKY TOP BAR -->
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark">✦</div>
+      <span class="brand-title">Nana's Brain Dump</span>
+      <span class="mulai-badge">Mulai Aja Dulu!!!</span>
+    </div>
+
+    <nav class="nav-pills" aria-label="Primary Views">
+      <button class="nav-pill active" data-tab="stream" type="button">Stream &amp; Dump</button>
+      <button class="nav-pill" data-tab="constellation" type="button">Constellation</button>
+      <button class="nav-pill" data-tab="kanban" type="button">Vaults &amp; Kanban</button>
+      <button class="nav-pill" data-tab="visuals" type="button">Visuals &amp; Insights</button>
+      <button class="nav-pill" data-tab="backup" type="button">Trash &amp; Backup</button>
+    </nav>
+
+    <div class="topbar-right">
+      <button id="sync-pill" class="sync-pill guest" type="button" title="Cloud Sync Status">
+        <span class="sdot"></span><span id="sync-label">Connecting…</span>
+      </button>
+      <button id="cmd-btn" class="btn btn-sm btn-pill" type="button" title="Command Palette (⌘K)">⌘K</button>
+      <button id="theme-btn" class="btn btn-sm btn-pill" type="button" title="Toggle Theme"><span id="theme-icon">☀️</span></button>
+      <button id="new-dump-btn" class="btn btn-primary btn-sm btn-pill" type="button" title="New Dump (N)">+ Dump</button>
+      <button id="auth-btn" class="btn btn-sm btn-pill" type="button">Sign in</button>
+    </div>
+  </header>
+
+  <!-- Subtle Sync Banner -->
+  <div id="sync-banner" class="sync-banner" style="display:none;">
+    <span id="sync-banner-text">Sign in to sync your Brain Dump &amp; Ideas Constellation across phone and laptop in real time.</span>
+    <div style="display:flex; gap:8px; align-items:center;">
+      <button id="banner-signin-btn" class="btn btn-sm btn-primary" type="button">Sign in / Sync</button>
+      <button id="banner-dismiss-btn" class="btn btn-sm" type="button">Later</button>
+    </div>
+  </div>
+
+  <!-- Main Workspace -->
+  <main id="main-content" class="main-wrap"></main>
+
+  <!-- Mobile Bottom Navigation -->
+  <nav class="mobile-nav" aria-label="Mobile Navigation">
+    <button data-tab="stream" class="active" type="button"><span>✦</span><span>Stream</span></button>
+    <button data-tab="constellation" type="button"><span>✧</span><span>Map</span></button>
+    <button data-tab="kanban" type="button"><span>▤</span><span>Kanban</span></button>
+    <button data-tab="visuals" type="button"><span>◐</span><span>Insights</span></button>
+    <button data-tab="backup" type="button"><span>⌫</span><span>Trash</span></button>
+  </nav>
+
+  <!-- Floating Constellation Tooltip -->
+  <div id="node-tooltip"></div>
+
+  <!-- Slide-Over Full Edit Drawer -->
+  <div id="idea-drawer" class="drawer-backdrop">
+    <div class="drawer-panel" id="drawer-body"></div>
+  </div>
+
+  <!-- Category Manager Modal -->
+  <div id="cat-modal" class="modal-backdrop">
+    <div class="modal-box" id="cat-modal-body" style="max-width:640px;"></div>
+  </div>
+
+  <!-- Auth Modal -->
+  <div id="auth-modal" class="modal-backdrop">
+    <div class="modal-box" id="auth-modal-body" style="max-width:440px;"></div>
+  </div>
+
+  <!-- Command Palette Modal (Cmd/Ctrl+K or /) -->
+  <div id="cmd-modal" class="modal-backdrop">
+    <div class="modal-box" id="cmd-modal-body" style="max-width:560px; padding:16px;"></div>
+  </div>
+
+  <!-- Confirm Modal (replaces alert/confirm) -->
+  <div id="confirm-modal" class="modal-backdrop">
+    <div class="modal-box" id="confirm-modal-body" style="max-width:420px;"></div>
+  </div>
+
+  <!-- Inline Drop Idea Modal inside Constellation -->
+  <div id="drop-modal" class="modal-backdrop">
+    <div class="modal-box">
+      <h3 class="serif" style="font-size:21px;">Drop a New Star into the Constellation</h3>
+      <input id="dm-title" class="input" placeholder="Idea title (optional if short)…" />
+      <textarea id="dm-body" class="textarea" placeholder="Write the thought, question, or spark…"></textarea>
+      <div id="dm-auto-hint" class="mono muted" style="font-size:11px;">Auto-detecting category…</div>
+      <div style="display:flex; justify-content:flex-end; gap:8px;">
+        <button class="btn btn-sm" id="dm-cancel" type="button">Cancel</button>
+        <button class="btn btn-sm btn-primary" id="dm-save" type="button">Drop Star ✦</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast">
+    <span id="toast-msg"></span>
+    <button id="toast-undo" type="button" style="display:none;">Undo</button>
+  </div>
+
+  <footer class="footer-note">
+    Data is stored in Firebase Cloud Firestore under your signed-in account and syncs in real time across devices. You can export your entire archive anytime as JSON or categorized Markdown (.md) for offline reading.
+  </footer>
+
+  <!-- =====================================================================
+       APPLICATION SCRIPT (MODULE WITH REAL FIREBASE AUTH + FIRESTORE)
+       ===================================================================== -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import {
+      getAuth,
+      signInAnonymously,
+      signInWithCustomToken,
+      GoogleAuthProvider,
+      signInWithPopup,
+      createUserWithEmailAndPassword,
+      signInWithEmailAndPassword,
+      signOut,
+      onAuthStateChanged
+    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import {
+      getFirestore,
+      doc,
+      setDoc,
+      deleteDoc,
+      onSnapshot,
+      collection,
+      getDocs,
+      writeBatch,
+      enableIndexedDbPersistence
+    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    /* -------------------------------------------------------------------
+       CONSTANTS & METADATA
+       ------------------------------------------------------------------- */
+    const LOCAL_FALLBACK_KEY = 'nana_brain_dump_cloud_fallback_v1';
+    const STATUSES = ['Raw', 'Exploring', 'Seeded', 'Evergreen', 'Archived'];
+    const STATUS_COLORS = {
+      Raw: '#F59E0B',
+      Exploring: '#8B5CF6',
+      Seeded: '#3B82F6',
+      Evergreen: '#10B981',
+      Archived: '#64748B'
+    };
+    const ORIGINS = ['Live Dump', 'Gemini', 'ChatGPT', 'UT/Drive', 'Notebook'];
+    const ERAS = ['Pre-2026', 'Early 2026', 'Mid 2026', 'Late 2026', 'Jan 2027', 'New Live'];
+
+    /* -------------------------------------------------------------------
+       10 CATEGORIES
+       ------------------------------------------------------------------- */
+    const SEED_CATEGORIES = [
+      { id: 'english', name: 'English Mastery & Linguistics', color: '#3B82F6', icon: '🗣️', description: 'Pronunciation, shadowing, grammar, EnglishScore, ELSA, and C1→C2 fluency.', keywords: ['english','grammar','vocabulary','shadowing','pronunciation','speaking','ielts','englishscore','elsa','tandem','reading','listening','cadence','pattern'] },
+      { id: 'mandarin', name: 'Mandarin & Multilingual', color: '#EC4899', icon: '🀄', description: 'Mandarin 5-pillar study, radicals, tones, and multilingual transfer.', keywords: ['mandarin','chinese','pinyin','tone','radical','character','hanzi','korean','multilingual','japanese','睿睿','思思'] },
+      { id: 'psychology', name: 'Psychology, Cognition & Inner Life', color: '#8B5CF6', icon: '🧠', description: 'Hyperactive cognition, inner speech, shadow work, MBTI/5w4, and felt age.', keywords: ['psychology','cognition','mind','emotion','thinking','overthinking','perfectionism','shadow','jung','johari','mbti','intj','intp','5w4','executive','inertia','memory','inner','monologue','felt age'] },
+      { id: 'philosophy', name: 'Philosophy, Models & Metaphors', color: '#F59E0B', icon: '🧭', description: 'Mental models, Javanese philosophy, paradoxes, and physics metaphors.', keywords: ['philosophy','model','metaphor','paradox','stoic','javanese','eling','waspada','barbell','inertia','resultant','feynman','first principles','meaning','fallen star','late bloomer'] },
+      { id: 'education', name: 'Education, UT & Pedagogy', color: '#10B981', icon: '🎓', description: 'UT S1 English Education, TEFL/CELTA roadmap, Eastern Indonesia reform.', keywords: ['education','universitas terbuka','ut','semester','course','sks','tefl','tesol','celta','iso','pedagogy','teaching','lesson','portfolio','eastern indonesia','papua','bullying','advocacy','reform','tutoring'] },
+      { id: 'writing', name: 'Writing, Essays & Publishing', color: '#F97316', icon: '✍️', description: 'Noemakata, Stella Nana Bianca, 12-essay collection, and publishing craft.', keywords: ['writing','essay','blog','noemakata','stella','siti nadiah','wordpress','instagram','threads','poetry','medium','narrative','melancholic','razmyshlenievskukh','publish','book','carousel'] },
+      { id: 'productivity', name: 'Productivity, OS & Rituals', color: '#14B8A6', icon: '⚡', description: '7-Part OS, Mulai Aja Dulu!!!, circadian anchors, and forgiving habits.', keywords: ['habit','routine','mulai','wall','domain','operating system','pomodoro','coffee','sunlight','circadian','sleep','dishwashing','eisenhower','focus','single-task','block','pacing','self-authoring'] },
+      { id: 'tech', name: 'AI, Systems, Tools & Builds', color: '#06B6D4', icon: '⚙️', description: 'HTML apps, dashboards, PKM gardens, NotebookLM, and agent workflows.', keywords: ['ai','gemini','chatgpt','website','html','app','notion','notebooklm','google sites','drive','markdown','git','antigravity','pkm','second brain','dashboard','ui','ux','diagram','visualization','export','975'] },
+      { id: 'creative', name: 'Creative Worlds, Fiction & Experiments', color: '#E11D48', icon: '🦊', description: 'Vael the midnight fox, comics, RPG stats, and playful web experiments.', keywords: ['vael','fox','sprite','comic','graphic novel','rpg','story','character','birthday','selfie','anime','k-drama','music','art','illustration'] },
+      { id: 'life', name: 'Life, Sorong, Identity & Big Questions', color: '#6366F1', icon: '🌌', description: 'Sorong grounding, UGM chapter, family, peers, values, and meta-inquiries.', keywords: ['sorong','yogyakarta','ugm','withdraw','family','sibling','cousin','friend','money','financial','question','revisit','mental age','boundaries','repair','epistemic','society','multicultural','values'] }
+    ];
+
+    /* -------------------------------------------------------------------
+       108 CURATED SEED IDEAS WITH REALISTIC CROSS-CATEGORY LINKS
+       ------------------------------------------------------------------- */
+    function mk(id, categoryId, title, body, tags, status, era, origin, starred = false, ref = '', links = []) {
+      return { id, title, body, categoryId, tags, status, era, origin, starred, ref, links, updatedAt: '2027-01-02T01:00:00.000Z' };
+    }
+
+    const SEED_IDEAS = [
+      // 1. English Mastery & Linguistics (18)
+      mk('en1','english','British Council EnglishScore Progression','Core Skills jumped from 424 (B2) to 555 (C1) in November 2026 — validating organic acquisition plus deliberate study.',['englishscore','c1','milestone'],'Evergreen','Late 2026','UT/Drive',true,'Nov 2026',['en2','en17','en18']),
+      mk('en2','english','EnglishScore Writing Test Breakdown','Dec 2026 score: 370 overall (Reading 386, Organization 371, Communication 354) — clear roadmap for targeted prose refinement.',['writing','benchmark'],'Seeded','Late 2026','UT/Drive',false,'Dec 2026',['en1','en8']),
+      mk('en3','english','ELSA Speak Diagnostic','66 overall (6.0 IELTS equivalent) baseline recorded in Dec 2026 to measure prosody, stress, and clarity gains through 2027.',['elsa','pronunciation'],'Seeded','Late 2026','UT/Drive',false,'Dec 2026',['en7','en9']),
+      mk('en4','english','Thinking in English: Complete Edition','72-page applied-linguistics manual using Indonesian–English examples and 7 levels of cognitive activity.',['manual','c1-to-c2'],'Evergreen','Late 2026','UT/Drive',true,'72p PDF',['en5','en6','ps1','en9']),
+      mk('en5','english','18-Page Cognitive Textbook on Total Immersion','Compact textbook exploring direct conceptual access instead of word-for-word mental translation.',['immersion','textbook'],'Seeded','Late 2026','UT/Drive',false,'18p PDF',['en4','en6']),
+      mk('en6','english','Transition from Translation-Based Processing to Direct Conceptual Access','Mapping 7 levels of cognition to move from slow L1→L2 translation toward effortless English thought.',['cognition','fluency'],'Evergreen','Late 2026','Gemini',false,'',['en4','en5','ps1']),
+      mk('en7','english','Pattern Studio v3 — English Intonation & Prosody Tool','Custom spoken-English web tool mapping sentence stress, rhythm chunks, and natural intonation arcs.',['prosody','tool'],'Evergreen','Late 2026','Gemini',true,'',['en3','en9','en4','te1']),
+      mk('en8','english','Grammar Mastery Space — Foundations, Verb Patterns, Syntax & Error Correction','Systematic syntax hub targeting verb patterns, complex clauses, and real error logs.',['grammar','syntax'],'Seeded','Late 2026','UT/Drive',false,'Dec 2026',['en2','ed2']),
+      mk('en9','english','Open Cadence — 30-Minute Daily Routine','Daily flow combining short-chunk shadowing, sentence reconstruction, and IELTS speaking prompts.',['shadowing','routine'],'Evergreen','Late 2026','Gemini',true,'',['en4','en7','en11','pr5']),
+      mk('en10','english','Language Islands Method for Spontaneous Output','Pre-rehearsed conversational islands that reduce working-memory load during real-time English speech.',['islands','speaking'],'Exploring','Mid 2026','UT/Drive',false,'',['en17','ps18']),
+      mk('en11','english','Short-Chunk Shadowing vs. Long-Passage Mimicry','Micro-clip imitation locks in rhythm and connected speech faster than exhausting long monologues.',['shadowing','prosody'],'Seeded','Late 2026','Gemini',false,'',['en9','en7']),
+      mk('en12','english','Organic Acquisition via K-Dramas with English Subtitles & Language Reactor','Recognizing subconscious phrasing absorbed naturally through emotional storytelling and dual subtitles.',['k-drama','immersion'],'Evergreen','Early 2026','UT/Drive',false,'',['en16','cr8']),
+      mk('en13','english','Tandem & HelloTalk Reading-Aloud & Mutual Pronunciation Feedback','Peer reading aloud and gentle mutual correction inside a small language-exchange circle.',['tandem','peers'],'Seeded','Late 2026','Gemini',false,'Dec 2026',['en14','li5']),
+      mk('en14','english','Hosting Structured Topic-Based English Discussion Rooms','Moderating focused topic prompts to turn passive comprehension into calm spontaneous leadership.',['speaking','hosting'],'Exploring','Late 2026','Gemini',false,'',['en13','ed6']),
+      mk('en15','english','Syllable Blending Tutoring Session','Real hands-on teaching milestone (June 2026) helping a learner blend syllables before formal certification.',['tutoring','phonics'],'Evergreen','Mid 2026','Notebook',false,'Jun 2026',['ed6','ed12']),
+      mk('en16','english','Anki Vocabulary & Spaced-Repetition Design','Designing context-rich sentence cards instead of isolated word translations for lasting recall.',['anki','srs'],'Exploring','Early 2026','UT/Drive',false,'',['en12','ph5']),
+      mk('en17','english','Receptive-to-Productive Mastery Gap','Upper B2 / Lower C1 self-assessment: composed reading/writing feels far ahead of spontaneous speaking.',['gap','b2-c1'],'Exploring','Jan 2027','Gemini',false,'',['en1','ps18']),
+      mk('en18','english','Project 2027 C1→C2 English Proficiency Target','Long-horizon goal targeting near-native precision, natural prosody, and confident academic speech.',['project-2027','c2'],'Seeded','Late 2026','Gemini',true,'Nov 2027',['en1','ed6']),
+
+      // 2. Mandarin & Multilingual (7)
+      mk('ma1','mandarin','Mandarin Five-Pillar Study Suite','Structured suite covering sound, pinyin, radical-component patterns, characters, and core grammar.',['mandarin','5-pillars'],'Evergreen','Late 2026','Gemini',true,'',['ma2','ma3','ma4']),
+      mk('ma2','mandarin','Radical-Component Pattern Visual Learning','Decoding Hanzi as composable meaning+sound blocks instead of brute-force stroke memorization.',['radicals','hanzi'],'Seeded','Late 2026','Gemini',false,'',['ma1','pr12']),
+      mk('ma3','mandarin','Tone-Pair Prosody Routines','Practicing Mandarin tones in 2-syllable musical pairs rather than isolated single syllables.',['tones','pinyin'],'Exploring','Late 2026','Gemini',false,'',['ma1','en7']),
+      mk('ma4','mandarin','Chinese Names Chosen: 睿睿 (Ruìruì) & 思思 (Sīsī)','Chosen personal Mandarin names reflecting insight (睿) and reflective thought (思).',['identity','names'],'Evergreen','Late 2026','Gemini',false,'Dec 2026',['ma1','li10']),
+      mk('ma5','mandarin','Discontinuing Korean','Dec 2026 boundary: protecting cognitive bandwidth for English and Mandarin rather than spreading thin.',['korean','boundary'],'Archived','Late 2026','Gemini',false,'Dec 2026',['pr9','ma7']),
+      mk('ma6','mandarin','Cross-Linguistic Transfer: Indonesian, English & Mandarin Structures','Noticing how grammar defaults, aspect markers, and cadence echo across three distinct language families.',['transfer','linguistics'],'Exploring','Mid 2026','UT/Drive',false,'',['ph8','en6']),
+      mk('ma7','mandarin','Early Japanese & Multilingual Curiosity Notes','Earlier side explorations parked calmly to honor single-tasking focus in 2027.',['japanese','multilingual'],'Archived','Pre-2026','ChatGPT',false,'',['ma5']),
+
+      // 3. Psychology, Cognition & Inner Life (19)
+      mk('ps1','psychology','Hyperactive Cognition & Continuous Inner Speech','Mind running continuously like background tabs; exploring when high cognitive speed fuels creativity vs. fatigue.',['cognition','inner-speech'],'Evergreen','Jan 2027','Gemini',true,'',['en4','ps2','ps3','ps4']),
+      mk('ps2','psychology','Mental Imagery & Thinking While Moving or Writing','Comparing verbal monologue against spatial/visual thinking unlocked by walking, moving hands, or writing.',['imagery','movement'],'Seeded','Jan 2027','Gemini',false,'',['ps1','pr10']),
+      mk('ps3','psychology','The Inner Voice — Analytical Essay on Internal Monologue','Deep essay examining silent self-talk and how language sculpts private consciousness.',['essay','inner-voice'],'Exploring','Late 2026','Gemini',false,'',['ps1','wr1']),
+      mk('ps4','psychology','Crowded Overlapping Thoughts & Externalizing Working Memory','Using paper and brain dumps so overlapping thoughts can "take turns" outside working memory.',['working-memory','dump'],'Evergreen','Jan 2027','Live Dump',false,'',['ps1','ps8','te13']),
+      mk('ps5','psychology','Executive Functioning, Task Initiation & Consistency Friction','Debugging why high clarity still hits static friction at the very first 5 minutes of starting.',['executive','friction'],'Seeded','Late 2026','Gemini',false,'',['ps6','pr5','ph2']),
+      mk('ps6','psychology','High Analytical Capability vs. Inconsistent Output Paradox','Understanding deeply does not automatically produce daily momentum — systems must bridge the gap.',['paradox','output'],'Exploring','Late 2026','Gemini',false,'',['ps5','pr3']),
+      mk('ps7','psychology','Managing Overthinking & Ruminative Looping via Single-Sentence Summaries','Interrupting circular thoughts by distilling them into one crisp sentence and moving on.',['overthinking','clarity'],'Seeded','Late 2026','Notebook',false,'',['ps4','pr5']),
+      mk('ps8','psychology','Separating Brain Dumps from Editing Mode','Capture freely first; refine later. Mixing critic mode into capture kills raw momentum.',['dump','workflow'],'Evergreen','Jan 2027','Live Dump',true,'',['ps4','pr3']),
+      mk('ps9','psychology','Processing Emotions Logically Without Suppressing Them','Giving feelings clear names and structure without flattening genuine emotional nuance.',['emotions','logic'],'Exploring','Mid 2026','Gemini',false,'',['ph6','ps12']),
+      mk('ps10','psychology','Asynchronous Development & Felt Age vs. Chronological Age','Being 25 while feeling 19: adults develop unevenly across milestones, cognition, and emotional life.',['felt-age','async'],'Exploring','Jan 2027','Gemini',false,'',['li7','ps19']),
+      mk('ps11','psychology','MBTI (INTJ/INTP) & Enneagram 5w4 as Lenses, Not Cages','Use typologies as reflective mirrors while anchoring growth in observable daily behaviors.',['mbti','5w4'],'Archived','Pre-2026','UT/Drive',false,'',['ps13','li7']),
+      mk('ps12','psychology','Jungian Shadow Work & Integrating Difficult Traits','Meeting disowned parts with curiosity instead of wasting energy hiding them.',['shadow','jung'],'Exploring','Early 2026','UT/Drive',false,'',['ps9','ps13']),
+      mk('ps13','psychology','Johari Window Self-Awareness Mapping','Mapping known-to-self vs. blind-spot traits through trusted feedback and candid journaling.',['johari','self'],'Seeded','Early 2026','UT/Drive',false,'',['ps12','li5']),
+      mk('ps14','psychology','UX of the Mind Metaphor','Borrowing Information Engineering UX design principles to reduce internal cognitive friction.',['ux','metaphor'],'Evergreen','Early 2026','UT/Drive',false,'',['li2','te4']),
+      mk('ps15','psychology','Dual-Process Theory (System 1 vs. System 2)','Noticing fast intuitive reflexes vs. deliberate analytical reasoning in everyday choices.',['dual-process','decisions'],'Archived','Pre-2026','ChatGPT',false,'',['ph4']),
+      mk('ps16','psychology','Self-Determination Theory (Autonomy, Competence, Relatedness)','Checking which basic psychological need is underfed whenever motivation mysteriously dips.',['sdt','motivation'],'Seeded','Mid 2026','UT/Drive',false,'',['pr2','li9']),
+      mk('ps17','psychology','Lateral vs. Literal Thinking Explorations','Intentionally toggling between playful associative leaps and strict structured rigor.',['lateral','thinking'],'Exploring','Jan 2027','Gemini',false,'',['ph1','cr1']),
+      mk('ps18','psychology','Speaking vs. Writing Cognitive Load Differences','Why writing allows editing and calm sequencing while speaking demands instant real-time retrieval.',['speaking','writing'],'Seeded','Jan 2027','Gemini',false,'',['en17','en10']),
+      mk('ps19','psychology','Liminal Growth Phase ("MY CASE" — evolution, not breakdown)','Reframing 2026 as a purposeful transition corridor of pattern observation and agency rebuilding.',['liminal','growth'],'Evergreen','Early 2026','UT/Drive',false,'',['ps10','ph7']),
+
+      // 4. Philosophy, Models & Metaphors (12)
+      mk('ph1','philosophy','Eling lan Waspada (Serat Wedhatama)','Javanese wisdom pairing mindful remembrance (eling) with clear-eyed vigilance (waspada) against autopilot.',['javanese','philosophy'],'Evergreen','Early 2026','UT/Drive',true,'',['pr3','pr1','ps17']),
+      mk('ph2','philosophy','Zero Resultant Force & Inertia Metaphor','Physics image for feeling stuck despite massive inner effort: equal opposing drives cancel visible motion.',['inertia','equilibrium'],'Evergreen','Jan 2027','Gemini',true,'',['ps5','pr5']),
+      mk('ph3','philosophy','Barbell Strategy for Career & Skill Architecture','Pair grounded, reliable income bridges with ambitious, compounding intellectual assets.',['barbell','career'],'Evergreen','Late 2026','UT/Drive',false,'',['ed10','li3']),
+      mk('ph4','philosophy','Time-Boxed First Principles Thinking','Break problems to fundamentals, then cap analysis time so thinking serves action.',['first-principles','os'],'Evergreen','Jan 2027','Gemini',false,'',['pr3','ps15']),
+      mk('ph5','philosophy','Feynman Learning Technique & Neuroscience of Retention','Teach simply to reveal gaps; connect retrieval practice to durable memory consolidation.',['feynman','learning'],'Seeded','Late 2026','UT/Drive',false,'',['en16','pr12']),
+      mk('ph6','philosophy','Paradox of Emotions vs. Reason','Holding logic and tenderness as complementary instruments rather than rival masters.',['paradox','reason'],'Exploring','Jan 2027','Gemini',false,'',['ps9','ph12']),
+      mk('ph7','philosophy','Fallen Star & Late Bloomer Metaphors','Reframing non-linear timelines from shame into delayed-ignition trajectories with deeper roots.',['metaphor','growth'],'Seeded','Early 2026','UT/Drive',false,'',['ps19','li2']),
+      mk('ph8','philosophy','Language as the Mind\'s Operating System','Every language gently shifts emotional texture, humor, and conceptual defaults.',['language','os'],'Seeded','Early 2026','UT/Drive',false,'',['ma6','en6']),
+      mk('ph9','philosophy','Sky as a Canvas Metaphor for Expression','Recurring visual-literary motif of Sorong horizons, dusk light, and quiet weather.',['sky','metaphor'],'Raw','Late 2026','Gemini',false,'',['li1','wr7']),
+      mk('ph10','philosophy','The Gravity of the Baseline','Reflective essay examining starting lines, structural constraints, and the pull of familiar defaults.',['gravity','essay'],'Exploring','Late 2026','UT/Drive',false,'',['wr1','li2']),
+      mk('ph11','philosophy','Stoicism, Resilience & Inner Locus of Control','Separating what belongs to one\'s agency from external noise and expectations.',['stoicism','agency'],'Seeded','Mid 2026','UT/Drive',false,'',['li9','li4']),
+      mk('ph12','philosophy','Existential Inquiries on Meaning & Agency','Recurring late-night questions about authorship, purpose, and building a self-directed life.',['meaning','agency'],'Exploring','Pre-2026','ChatGPT',false,'',['ph6','li6','li10']),
+
+      // 5. Education, UT & Pedagogy (12)
+      mk('ed1','education','Universitas Terbuka S1 Pendidikan Bahasa Inggris','Early 2027 distance-learning restart in English Education from Sorong.',['ut','s1'],'Evergreen','Late 2026','UT/Drive',true,'2027 Intake',['ed2','li2','ed6']),
+      mk('ed2','education','UT Semester 1 Course Architecture','17-SKS plan: Religious Ed, Listening, Pancasila, Intensive Reading, Basic Composition, Verb Patterns, Sociolinguistics & Pengantar Pendidikan.',['ut','courses'],'Seeded','Late 2026','UT/Drive',false,'17 SKS',['ed1','en8','ed4']),
+      mk('ed3','education','6-Month Hold on Teaching Methods','Dec 2026 choice: pause pedagogical theory for 6 months to pour concrete into core language mastery first.',['sequencing','focus'],'Evergreen','Late 2026','Gemini',false,'Dec 2026',['pr9','ed1']),
+      mk('ed4','education','Eastern Indonesia Education Reform Essay','Real-name Nov 2026 essay decoupling raw funding totals from real student outcomes in Eastern Indonesia.',['eastern-indonesia','essay'],'Evergreen','Late 2026','Gemini',true,'Nov 2026',['ed5','li1','ed2','wr13']),
+      mk('ed5','education','Localized Infrastructure, Teacher Support & Systemic Accountability in Papua','Arguing that teacher mentoring, local infra, and accountability matter as much as budget lines.',['papua','policy'],'Seeded','Late 2026','Gemini',false,'',['ed4','li1']),
+      mk('ed6','education','2027 Teaching Targets','30–60 documented teaching hours, 20+ lesson plans, and 12–20 curated portfolio samples by late 2027.',['project-2027','metrics'],'Seeded','Late 2026','Gemini',false,'',['en18','ed1','en15']),
+      mk('ed7','education','Credentials Roadmap: 120-hr TEFL/TESOL & Google Certified Educator L1/L2','First practical credential layer stacking digital teaching craft with internationally recognized certificates.',['tefl','google-educator'],'Seeded','Late 2026','UT/Drive',false,'',['ed8','ed6']),
+      mk('ed8','education','Advanced Credentials: Instructional Design, Ed Data Analytics, CELTA & ISO 21001','Long-term trajectory combining pedagogy, systems quality, and analytical rigor.',['celta','iso'],'Exploring','Late 2026','UT/Drive',false,'',['ed7','ed12']),
+      mk('ed9','education','Anti-Bullying & Safe-School Advocacy Posters','Visual communication posters translating empathy and student safety into shareable campaigns.',['advocacy','posters'],'Seeded','Early 2026','UT/Drive',false,'',['wr7']),
+      mk('ed10','education','Part-Time Bridges: Private Tutoring, Tour Guiding & F&B Service','Grounded local income streams funding autonomy while completing UT studies.',['income','sorong'],'Exploring','Late 2026','Gemini',false,'',['ph3','li3']),
+      mk('ed11','education','Adult & Advanced Learner Niche Strategy','Focusing teaching energy on reflective adult learners rather than rushing generic exam cramming.',['adult-learners','niche'],'Seeded','Late 2026','Gemini',false,'',['ed12']),
+      mk('ed12','education','Systems-Driven Pedagogy Blueprint','Designing clear, structured, low-friction learning experiences informed by UX & applied linguistics.',['pedagogy','systems'],'Exploring','Late 2026','UT/Drive',false,'',['ed8','en15','ed11']),
+
+      // 6. Writing, Essays & Publishing (13)
+      mk('wr1','writing','How a Life Comes Into View — 12-Essay Collection','Four-part cohesive essay architecture tracing self-renewal, inner life, people, and the wider world.',['essays','anthology'],'Evergreen','Late 2026','Gemini',true,'12 Essays',['wr2','wr3','wr4','wr5','wr6','wr8']),
+      mk('wr2','writing','Part I: Beginning Again','Essay cluster on restarts, releasing old scripts, and quiet courage.',['essays','part-1'],'Seeded','Late 2026','Gemini',false,'',['wr1','li2']),
+      mk('wr3','writing','Part II: Understanding Ourselves','Essay cluster on inner speech, felt age, shadow work, and personal equilibrium.',['essays','part-2'],'Seeded','Late 2026','Gemini',false,'',['wr1','ps3']),
+      mk('wr4','writing','Part III: Understanding Other People','Essay cluster on family boundaries, peer circles, and quiet empathy.',['essays','part-3'],'Seeded','Late 2026','Gemini',false,'',['wr1','li4']),
+      mk('wr5','writing','Part IV: Understanding the World','Essay cluster on Eastern Indonesia, institutions, culture, and agency.',['essays','part-4'],'Seeded','Late 2026','Gemini',false,'',['wr1','ed4']),
+      mk('wr6','writing','Noemakata Brand Launch','Indonesian-only creative ecosystem across WordPress, Instagram, and Threads (selected Nov 2026).',['noemakata','indonesian'],'Evergreen','Late 2026','Gemini',true,'Nov 2026',['wr1','wr7','wr8']),
+      mk('wr7','writing','Visual Micro-Essays, Poetry, Fragments & Psychological Carousels','Concise bilingual-free visual storytelling blending poetic restraint with psychological insight.',['carousels','poetry'],'Seeded','Late 2026','Gemini',false,'',['wr6','ph9','ed9']),
+      mk('wr8','writing','Stella Nana Bianca — English Digital Garden Identity','Personal English digital garden bridging analytical essays with reflective personal notes.',['snb','digital-garden'],'Evergreen','Late 2026','Gemini',false,'',['wr1','wr6','te3']),
+      mk('wr9','writing','Siti Nadiah Archive — Credentials-Focused Teaching Portfolio','Forward-looking professional portfolio intentionally omitting the prior withdrawn IT degree.',['portfolio','archive'],'Seeded','Early 2026','UT/Drive',false,'',['ed6','li2']),
+      mk('wr10','writing','Earlier Handle Exploration: razmyshlenievskukh','Archived early Russian-flavored handle retired once Noemakata & SNB crystallized.',['handle','archive'],'Archived','Early 2026','Gemini',false,'',['wr6']),
+      mk('wr11','writing','Refining Introspective & Melancholic Narrative Voice','Crafting emotional restraint and rich interiority without sliding into melodrama.',['craft','voice'],'Exploring','Pre-2026','UT/Drive',false,'',['cr7']),
+      mk('wr12','writing','Medium Reading Reflections & Curated Annotations','Collecting sharp psychology and sociology essays to spark counter-arguments and original drafts.',['medium','reading'],'Exploring','Late 2026','UT/Drive',false,'',['te13']),
+      mk('wr13','writing','Real-Name Published Essay on Eastern Indonesia','Milestone Nov 2026 publication stepping out visibly under real name.',['published','nov-2026'],'Evergreen','Late 2026','Gemini',false,'Nov 2026',['ed4']),
+
+      // 7. Productivity, OS & Rituals (12)
+      mk('pr1','productivity','"Mulai Aja Dulu!!!" Physical Wall Anchor','Tactile wall reminder breaking analysis paralysis: start tiny before perfectionism wakes up.',['mulai','wall'],'Evergreen','Late 2026','Notebook',true,'Wall Anchor',['pr3','ph1','pr5']),
+      mk('pr2','productivity','6-Domain Life-Planning Wall System','Physical wall map tracking Connection, Skills, Life Direction, Energy, Emotions, and Mind.',['domains','wall'],'Evergreen','Late 2026','UT/Drive',false,'Sep 2026',['ps16','pr4']),
+      mk('pr3','productivity','7-Part Operating System','Time-Boxed First Principles, Two-Pass Anchoring, Forgiving Structure, Architect vs. Builder, Self-Diagnostics, Sustainable Pacing, Visible Imperfection.',['os','principles'],'Evergreen','Jan 2027','Gemini',true,'',['ph1','pr1','ph4','ps8','te2']),
+      mk('pr4','productivity','12-Skill Development Framework','Meta-skill matrix anchored on metacognition, self-management, and durable craft.',['skills','framework'],'Seeded','Late 2026','UT/Drive',false,'',['pr2','pr11']),
+      mk('pr5','productivity','5-Minute Rule, Task Decomposition & Pomodoro Intervals','Shrink daunting goals into a non-threatening 5-minute entry ramp.',['5-minute','pomodoro'],'Evergreen','Late 2026','Gemini',false,'',['pr1','ps5','en9']),
+      mk('pr6','productivity','Circadian Anchors: 10–15 min Morning Sunlight & Stretching','Locking wakefulness early with outdoor light and gentle physical movement.',['sunlight','circadian'],'Evergreen','Late 2026','Gemini',false,'',['pr7','pr8']),
+      mk('pr7','productivity','Coffee Timing: 60–90 Minutes After Waking','Delaying caffeine slightly for smoother mid-day clarity without an afternoon crash.',['coffee','energy'],'Evergreen','Late 2026','Gemini',false,'',['pr6']),
+      mk('pr8','productivity','Peak Mental Energy Window: 19:00–00:00 WIT','Respecting natural night-owl curiosity peaks for deep essays, learning, and brainstorm dumps.',['wit','peak'],'Evergreen','Late 2026','Gemini',false,'',['pr6','ps1']),
+      mk('pr9','productivity','Single-Tasking & Cyclical Seasonal Bursts of Intense Focus','Riding deep multi-week focus waves cleanly, one primary pillar at a time.',['single-task','bursts'],'Evergreen','Late 2026','Gemini',false,'',['ma5','ed3']),
+      mk('pr10','productivity','Methodical 6-Step Dishwashing Workflow','Pre-rinse → sort → least dirty to dirtiest → rinse sponge → ordered rinse → neat drying.',['dishwashing','ritual'],'Evergreen','Jan 2027','Gemini',false,'',['ps2']),
+      mk('pr11','productivity','Eisenhower Matrix & Weekly Thematic Clusters (12–20 hrs)','Pairing gentle weekly hour targets with calm urgent-vs-important triage.',['eisenhower','weekly'],'Seeded','Late 2026','UT/Drive',false,'',['pr4']),
+      mk('pr12','productivity','Whole-to-Part Learning Preference & Multimodal Visuals','Grasp the whole pattern first with diagrams and tables before zooming into granular rules.',['whole-to-part','visual'],'Evergreen','Late 2026','Gemini',false,'',['ph5','ma2']),
+
+      // 8. AI, Systems, Tools & Builds (13)
+      mk('te1','tech','nana-2026-review.html — Interactive 2026 Year in Review','Editorial Story Mode recap with timeline, EnglishScore gauges, and time capsule.',['html','review'],'Evergreen','Late 2026','Gemini',false,'Dec 31 2026',['en7','te2','te3']),
+      mk('te2','tech','mulai-os-2027.html — 2027 Productivity Command Center','Architect/Builder modes, live WIT clock, focus soundscape, forgiving habits & 6-domain radar.',['html','os'],'Evergreen','Jan 2027','Gemini',true,'',['pr3','te1','te3']),
+      mk('te3','tech','nana-second-brain.html & v2 — Dual-Axis Digital Garden','Full multipage PKM with 50 notes, BFS path finder, SM-2 recall lab, and inquiry vault.',['pkm','html'],'Evergreen','Jan 2027','Gemini',false,'',['wr8','te2','te4']),
+      mk('te4','tech','nana-dashboard.html — Early Rule-of-3 & Circadian Dashboard','Clean single-file starter hub built Dec 28, 2026 for daily focus and reflections.',['dashboard','html'],'Seeded','Late 2026','Gemini',false,'Dec 28 2026',['ps14','te3']),
+      mk('te5','tech','975-Page ChatGPT Export & 81-Topic Deduplicated Inventory','Historical archive distilled into recurring themes to reveal lifelong questions.',['chatgpt','975'],'Evergreen','Pre-2026','ChatGPT',false,'Oct 2024',['te6','li6']),
+      mk('te6','tech','9 Deduplicated PKM Categories Architecture','Clean taxonomy separating domains before expanding into this 10-category live Brain Dump.',['pkm','taxonomy'],'Seeded','Late 2026','Gemini',false,'',['te5','te7']),
+      mk('te7','tech','3-Slot Active Bench Focus Constraint','Never run more than 3 primary active builds/studies at once to avoid fragmentation.',['constraint','focus'],'Seeded','Late 2026','Gemini',false,'',['te6','pr9']),
+      mk('te8','tech','NotebookLM Interactive Pattern-Recognition & Spoken English UI/UX Experiments','Refined Dec 30 prompt skipping audio to focus on crisp visual pattern synthesis.',['notebooklm','ui-ux'],'Exploring','Late 2026','Gemini',false,'Dec 30 2026',['en7']),
+      mk('te9','tech','Google Sites + Google Drive Second Brain Storage Limits','Noting Sites only uploads images directly; pair Drive folders behind clean Sites front-ends.',['google-sites','drive'],'Archived','Jan 2027','Gemini',false,'',['te13']),
+      mk('te10','tech','Markdown, Git & AI-Agent Second Brain Methodologies','Keeping plain-text ownership portable, versioned, and future-proof.',['markdown','git'],'Seeded','Late 2026','UT/Drive',false,'',['te11']),
+      mk('te11','tech','Google Antigravity Agent-Based Productivity Explorations','Exploring agent workflows for structured drafting, synthesis, and web building.',['antigravity','agent'],'Raw','Late 2026','Gemini',false,'Dec 2026',['te10']),
+      mk('te12','tech','Google AI Plus Student Plan Transition for Research','Planning sustainable AI tooling access alongside UT enrollment.',['student','ai'],'Raw','Late 2026','Gemini',false,'',['ed1']),
+      mk('te13','tech','Hybrid System: Physical Notebook + Digital Hub','Paper absorbs messy raw processing; digital apps store, visualize, and link keepers.',['hybrid','notebook'],'Evergreen','Late 2026','Notebook',true,'',['ps4','te9','wr12']),
+
+      // 9. Creative Worlds, Fiction & Experiments (8)
+      mk('cr1','creative','Vael — Midnight-Fox Digital Character & Sprite Sheets','Original fox companion with sprite sheets & animation states: walk, run, wave, jump, wait.',['vael','fox'],'Seeded','Late 2026','Gemini',true,'',['cr2','cr3','cr4','ps17']),
+      mk('cr2','creative','Four-Part Graphic Novel Concept Featuring Vael','Episodic nocturnal visual story exploring curiosity, quiet courage, and shadows.',['vael','graphic-novel'],'Exploring','Late 2026','Gemini',false,'',['cr1']),
+      mk('cr3','creative','RPG World-Building & Personal Stats / Skills Profile','Gamifying real-life habits, skills, and energy stamina into charming RPG character sheets.',['rpg','gamify'],'Raw','Late 2026','Gemini',false,'',['cr1','cr4']),
+      mk('cr4','creative','Multi-Page 2026 Year-End Comic Concept','Dec 31 pivot: turning the year wrap-up into expressive comic panels with warmth and detail.',['comic','2026'],'Raw','Late 2026','Gemini',false,'Dec 31 2026',['cr1','cr3']),
+      mk('cr5','creative','Interactive Birthday Greetings Website with Cute Surprises','Playful micro-site concept full of tiny reveals, animations, and warm celebratory touches.',['birthday','website'],'Raw','Jan 2027','Gemini',false,'',['cr6']),
+      mk('cr6','creative','Accidental iPhone Pocket Selfie — Human-AI Persona Experiment','Jan 1 playful prompt: imperfect candid lighting, slight blur, messy accidental angle.',['selfie','experiment'],'Archived','Jan 2027','Gemini',false,'Jan 1 2027',['cr5']),
+      mk('cr7','creative','Character Inner Worlds & Creative Prose Craft','Studying quiet subtext, emotional pacing, and understated character tension.',['fiction','craft'],'Exploring','Mid 2026','UT/Drive',false,'',['wr11']),
+      mk('cr8','creative','Anime, K-Drama & Daily Music Listening Reflections','Daily music as emotional regulator and restorative fiction balanced with creative output.',['music','anime'],'Evergreen','Mid 2026','Notebook',false,'',['en12']),
+
+      // 10. Life, Sorong, Identity & Big Questions (10)
+      mk('li1','life','Sorong, Southwest Papua — Quiet Grounding & Home Reflections','Holding gratitude for Sorong horizons and calm pacing while building toward 2027.',['sorong','papua'],'Evergreen','Late 2026','Notebook',true,'',['ed4','ed5','ph9']),
+      mk('li2','life','Yogyakarta Chapter & UGM Information Engineering Withdrawal','Completed 10 semesters; withdrew in 12th to deliberately choose English Education & autonomy.',['ugm','yogyakarta'],'Archived','Early 2026','Gemini',false,'',['ed1','ps14','ph7','ph10','wr2','wr9']),
+      mk('li3','life','Building Financial Independence & Entry-Level Pathways','Designing self-generated income so major life decisions come from agency, not pressure.',['finance','agency'],'Exploring','Late 2026','Gemini',false,'',['ph3','ed10']),
+      mk('li4','life','Family Dynamics, Extended Household & Eldest-Sibling Perspective','Navigating shared household spaces and sibling expectations with calm, steady boundaries.',['family','boundaries'],'Exploring','Late 2026','Notebook',false,'',['wr4','ph11']),
+      mk('li5','life','Small Peer Circle from Online Language Exchange Apps','Rare trusted circle sharing aloud reading, gentle corrections, and late-night psychology talks.',['peers','circle'],'Evergreen','Late 2026','Gemini',false,'Dec 2026',['en13','ps13']),
+      mk('li6','life','Part V — Questions, Ideas & Thoughts to Revisit','Meta-synthesis tracking which core questions keep resurfacing across every AI export (2024→2027).',['meta','revisit'],'Evergreen','Jan 2027','Gemini',true,'',['te5','ph12','li10']),
+      mk('li7','life','Self-Rating Behavioral Check (1–5)','Concrete behavioral anchors: boundaries, repair, follow-through, and epistemic humility.',['maturity','anchors'],'Seeded','Jan 2027','Gemini',false,'',['ps10','ps11']),
+      mk('li8','life','Multicultural Perspectives & Societal Structure Inquiries','Curiosity about how geography, institutions, and culture shape equity and daily choices.',['society','culture'],'Exploring','Pre-2026','ChatGPT',false,'',['ed4']),
+      mk('li9','life','Core Values: Intellectual Independence, Critical Thinking, Resilience & Social Contribution','North-star compass filtering which projects deserve time and energy.',['values','compass'],'Evergreen','Late 2026','UT/Drive',true,'',['ps16','ph11']),
+      mk('li10','life','Late-Night Existential Questions & Personal Agency Check-ins','Honest recurring check-ins on direction, honesty with self, and gentle forward motion.',['agency','questions'],'Exploring','Jan 2027','Live Dump',false,'',['ph12','li6','ma4'])
+    ];
+
+    /* -------------------------------------------------------------------
+       GLOBAL APP STATE
+       ------------------------------------------------------------------- */
+    let app = null, auth = null, db = null, appId = 'default-app-id';
+    let currentUser = null;
+    let isGuestMode = true;
+    let unsubs = [];
+    let seedDone = false;
+
+    const state = {
+      ideas: structuredClone(SEED_IDEAS),
+      categories: structuredClone(SEED_CATEGORIES),
+      trash: [],
+      theme: defaultTheme(),
+      activeTab: 'stream',
+      lastSyncedAt: null,
+      syncStatus: 'connecting' // connecting | synced | saving | offline | guest | error
+    };
+
+    // UI Filters
+    let streamFilters = { q: '', cat: 'all', status: 'all', origin: 'all', starred: false, sort: 'updated', view: 'grid' };
+    let dumpMode = 'single', dumpCat = 'auto', dumpStatus = 'Raw', dumpOrigin = 'Live Dump', dumpStar = false;
+    let kanbanGroup = 'category';
+    let cLayout = 'galaxy', cEdgeMode = 'all', cSearch = '', cCatFilter = 'all';
+    let cZoom = 1, cPanX = 0, cPanY = 0, cNodes = [], cEdges = [], cRAF = null, cHover = null, cDrag = null, cPanning = false, cLast = { x:0, y:0 };
+
+    function defaultTheme() {
+      const h = new Date().getHours();
+      return (h >= 18 || h < 6) ? 'dark' : 'light';
+    }
+
+    function esc(s) {
+      return String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+    }
+    function catById(id) {
+      return state.categories.find(c => c.id === id) || state.categories[0] || { id: 'uncat', name: 'General', color: '#64748B', icon: '✦', keywords: [] };
+    }
+
+    /* -------------------------------------------------------------------
+       LOCAL FALLBACK CACHE
+       ------------------------------------------------------------------- */
+    function saveLocalFallback() {
+      try {
+        localStorage.setItem(LOCAL_FALLBACK_KEY, JSON.stringify({
+          ideas: state.ideas,
+          categories: state.categories,
+          trash: state.trash,
+          theme: state.theme,
+          activeTab: state.activeTab
+        }));
+      } catch {}
+    }
+    function loadLocalFallback() {
+      try {
+        const raw = localStorage.getItem(LOCAL_FALLBACK_KEY);
+        if (!raw) return;
+        const p = JSON.parse(raw);
+        if (Array.isArray(p.ideas) && p.ideas.length) state.ideas = p.ideas;
+        if (Array.isArray(p.categories) && p.categories.length) state.categories = p.categories;
+        if (Array.isArray(p.trash)) state.trash = p.trash;
+        if (p.theme) state.theme = p.theme;
+        if (p.activeTab) state.activeTab = p.activeTab;
+      } catch {}
+    }
+
+    /* -------------------------------------------------------------------
+       SYNC STATUS INDICATOR & TOAST
+       ------------------------------------------------------------------- */
+    function setSyncStatus(status, customLabel = null) {
+      state.syncStatus = status;
+      const pill = document.getElementById('sync-pill');
+      const lbl = document.getElementById('sync-label');
+      pill.className = 'sync-pill ' + status;
+      const map = {
+        connecting: 'Connecting…',
+        synced: 'Synced',
+        saving: 'Saving…',
+        offline: 'Offline (queued)',
+        guest: 'Guest mode',
+        error: 'Sync error (Retry)'
+      };
+      lbl.textContent = customLabel || map[status] || status;
+    }
+
+    let toastTimer = null, toastUndoFn = null;
+    function showToast(msg, undoFn = null) {
+      const t = document.getElementById('toast');
+      document.getElementById('toast-msg').textContent = msg;
+      const u = document.getElementById('toast-undo');
+      toastUndoFn = undoFn;
+      u.style.display = undoFn ? 'inline-block' : 'none';
+      t.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => t.classList.remove('show'), 4800);
+    }
+    document.getElementById('toast-undo').addEventListener('click', () => {
+      if (toastUndoFn) { toastUndoFn(); toastUndoFn = null; }
+      document.getElementById('toast').classList.remove('show');
+    });
+
+    function openConfirmModal(title, bodyText, confirmLabel, onConfirm) {
+      const modal = document.getElementById('confirm-modal');
+      const body = document.getElementById('confirm-modal-body');
+      body.innerHTML = `
+        <h3 class="serif" style="font-size:20px;">${esc(title)}</h3>
+        <p class="muted" style="font-size:13.5px;">${esc(bodyText)}</p>
+        <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:6px;">
+          <button class="btn btn-sm" id="cf-cancel" type="button">Cancel</button>
+          <button class="btn btn-sm btn-danger" id="cf-ok" type="button">${esc(confirmLabel)}</button>
+        </div>
+      `;
+      modal.classList.add('open');
+      document.getElementById('cf-cancel').addEventListener('click', () => modal.classList.remove('open'));
+      document.getElementById('cf-ok').addEventListener('click', () => { modal.classList.remove('open'); onConfirm(); });
+    }
+
+    /* -------------------------------------------------------------------
+       AUTO-CATEGORIZATION & GRAPH EDGES
+       ------------------------------------------------------------------- */
+    function detectCategory(text) {
+      const lower = (text || '').toLowerCase();
+      if (!lower.trim()) return { catId: state.categories[0]?.id || 'english', confidence: 0 };
+      let bestId = state.categories[0]?.id || 'english', best = 0, total = 0;
+      for (const c of state.categories) {
+        let score = 0;
+        for (const kw of (c.keywords || [])) {
+          const k = String(kw).toLowerCase().trim();
+          if (k && lower.includes(k)) score += k.includes(' ') ? 3 : 2;
+        }
+        if (score > best) { best = score; bestId = c.id; }
+        total += score;
+      }
+      const confidence = best === 0 ? 15 : Math.min(98, Math.round((best / Math.max(1, total)) * 100 + 25));
+      return { catId: bestId, confidence };
+    }
+
+    function computeEdges(mode = 'all') {
+      if (mode === 'none') return [];
+      const edges = [];
+      const seen = new Set();
+      const ids = new Set(state.ideas.map(i => i.id));
+
+      // Explicit links
+      if (mode === 'all' || mode === 'explicit') {
+        for (const idea of state.ideas) {
+          for (const tgt of (idea.links || [])) {
+            if (!ids.has(tgt) || tgt === idea.id) continue;
+            const key = idea.id < tgt ? `${idea.id}|${tgt}` : `${tgt}|${idea.id}`;
+            if (!seen.has(key)) {
+              seen.add(key);
+              edges.push({ source: idea.id, target: tgt, explicit: true });
+            }
+          }
+        }
+      }
+      // Shared tags
+      if (mode === 'all' || mode === 'tags') {
+        for (let i = 0; i < state.ideas.length; i++) {
+          const a = state.ideas[i];
+          const at = new Set((a.tags || []).map(t => t.toLowerCase()));
+          if (!at.size) continue;
+          for (let j = i + 1; j < state.ideas.length; j++) {
+            const b = state.ideas[j];
+            let shared = 0;
+            for (const t of (b.tags || [])) if (at.has(t.toLowerCase())) shared++;
+            if (shared >= 1) {
+              const key = a.id < b.id ? `${a.id}|${b.id}` : `${b.id}|${a.id}`;
+              if (!seen.has(key)) {
+                seen.add(key);
+                edges.push({ source: a.id, target: b.id, explicit: false });
+              }
+            }
+          }
+        }
+      }
+      return edges;
+    }
+
+    /* -------------------------------------------------------------------
+       FIRESTORE CRUD HELPERS (STRICT RULE 1, 2, 3 COMPLIANT)
+       ------------------------------------------------------------------- */
+    function userCol(name) {
+      return collection(db, 'artifacts', appId, 'users', currentUser.uid, name);
+    }
+    function userDoc(name, id) {
+      return doc(db, 'artifacts', appId, 'users', currentUser.uid, name, id);
+    }
+
+    async function persistIdea(idea) {
+      idea.updatedAt = new Date().toISOString();
+      const idx = state.ideas.findIndex(x => x.id === idea.id);
+      if (idx >= 0) state.ideas[idx] = idea;
+      else state.ideas.push(idea);
+      saveLocalFallback();
+
+      if (!currentUser || !db) return;
+      try {
+        setSyncStatus('saving');
+        await setDoc(userDoc('ideas', idea.id), idea);
+        state.lastSyncedAt = new Date().toISOString();
+        setSyncStatus(navigator.onLine ? 'synced' : 'offline');
+      } catch (err) {
+        console.error('Firestore persistIdea error:', err);
+        setSyncStatus('error');
+      }
+    }
+
+    async function moveIdeaToTrash(ideaId) {
+      const idea = state.ideas.find(x => x.id === ideaId);
+      if (!idea) return;
+      const trashed = { ...idea, deletedAt: new Date().toISOString() };
+      state.ideas = state.ideas.filter(x => x.id !== ideaId);
+      state.trash.unshift(trashed);
+      saveLocalFallback();
+
+      if (currentUser && db) {
+        try {
+          setSyncStatus('saving');
+          await deleteDoc(userDoc('ideas', ideaId));
+          await setDoc(userDoc('trash', ideaId), trashed);
+          setSyncStatus(navigator.onLine ? 'synced' : 'offline');
+        } catch (err) {
+          console.error('Firestore trash error:', err);
+          setSyncStatus('error');
+        }
+      }
+      renderActiveTab();
+      showToast('Moved to Trash', async () => { await restoreFromTrash(ideaId); });
+    }
+
+    async function restoreFromTrash(ideaId) {
+      const item = state.trash.find(x => x.id === ideaId);
+      if (!item) return;
+      const restored = { ...item };
+      delete restored.deletedAt;
+      state.trash = state.trash.filter(x => x.id !== ideaId);
+      state.ideas.push(restored);
+      saveLocalFallback();
+
+      if (currentUser && db) {
+        try {
+          setSyncStatus('saving');
+          await deleteDoc(userDoc('trash', ideaId));
+          await setDoc(userDoc('ideas', ideaId), restored);
+          setSyncStatus(navigator.onLine ? 'synced' : 'offline');
+        } catch (err) {
+          console.error('Firestore restore error:', err);
+          setSyncStatus('error');
+        }
+      }
+      renderActiveTab();
+      showToast('Restored from Trash!');
+    }
+
+    async function deleteForever(ideaId) {
+      state.trash = state.trash.filter(x => x.id !== ideaId);
+      saveLocalFallback();
+      if (currentUser && db) {
+        try {
+          setSyncStatus('saving');
+          await deleteDoc(userDoc('trash', ideaId));
+          setSyncStatus(navigator.onLine ? 'synced' : 'offline');
+        } catch (err) {
+          console.error('Firestore permanent delete error:', err);
+          setSyncStatus('error');
+        }
+      }
+      renderActiveTab();
+      showToast('Permanently deleted.');
+    }
+
+    async function persistCategory(cat) {
+      const idx = state.categories.findIndex(c => c.id === cat.id);
+      if (idx >= 0) state.categories[idx] = cat;
+      else state.categories.push(cat);
+      saveLocalFallback();
+      if (currentUser && db) {
+        try {
+          setSyncStatus('saving');
+          await setDoc(userDoc('categories', cat.id), cat);
+          setSyncStatus(navigator.onLine ? 'synced' : 'offline');
+        } catch (err) {
+          console.error('Firestore persistCategory error:', err);
+          setSyncStatus('error');
+        }
+      }
+    }
+
+    async function persistPrefs() {
+      saveLocalFallback();
+      if (currentUser && db) {
+        try {
+          await setDoc(userDoc('prefs', 'settings'), {
+            theme: state.theme,
+            activeTab: state.activeTab,
+            lastSyncedAt: new Date().toISOString()
+          });
+        } catch (err) {
+          console.error('Prefs sync error:', err);
+        }
+      }
+    }
+
+    async function seedCloudIfEmpty() {
+      if (!currentUser || !db || seedDone) return;
+      seedDone = true;
+      try {
+        const snap = await getDocs(userCol('ideas'));
+        if (!snap.empty) return;
+        setSyncStatus('saving');
+        const batch = writeBatch(db);
+        SEED_CATEGORIES.forEach(c => batch.set(userDoc('categories', c.id), c));
+        SEED_IDEAS.forEach(i => batch.set(userDoc('ideas', i.id), i));
+        await batch.commit();
+        setSyncStatus('synced');
+        showToast('Cloud archive seeded with 108 ideas & 10 categories!');
+      } catch (err) {
+        console.error('Seed error:', err);
+        setSyncStatus('error');
+      }
+    }
+
+    function detachListeners() {
+      unsubs.forEach(u => { try { u(); } catch {} });
+      unsubs = [];
+    }
+
+    function attachListeners() {
+      detachListeners();
+      if (!currentUser || !db) return;
+
+      unsubs.push(onSnapshot(userCol('ideas'), snap => {
+        if (!snap.empty) {
+          state.ideas = snap.docs.map(d => d.data());
+          saveLocalFallback();
+          setSyncStatus(navigator.onLine ? 'synced' : 'offline');
+          if (state.activeTab !== 'constellation') renderActiveTab();
+          else initConstellationGraph();
+        }
+      }, err => { console.error('ideas listener:', err); setSyncStatus('error'); }));
+
+      unsubs.push(onSnapshot(userCol('categories'), snap => {
+        if (!snap.empty) {
+          state.categories = snap.docs.map(d => d.data());
+          saveLocalFallback();
+          if (state.activeTab !== 'constellation') renderActiveTab();
+        }
+      }, err => { console.error('categories listener:', err); }));
+
+      unsubs.push(onSnapshot(userCol('trash'), snap => {
+        state.trash = snap.docs.map(d => d.data());
+        saveLocalFallback();
+        if (state.activeTab === 'backup') renderBackupView();
+      }, err => { console.error('trash listener:', err); }));
+
+      unsubs.push(onSnapshot(userDoc('prefs', 'settings'), snap => {
+        if (snap.exists()) {
+          const p = snap.data();
+          if (p.theme && p.theme !== state.theme) { state.theme = p.theme; applyTheme(); }
+        }
+      }, err => { console.error('prefs listener:', err); }));
+    }
+
+    async function initFirebase() {
+      loadLocalFallback();
+      applyTheme();
+      renderActiveTab();
+
+      try {
+        if (typeof __app_id !== 'undefined') appId = __app_id;
+        if (typeof __firebase_config === 'undefined' || !__firebase_config) {
+          setSyncStatus('guest', 'Local Preview');
+          document.getElementById('sync-banner').style.display = 'flex';
+          return;
+        }
+        const cfg = typeof __firebase_config === 'string' ? JSON.parse(__firebase_config) : __firebase_config;
+        app = initializeApp(cfg);
+        auth = getAuth(app);
+        db = getFirestore(app);
+
+        try { await enableIndexedDbPersistence(db); } catch {}
+
+        // Authenticate FIRST (RULE 3)
+        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+          await signInWithCustomToken(auth, __initial_auth_token);
+        } else {
+          await signInAnonymously(auth);
+        }
+
+        onAuthStateChanged(auth, async (user) => {
+          currentUser = user;
+          updateAuthUI();
+          if (!user) {
+            isGuestMode = true;
+            detachListeners();
+            setSyncStatus('guest', 'Sign in to sync');
+            document.getElementById('sync-banner').style.display = 'flex';
+            return;
+          }
+          isGuestMode = !!user.isAnonymous;
+          document.getElementById('sync-banner').style.display = isGuestMode ? 'flex' : 'none';
+          await seedCloudIfEmpty();
+          attachListeners();
+        });
+      } catch (err) {
+        console.error('Firebase init error:', err);
+        setSyncStatus('guest', 'Offline Cache');
+      }
+    }
+
+    function updateAuthUI() {
+      const btn = document.getElementById('auth-btn');
+      if (currentUser && !currentUser.isAnonymous) {
+        btn.textContent = currentUser.displayName ? currentUser.displayName.split(' ')[0] : (currentUser.email || 'Account').split('@')[0];
+        btn.title = currentUser.email || currentUser.uid;
+      } else {
+        btn.textContent = 'Sign in';
+        btn.title = 'Sign in to sync across devices';
+      }
+    }
+
+    /* -------------------------------------------------------------------
+       THEME & NAVIGATION
+       ------------------------------------------------------------------- */
+    function applyTheme() {
+      document.documentElement.setAttribute('data-theme', state.theme);
+      document.getElementById('theme-icon').textContent = state.theme === 'dark' ? '☀️' : '🌙';
+    }
+    function switchTab(tab) {
+      state.activeTab = tab;
+      persistPrefs();
+      document.querySelectorAll('.nav-pill, .mobile-nav button').forEach(b => {
+        b.classList.toggle('active', b.dataset.tab === tab);
+      });
+      const main = document.getElementById('main-content');
+      main.classList.toggle('full-bleed', tab === 'constellation');
+      stopCanvasLoop();
+      renderActiveTab();
+    }
+    function renderActiveTab() {
+      if (state.activeTab === 'stream') renderStreamView();
+      else if (state.activeTab === 'constellation') renderConstellationView();
+      else if (state.activeTab === 'kanban') renderKanbanView();
+      else if (state.activeTab === 'visuals') renderVisualsView();
+      else if (state.activeTab === 'backup') renderBackupView();
+    }
+
+    document.querySelectorAll('.nav-pill, .mobile-nav button').forEach(b => b.addEventListener('click', () => switchTab(b.dataset.tab)));
+    document.getElementById('theme-btn').addEventListener('click', () => {
+      state.theme = state.theme === 'dark' ? 'light' : 'dark';
+      applyTheme(); persistPrefs();
+      if (state.activeTab === 'constellation') renderConstellationView();
+    });
+    document.getElementById('new-dump-btn').addEventListener('click', () => {
+      switchTab('stream');
+      setTimeout(() => document.getElementById('dump-body')?.focus(), 50);
+    });
+    document.getElementById('sync-pill').addEventListener('click', () => {
+      if (state.syncStatus === 'error') attachListeners();
+      else openAuthModal();
+    });
+    document.getElementById('auth-btn').addEventListener('click', openAuthModal);
+    document.getElementById('banner-signin-btn').addEventListener('click', openAuthModal);
+    document.getElementById('banner-dismiss-btn').addEventListener('click', () => {
+      document.getElementById('sync-banner').style.display = 'none';
+    });
+
+    /* -------------------------------------------------------------------
+       VIEW 1: STREAM & DUMP
+       ------------------------------------------------------------------- */
+    function renderStreamView() {
+      const main = document.getElementById('main-content');
+      const totalLinks = computeEdges('explicit').length;
+      const starredCount = state.ideas.filter(i => i.starred).length;
+
+      // Filter & sort
+      const q = streamFilters.q.toLowerCase();
+      let list = state.ideas.filter(i => {
+        if (streamFilters.cat !== 'all' && i.categoryId !== streamFilters.cat) return false;
+        if (streamFilters.status !== 'all' && i.status !== streamFilters.status) return false;
+        if (streamFilters.origin !== 'all' && i.origin !== streamFilters.origin) return false;
+        if (streamFilters.starred && !i.starred) return false;
+        if (q) {
+          const hay = `${i.title} ${i.body} ${(i.tags||[]).join(' ')} ${i.ref||''}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+      if (streamFilters.sort === 'updated') list.sort((a,b) => (b.updatedAt||'').localeCompare(a.updatedAt||''));
+      else if (streamFilters.sort === 'title') list.sort((a,b) => a.title.localeCompare(b.title));
+      else if (streamFilters.sort === 'links') list.sort((a,b) => (b.links?.length||0) - (a.links?.length||0));
+      else list.reverse();
+
+      main.innerHTML = `
+        <!-- QUICK CAPTURE COMPOSER -->
+        <div class="card" style="margin-bottom:16px; border-color:color-mix(in srgb, var(--accent) 35%, var(--border));">
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px;">
+            <div style="display:flex; gap:6px; align-items:center;">
+              <button class="chip ${dumpMode==='single'?'active':''}" id="dm-single" type="button">Single Thought</button>
+              <button class="chip ${dumpMode==='bulk'?'active':''}" id="dm-bulk" type="button">Bulk Paste</button>
+            </div>
+            <div id="live-detect-pill" class="pill mono" style="font-size:11px;">Auto-Detect → Ready</div>
+          </div>
+
+          ${dumpMode === 'single' ? `<input id="dump-title" class="input" style="margin-bottom:8px; font-weight:600;" placeholder="Optional title…" />` : ''}
+          <textarea id="dump-body" class="textarea" placeholder="${dumpMode==='single' ? 'Drop any raw idea, reflection, or question… (Ctrl/⌘+Enter to dump)' : 'Paste a multi-line or bulleted list — one idea per line…'}"></textarea>
+
+          <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:10px; align-items:center;">
+            <select id="dump-cat" class="select" style="width:auto; min-width:175px;">
+              <option value="auto" ${dumpCat==='auto'?'selected':''}>✦ Auto-Detect Category</option>
+              ${state.categories.map(c => `<option value="${c.id}" ${dumpCat===c.id?'selected':''}>${c.icon} ${esc(c.name)}</option>`).join('')}
+            </select>
+            <select id="dump-status" class="select" style="width:auto;">
+              ${STATUSES.map(s => `<option value="${s}" ${dumpStatus===s?'selected':''}>${s}</option>`).join('')}
+            </select>
+            <select id="dump-origin" class="select" style="width:auto;">
+              ${ORIGINS.map(o => `<option value="${o}" ${dumpOrigin===o?'selected':''}>${o}</option>`).join('')}
+            </select>
+            ${dumpMode === 'single' ? `
+              <input id="dump-tags" class="input" style="width:165px;" placeholder="tags, comma-sep" />
+              <input id="dump-ref" class="input" style="width:155px;" placeholder="Page / URL ref" />
+              <button id="dump-star" class="btn btn-sm ${dumpStar?'btn-primary':''}" type="button">${dumpStar?'★':'☆'}</button>
+            ` : ''}
+            <div style="margin-left:auto; display:flex; gap:6px;">
+              <button id="mic-btn" class="btn btn-sm" type="button">🎤 Voice</button>
+              <button id="dump-submit" class="btn btn-primary" type="button">${dumpMode==='single' ? 'Add Idea ✦' : 'Preview & Add All'}</button>
+            </div>
+          </div>
+          <div id="bulk-preview" style="margin-top:10px;"></div>
+        </div>
+
+        <!-- 5-CARD STATS STRIP -->
+        <div class="grid-5" style="margin-bottom:16px;">
+          <div class="card" style="padding:12px;"><div class="mono muted" style="font-size:10px;">TOTAL IDEAS</div><div class="mono" style="font-size:24px; font-weight:700; color:#3B82F6;">${state.ideas.length}</div></div>
+          <div class="card" style="padding:12px;"><div class="mono muted" style="font-size:10px;">CATEGORIES</div><div class="mono" style="font-size:24px; font-weight:700; color:#10B981;">${state.categories.length}</div></div>
+          <div class="card" style="padding:12px;"><div class="mono muted" style="font-size:10px;">EXPLICIT LINKS</div><div class="mono" style="font-size:24px; font-weight:700; color:#8B5CF6;">${totalLinks}</div></div>
+          <div class="card" style="padding:12px;"><div class="mono muted" style="font-size:10px;">STARRED</div><div class="mono" style="font-size:24px; font-weight:700; color:#F59E0B;">${starredCount}</div></div>
+          <div class="card" style="padding:12px; cursor:pointer;" id="stat-trash"><div class="mono muted" style="font-size:10px;">IN TRASH</div><div class="mono" style="font-size:24px; font-weight:700; color:#64748B;">${state.trash.length}</div></div>
+        </div>
+
+        <!-- SEARCH & FILTERS -->
+        <div class="card" style="padding:12px; margin-bottom:14px; display:flex; flex-direction:column; gap:10px;">
+          <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
+            <input id="sf-q" class="input" style="flex:1; min-width:180px;" placeholder="Search ideas, notes, tags…" value="${esc(streamFilters.q)}" />
+            <select id="sf-status" class="select" style="width:auto;"><option value="all">All Status</option>${STATUSES.map(s=>`<option value="${s}" ${streamFilters.status===s?'selected':''}>${s}</option>`).join('')}</select>
+            <select id="sf-origin" class="select" style="width:auto;"><option value="all">All Origins</option>${ORIGINS.map(o=>`<option value="${o}" ${streamFilters.origin===o?'selected':''}>${o}</option>`).join('')}</select>
+            <select id="sf-sort" class="select" style="width:auto;">
+              <option value="updated" ${streamFilters.sort==='updated'?'selected':''}>Sort: Updated</option>
+              <option value="newest" ${streamFilters.sort==='newest'?'selected':''}>Sort: Newest</option>
+              <option value="title" ${streamFilters.sort==='title'?'selected':''}>Sort: Title</option>
+              <option value="links" ${streamFilters.sort==='links'?'selected':''}>Sort: Most Linked</option>
+            </select>
+            <button id="sf-star" class="btn btn-sm ${streamFilters.starred?'btn-primary':''}" type="button">★ Only</button>
+            <button id="sf-view" class="btn btn-sm" type="button">${streamFilters.view==='grid'?'☰ List':'⊞ Grid'}</button>
+          </div>
+          <div style="display:flex; gap:5px; overflow-x:auto; padding-bottom:2px;">
+            <button class="chip ${streamFilters.cat==='all'?'active':''}" data-sfcat="all">All (${state.ideas.length})</button>
+            ${state.categories.map(c => {
+              const cnt = state.ideas.filter(i => i.categoryId === c.id).length;
+              return `<button class="chip ${streamFilters.cat===c.id?'active':''}" data-sfcat="${c.id}"><span class="dot" style="background:${c.color};"></span>${c.icon} ${esc(c.name.split(' ')[0])} <span class="mono muted">${cnt}</span></button>`;
+            }).join('')}
+          </div>
+        </div>
+
+        <!-- IDEAS GRID OR LIST -->
+        ${list.length === 0 ? `<div class="card" style="text-align:center; padding:36px;"><p class="muted">No ideas match your current filters.</p></div>` :
+        streamFilters.view === 'grid' ? `
+          <div class="grid-3">
+            ${list.map(i => {
+              const c = catById(i.categoryId);
+              return `<article class="card card-hover idea-card" data-open="${i.id}">
+                <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
+                  <span class="pill" style="font-size:10px;"><span class="dot" style="background:${c.color};"></span>${c.icon} ${esc(c.name.split(' ')[0])}</span>
+                  <div class="quick-actions" onclick="event.stopPropagation()">
+                    <button class="icon-btn" data-qstar="${i.id}" title="Toggle Star">${i.starred?'★':'☆'}</button>
+                    <button class="icon-btn" data-qstat="${i.id}" title="Cycle Status">↻</button>
+                    <button class="icon-btn" data-qdel="${i.id}" title="Move to Trash" style="color:var(--danger);">🗑</button>
+                  </div>
+                </div>
+                <h3 class="serif" style="font-size:17px; font-weight:700; line-height:1.25;">${esc(i.title)}</h3>
+                <p class="muted" style="font-size:12.5px; flex:1;">${esc(i.body.slice(0,140))}${i.body.length>140?'…':''}</p>
+                <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:6px; padding-top:6px; border-top:1px solid var(--border); font-size:10.5px;" class="mono muted">
+                  <span style="color:${STATUS_COLORS[i.status]||'#64748B'}; font-weight:600;">${i.status}</span>
+                  <span>${i.era} · ${i.links?.length||0} links</span>
+                </div>
+              </article>`;
+            }).join('')}
+          </div>
+        ` : `
+          <div class="card" style="padding:6px 12px; overflow-x:auto;">
+            <table style="width:100%; border-collapse:collapse; font-size:13px;">
+              <thead><tr style="border-bottom:1px solid var(--border); color:var(--muted); font-size:11px;" class="mono">
+                <th style="text-align:left; padding:8px;">Title</th><th style="text-align:left; padding:8px;">Category</th>
+                <th style="text-align:left; padding:8px;">Status</th><th style="text-align:left; padding:8px;">Era</th><th style="text-align:right; padding:8px;">Actions</th>
+              </tr></thead>
+              <tbody>
+                ${list.map(i => {
+                  const c = catById(i.categoryId);
+                  return `<tr style="border-bottom:1px solid var(--border); cursor:pointer;" data-open="${i.id}">
+                    <td style="padding:8px; font-weight:600;">${i.starred?'★ ':''}${esc(i.title)}</td>
+                    <td style="padding:8px; color:${c.color}; font-size:12px;">${c.icon} ${esc(c.name.split(' ')[0])}</td>
+                    <td style="padding:8px; color:${STATUS_COLORS[i.status]}; font-size:12px;">${i.status}</td>
+                    <td style="padding:8px;" class="mono muted">${i.era}</td>
+                    <td style="padding:8px; text-align:right;" onclick="event.stopPropagation()">
+                      <button class="icon-btn" data-qdel="${i.id}" title="Move to Trash" style="color:var(--danger);">🗑</button>
+                    </td>
+                  </tr>`;
+                }).join('')}
+              </tbody>
+            </table>
+          </div>
+        `}
+      `;
+
+      // Composer listeners
+      const bodyEl = document.getElementById('dump-body');
+      const pill = document.getElementById('live-detect-pill');
+      function updateDetect() {
+        if (dumpCat !== 'auto') {
+          const c = catById(dumpCat);
+          pill.innerHTML = `Manual → ${c.icon} ${esc(c.name.split(' ')[0])}`;
+          return;
+        }
+        const txt = (document.getElementById('dump-title')?.value || '') + ' ' + bodyEl.value;
+        const d = detectCategory(txt);
+        const c = catById(d.catId);
+        pill.innerHTML = txt.trim() ? `Detected → <span class="dot" style="background:${c.color};"></span> ${esc(c.name.split(' ')[0])} (${d.confidence}%)` : 'Auto-Detect → Ready';
+      }
+      bodyEl.addEventListener('input', updateDetect);
+      bodyEl.addEventListener('keydown', e => { if ((e.metaKey||e.ctrlKey) && e.key==='Enter') { e.preventDefault(); document.getElementById('dump-submit').click(); } });
+      document.getElementById('dump-title')?.addEventListener('input', updateDetect);
+      updateDetect();
+
+      document.getElementById('dm-single').addEventListener('click', () => { dumpMode = 'single'; renderStreamView(); });
+      document.getElementById('dm-bulk').addEventListener('click', () => { dumpMode = 'bulk'; renderStreamView(); });
+      document.getElementById('dump-cat').addEventListener('change', e => { dumpCat = e.target.value; updateDetect(); });
+      document.getElementById('dump-status').addEventListener('change', e => { dumpStatus = e.target.value; });
+      document.getElementById('dump-origin').addEventListener('change', e => { dumpOrigin = e.target.value; });
+      document.getElementById('dump-star')?.addEventListener('click', () => { dumpStar = !dumpStar; renderStreamView(); });
+
+      document.getElementById('dump-submit').addEventListener('click', async () => {
+        const raw = bodyEl.value.trim();
+        const titleIn = document.getElementById('dump-title')?.value.trim() || '';
+        if (!raw && !titleIn) return showToast('Write a thought first!');
+        if (dumpMode === 'single') {
+          const title = titleIn || raw.split('\n')[0].slice(0, 72);
+          const body = titleIn ? raw : raw.split('\n').slice(1).join('\n').trim() || raw;
+          const catId = dumpCat === 'auto' ? detectCategory(title + ' ' + body).catId : dumpCat;
+          const tags = (document.getElementById('dump-tags')?.value || '').split(',').map(s=>s.trim()).filter(Boolean);
+          const ref = document.getElementById('dump-ref')?.value.trim() || '';
+          const idea = {
+            id: 'i_' + Date.now(), title, body, categoryId: catId, tags,
+            status: dumpStatus, era: 'New Live', origin: dumpOrigin,
+            starred: dumpStar, ref, links: [], updatedAt: new Date().toISOString()
+          };
+          await persistIdea(idea);
+          dumpStar = false;
+          renderStreamView();
+          showToast(`Saved to ${catById(catId).name}!`);
+        } else {
+          const lines = raw.split('\n').map(l => l.replace(/^[-*•\d.)]+\s*/, '').trim()).filter(Boolean);
+          const box = document.getElementById('bulk-preview');
+          box.innerHTML = `<div class="card" style="background:var(--surface-2); padding:12px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+              <strong>Parsed ${lines.length} ideas</strong>
+              <button id="bulk-add-all" class="btn btn-sm btn-primary" type="button">Add All ${lines.length}</button>
+            </div>
+            <div style="display:flex; flex-direction:column; gap:6px;">
+              ${lines.map((l, idx) => {
+                const d = detectCategory(l);
+                return `<div style="display:flex; gap:8px; align-items:center; justify-content:space-between; font-size:12px;">
+                  <span style="flex:1; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${esc(l)}</span>
+                  <select class="select" style="width:auto; padding:3px 6px; font-size:11px;" data-bcat="${idx}">
+                    ${state.categories.map(c => `<option value="${c.id}" ${c.id===d.catId?'selected':''}>${esc(c.name)}</option>`).join('')}
+                  </select>
+                </div>`;
+              }).join('')}
+            </div>
+          </div>`;
+          document.getElementById('bulk-add-all').addEventListener('click', async () => {
+            for (let idx = 0; idx < lines.length; idx++) {
+              const sel = box.querySelector(`[data-bcat="${idx}"]`);
+              await persistIdea({
+                id: 'b_' + Date.now() + '_' + idx, title: lines[idx].slice(0, 80), body: lines[idx],
+                categoryId: sel.value, tags: ['bulk'], status: dumpStatus, era: 'New Live',
+                origin: dumpOrigin, starred: false, ref: '', links: [], updatedAt: new Date().toISOString()
+              });
+            }
+            renderStreamView();
+            showToast(`Added ${lines.length} ideas!`);
+          });
+        }
+      });
+
+      // Voice dictation
+      const mic = document.getElementById('mic-btn');
+      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SR) {
+        mic.title = 'Voice dictation not supported in this browser';
+        mic.addEventListener('click', () => showToast('Voice dictation is not supported in this browser.'));
+      } else {
+        let rec = null, on = false;
+        mic.addEventListener('click', () => {
+          if (on && rec) { rec.stop(); return; }
+          rec = new SR(); rec.lang = 'en-US';
+          rec.onstart = () => { on = true; mic.classList.add('mic-recording'); mic.textContent = '● Listening'; };
+          rec.onend = () => { on = false; mic.classList.remove('mic-recording'); mic.textContent = '🎤 Voice'; };
+          rec.onresult = e => { bodyEl.value += (bodyEl.value ? ' ' : '') + e.results[0][0].transcript; updateDetect(); };
+          rec.start();
+        });
+      }
+
+      // Filters
+      document.getElementById('stat-trash').addEventListener('click', () => switchTab('backup'));
+      document.getElementById('sf-q').addEventListener('input', e => { streamFilters.q = e.target.value; renderStreamView(); });
+      document.getElementById('sf-status').addEventListener('change', e => { streamFilters.status = e.target.value; renderStreamView(); });
+      document.getElementById('sf-origin').addEventListener('change', e => { streamFilters.origin = e.target.value; renderStreamView(); });
+      document.getElementById('sf-sort').addEventListener('change', e => { streamFilters.sort = e.target.value; renderStreamView(); });
+      document.getElementById('sf-star').addEventListener('click', () => { streamFilters.starred = !streamFilters.starred; renderStreamView(); });
+      document.getElementById('sf-view').addEventListener('click', () => { streamFilters.view = streamFilters.view==='grid'?'list':'grid'; renderStreamView(); });
+      main.querySelectorAll('[data-sfcat]').forEach(b => b.addEventListener('click', () => { streamFilters.cat = b.dataset.sfcat; renderStreamView(); }));
+      main.querySelectorAll('[data-open]').forEach(el => el.addEventListener('click', () => openDrawer(el.dataset.open)));
+      main.querySelectorAll('[data-qstar]').forEach(b => b.addEventListener('click', async () => {
+        const i = state.ideas.find(x => x.id === b.dataset.qstar); if (!i) return;
+        i.starred = !i.starred; await persistIdea(i); renderStreamView();
+      }));
+      main.querySelectorAll('[data-qstat]').forEach(b => b.addEventListener('click', async () => {
+        const i = state.ideas.find(x => x.id === b.dataset.qstat); if (!i) return;
+        i.status = STATUSES[(STATUSES.indexOf(i.status) + 1) % STATUSES.length];
+        await persistIdea(i); renderStreamView();
+      }));
+      main.querySelectorAll('[data-qdel]').forEach(b => b.addEventListener('click', () => moveIdeaToTrash(b.dataset.qdel)));
+    }
+
+    /* -------------------------------------------------------------------
+       VIEW 2: CONSTELLATION (INTERACTIVE HTML5 CANVAS + 4 LAYOUTS)
+       ------------------------------------------------------------------- */
+    function stopCanvasLoop() { if (cRAF) { cancelAnimationFrame(cRAF); cRAF = null; } }
+
+    function initConstellationGraph() {
+      cEdges = computeEdges(cEdgeMode);
+      const deg = {};
+      state.ideas.forEach(i => deg[i.id] = 0);
+      cEdges.forEach(e => { deg[e.source] = (deg[e.source]||0)+1; deg[e.target] = (deg[e.target]||0)+1; });
+      const old = {};
+      cNodes.forEach(n => old[n.id] = { x: n.x, y: n.y });
+      cNodes = state.ideas.map((idea, idx) => {
+        const ang = (idx / Math.max(1, state.ideas.length)) * Math.PI * 2;
+        return {
+          id: idea.id, idea, deg: deg[idea.id] || 0,
+          x: old[idea.id]?.x ?? 450 + Math.cos(ang)*220,
+          y: old[idea.id]?.y ?? 300 + Math.sin(ang)*160,
+          vx: 0, vy: 0,
+          r: Math.min(13, 5 + (deg[idea.id]||0)*0.45 + (idea.starred?2.5:0))
+        };
+      });
+    }
+
+    function renderConstellationView() {
+      const main = document.getElementById('main-content');
+      main.innerHTML = `
+        <div class="constellation-shell" id="c-shell">
+          <canvas id="constellation-canvas"></canvas>
+          <div class="canvas-hud-top">
+            <div class="hud-glass">
+              <input id="c-search" class="input" style="width:145px; padding:4px 8px; font-size:12px;" placeholder="Highlight star…" value="${esc(cSearch)}" />
+              ${[['galaxy','Galaxy Force'],['islands','Category Islands'],['eras','Era Rings'],['status','Status Flow']].map(([id,l]) =>
+                `<button class="btn btn-xs ${cLayout===id?'btn-primary':''}" data-clay="${id}">${l}</button>`
+              ).join('')}
+            </div>
+            <div class="hud-glass">
+              <select id="c-edgemode" class="select" style="width:auto; padding:3px 6px; font-size:11px;">
+                <option value="all" ${cEdgeMode==='all'?'selected':''}>Edges: All</option>
+                <option value="explicit" ${cEdgeMode==='explicit'?'selected':''}>Edges: Explicit</option>
+                <option value="tags" ${cEdgeMode==='tags'?'selected':''}>Edges: Tags</option>
+                <option value="none" ${cEdgeMode==='none'?'selected':''}>Edges: None</option>
+              </select>
+              <button class="btn btn-xs" id="c-reset">Reset Cam</button>
+              <button class="btn btn-xs btn-primary" id="c-drop">+ Drop Idea</button>
+            </div>
+          </div>
+          <div class="canvas-hud-bottom">
+            <div class="hud-glass" style="max-width:78%; overflow-x:auto;">
+              <button class="chip ${cCatFilter==='all'?'active':''}" style="padding:2px 8px; font-size:10.5px;" data-ccat="all">All</button>
+              ${state.categories.map(c => `<button class="chip ${cCatFilter===c.id?'active':''}" style="padding:2px 8px; font-size:10.5px;" data-ccat="${c.id}"><span class="dot" style="background:${c.color};"></span>${c.icon}</button>`).join('')}
+            </div>
+            <div class="hud-glass">
+              <button class="btn btn-xs" id="c-zin">+</button>
+              <button class="btn btn-xs" id="c-zout">−</button>
+            </div>
+          </div>
+        </div>
+      `;
+
+      const canvas = document.getElementById('constellation-canvas');
+      const shell = document.getElementById('c-shell');
+      const ctx = canvas.getContext('2d');
+      const tip = document.getElementById('node-tooltip');
+      let W = 800, H = 560;
+
+      function resize() {
+        const rect = shell.getBoundingClientRect();
+        W = Math.max(300, rect.width); H = Math.max(400, rect.height);
+        const dpr = window.devicePixelRatio || 1;
+        canvas.width = W * dpr; canvas.height = H * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+      resize();
+      initConstellationGraph();
+
+      const toWorld = (sx, sy) => ({ x: (sx - W/2 - cPanX)/cZoom + W/2, y: (sy - H/2 - cPanY)/cZoom + H/2 });
+
+      function layoutTarget(n, idx) {
+        const cx = W/2, cy = H/2;
+        if (cLayout === 'islands') {
+          const ci = Math.max(0, state.categories.findIndex(c => c.id === n.idea.categoryId));
+          const ang = (ci / Math.max(1, state.categories.length)) * Math.PI * 2 - Math.PI / 2;
+          return { tx: cx + Math.cos(ang)*Math.min(W,H)*0.35, ty: cy + Math.sin(ang)*Math.min(W,H)*0.35 };
+        }
+        if (cLayout === 'eras') {
+          const ei = Math.max(0, ERAS.indexOf(n.idea.era));
+          const rad = 55 + ei * Math.min(W,H)*0.072;
+          return { tx: cx + Math.cos(idx*2.39996)*rad, ty: cy + Math.sin(idx*2.39996)*rad };
+        }
+        if (cLayout === 'status') {
+          const si = Math.max(0, STATUSES.indexOf(n.idea.status));
+          return { tx: (W / (STATUSES.length + 1)) * (si + 1), ty: cy };
+        }
+        const ci = Math.max(0, state.categories.findIndex(c => c.id === n.idea.categoryId));
+        const ang = (ci / Math.max(1, state.categories.length)) * Math.PI * 2;
+        return { tx: cx + Math.cos(ang)*140, ty: cy + Math.sin(ang)*115 };
+      }
+
+      function tick() {
+        const dark = state.theme === 'dark';
+        for (let i = 0; i < cNodes.length; i++) {
+          const a = cNodes[i];
+          if (a === cDrag) continue;
+          const { tx, ty } = layoutTarget(a, i);
+          a.vx += (tx - a.x) * (cLayout==='galaxy'?0.008:0.025);
+          a.vy += (ty - a.y) * (cLayout==='galaxy'?0.008:0.025);
+          for (let j = i + 1; j < cNodes.length; j++) {
+            const b = cNodes[j];
+            const dx = b.x - a.x, dy = b.y - a.y;
+            const d = Math.hypot(dx, dy) || 1;
+            if (d < 30) {
+              const f = (30 - d) * 0.06;
+              a.vx -= (dx/d)*f; a.vy -= (dy/d)*f;
+              if (b !== cDrag) { b.vx += (dx/d)*f; b.vy += (dy/d)*f; }
+            }
+          }
+          a.vx *= 0.84; a.vy *= 0.84; a.x += a.vx; a.y += a.vy;
+        }
+
+        ctx.clearRect(0, 0, W, H);
+        ctx.save();
+        ctx.translate(W/2 + cPanX, H/2 + cPanY);
+        ctx.scale(cZoom, cZoom);
+        ctx.translate(-W/2, -H/2);
+
+        if (cLayout === 'islands') {
+          state.categories.forEach((c, ci) => {
+            const ang = (ci / Math.max(1, state.categories.length)) * Math.PI * 2 - Math.PI / 2;
+            const cx = W/2 + Math.cos(ang)*Math.min(W,H)*0.35;
+            const cy = H/2 + Math.sin(ang)*Math.min(W,H)*0.35;
+            ctx.fillStyle = c.color + '15';
+            ctx.beginPath(); ctx.arc(cx, cy, 52, 0, Math.PI*2); ctx.fill();
+            ctx.fillStyle = c.color; ctx.font = '700 11px Inter, sans-serif';
+            ctx.textAlign = 'center'; ctx.fillText(c.name.split(' ')[0], cx, cy - 58); ctx.textAlign = 'start';
+          });
+        } else if (cLayout === 'status') {
+          STATUSES.forEach((st, si) => {
+            const x = (W/(STATUSES.length+1))*(si+1);
+            ctx.fillStyle = STATUS_COLORS[st]; ctx.font = '700 11px Inter, sans-serif';
+            ctx.textAlign = 'center'; ctx.fillText(st.toUpperCase(), x, 72); ctx.textAlign = 'start';
+          });
+        }
+
+        const nmap = {};
+        cNodes.forEach(n => nmap[n.id] = n);
+        cEdges.forEach(e => {
+          const a = nmap[e.source], b = nmap[e.target];
+          if (!a || !b) return;
+          const active = cHover && (e.source === cHover || e.target === cHover);
+          if (cHover && !active) return;
+          ctx.strokeStyle = active ? (dark?'#EDE8DF':'#1E1B18') : (e.explicit ? (dark?'rgba(245,158,11,0.40)':'rgba(194,107,39,0.42)') : (dark?'rgba(154,163,181,0.14)':'rgba(30,27,24,0.08)'));
+          ctx.lineWidth = active ? 2 : (e.explicit ? 1.2 : 0.7);
+          ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+        });
+
+        const q = cSearch.toLowerCase();
+        cNodes.forEach(n => {
+          const c = catById(n.idea.categoryId);
+          const dim = (cCatFilter !== 'all' && n.idea.categoryId !== cCatFilter) || (q && !n.idea.title.toLowerCase().includes(q));
+          ctx.globalAlpha = dim ? 0.14 : 1;
+          if (n.idea.starred || n.id === cHover || (q && !dim)) {
+            ctx.fillStyle = c.color + '44';
+            ctx.beginPath(); ctx.arc(n.x, n.y, n.r + 6, 0, Math.PI*2); ctx.fill();
+          }
+          ctx.fillStyle = c.color;
+          ctx.beginPath(); ctx.arc(n.x, n.y, n.r, 0, Math.PI*2); ctx.fill();
+          ctx.strokeStyle = dark ? '#0E1117' : '#FFFFFF'; ctx.lineWidth = 1.5; ctx.stroke();
+          if (n.idea.starred || n.id === cHover) {
+            ctx.fillStyle = dark ? '#EDE8DF' : '#1E1B18';
+            ctx.font = '600 10px Inter, sans-serif';
+            ctx.fillText(n.idea.title.slice(0,26), n.x + n.r + 4, n.y + 3);
+          }
+        });
+        ctx.globalAlpha = 1;
+        ctx.restore();
+        cRAF = requestAnimationFrame(tick);
+      }
+
+      canvas.addEventListener('pointerdown', e => {
+        const rect = canvas.getBoundingClientRect();
+        const pt = toWorld(e.clientX - rect.left, e.clientY - rect.top);
+        const hit = cNodes.find(n => Math.hypot(n.x - pt.x, n.y - pt.y) < n.r + 6);
+        if (hit) cDrag = hit; else cPanning = true;
+        cLast = { x: e.clientX, y: e.clientY };
+      });
+      canvas.addEventListener('pointermove', e => {
+        const rect = canvas.getBoundingClientRect();
+        if (cDrag) { const pt = toWorld(e.clientX-rect.left, e.clientY-rect.top); cDrag.x = pt.x; cDrag.y = pt.y; return; }
+        if (cPanning) { cPanX += e.clientX - cLast.x; cPanY += e.clientY - cLast.y; cLast = { x: e.clientX, y: e.clientY }; return; }
+        const pt = toWorld(e.clientX-rect.left, e.clientY-rect.top);
+        const hit = cNodes.find(n => Math.hypot(n.x - pt.x, n.y - pt.y) < n.r + 6);
+        cHover = hit ? hit.id : null;
+        if (hit) {
+          const c = catById(hit.idea.categoryId);
+          tip.style.display = 'block';
+          tip.style.left = Math.min(window.innerWidth-290, e.clientX+14)+'px';
+          tip.style.top = Math.min(window.innerHeight-120, e.clientY+14)+'px';
+          tip.innerHTML = `<div style="font-weight:700;">${esc(hit.idea.title)}</div><div style="color:${c.color}; font-size:11px;">${c.icon} ${esc(c.name)} · ${hit.idea.status} · ${hit.deg} links</div>`;
+        } else tip.style.display = 'none';
+      });
+      canvas.addEventListener('pointerup', e => {
+        if (cDrag && Math.hypot(e.clientX - cLast.x, e.clientY - cLast.y) < 5) openDrawer(cDrag.id);
+        cDrag = null; cPanning = false;
+      });
+      canvas.addEventListener('wheel', e => { e.preventDefault(); cZoom = Math.max(0.45, Math.min(2.6, cZoom*(e.deltaY<0?1.1:0.9))); }, { passive:false });
+
+      main.querySelectorAll('[data-clay]').forEach(b => b.addEventListener('click', () => { cLayout = b.dataset.clay; renderConstellationView(); }));
+      main.querySelectorAll('[data-ccat]').forEach(b => b.addEventListener('click', () => { cCatFilter = b.dataset.ccat; renderConstellationView(); }));
+      document.getElementById('c-search').addEventListener('input', e => { cSearch = e.target.value; });
+      document.getElementById('c-edgemode').addEventListener('change', e => { cEdgeMode = e.target.value; cEdges = computeEdges(cEdgeMode); });
+      document.getElementById('c-reset').addEventListener('click', () => { cZoom = 1; cPanX = 0; cPanY = 0; });
+      document.getElementById('c-zin').addEventListener('click', () => { cZoom = Math.min(2.6, cZoom*1.18); });
+      document.getElementById('c-zout').addEventListener('click', () => { cZoom = Math.max(0.45, cZoom*0.85); });
+      document.getElementById('c-drop').addEventListener('click', () => {
+        document.getElementById('drop-modal').classList.add('open');
+        document.getElementById('dm-title').value = '';
+        document.getElementById('dm-body').value = '';
+      });
+      tick();
+    }
+
+    document.getElementById('dm-body').addEventListener('input', e => {
+      const d = detectCategory(e.target.value);
+      document.getElementById('dm-auto-hint').textContent = `Auto-detect → ${catById(d.catId).name} (${d.confidence}%)`;
+    });
+    document.getElementById('dm-cancel').addEventListener('click', () => document.getElementById('drop-modal').classList.remove('open'));
+    document.getElementById('dm-save').addEventListener('click', async () => {
+      const body = document.getElementById('dm-body').value.trim();
+      const title = document.getElementById('dm-title').value.trim() || body.slice(0, 72);
+      if (!title) return;
+      const d = detectCategory(title + ' ' + body);
+      await persistIdea({
+        id: 's_' + Date.now(), title, body: body || title, categoryId: d.catId,
+        tags: ['constellation'], status: 'Raw', era: 'New Live', origin: 'Live Dump',
+        starred: true, ref: '', links: [], updatedAt: new Date().toISOString()
+      });
+      document.getElementById('drop-modal').classList.remove('open');
+      renderConstellationView();
+      showToast(`Dropped into ${catById(d.catId).name}!`);
+    });
+
+    /* -------------------------------------------------------------------
+       VIEW 3: VAULTS & KANBAN (DRAG & DROP BY CATEGORY OR STATUS)
+       ------------------------------------------------------------------- */
+    function renderKanbanView() {
+      const main = document.getElementById('main-content');
+      const cols = kanbanGroup === 'category'
+        ? state.categories.map(c => ({ id: c.id, label: `${c.icon} ${c.name}`, color: c.color, items: state.ideas.filter(i => i.categoryId === c.id) }))
+        : STATUSES.map(s => ({ id: s, label: s, color: STATUS_COLORS[s], items: state.ideas.filter(i => i.status === s) }));
+
+      main.innerHTML = `
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; margin-bottom:14px;">
+          <div>
+            <h1 class="serif" style="font-size:28px; font-weight:700;">Vaults &amp; Kanban</h1>
+            <p class="muted" style="font-size:13px;">Drag cards across columns to reassign instantly in Firestore.</p>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button class="btn btn-sm ${kanbanGroup==='category'?'btn-primary':''}" id="kb-cat">By Category</button>
+            <button class="btn btn-sm ${kanbanGroup==='status'?'btn-primary':''}" id="kb-stat">By Status</button>
+            <button class="btn btn-sm btn-primary" id="kb-manage-cats">Manage Categories</button>
+          </div>
+        </div>
+        <div class="kanban-board">
+          ${cols.map(col => `
+            <div class="kanban-col" data-kcol="${col.id}">
+              <div style="display:flex; justify-content:space-between; align-items:center; padding:2px 4px;">
+                <strong style="font-size:12.5px; color:${col.color};">${esc(col.label)}</strong>
+                <span class="mono muted" style="font-size:11px;">${col.items.length}</span>
+              </div>
+              <div class="kanban-cards">
+                ${col.items.map(it => `<div class="k-card" draggable="true" data-kcard="${it.id}">
+                  <div style="font-weight:600; font-size:12px;">${it.starred?'★ ':''}${esc(it.title)}</div>
+                  <div class="mono muted" style="font-size:10px; margin-top:4px;">${it.era} · ${it.links?.length||0} links</div>
+                </div>`).join('')}
+              </div>
+              <button class="btn btn-xs" style="width:100%;" data-kadd="${col.id}" type="button">+ Add here</button>
+            </div>
+          `).join('')}
+        </div>
+      `;
+
+      document.getElementById('kb-cat').addEventListener('click', () => { kanbanGroup = 'category'; renderKanbanView(); });
+      document.getElementById('kb-stat').addEventListener('click', () => { kanbanGroup = 'status'; renderKanbanView(); });
+      document.getElementById('kb-manage-cats').addEventListener('click', openCategoryManager);
+
+      let draggedId = null;
+      main.querySelectorAll('[data-kcard]').forEach(el => {
+        el.addEventListener('click', () => openDrawer(el.dataset.kcard));
+        el.addEventListener('dragstart', () => { draggedId = el.dataset.kcard; });
+      });
+      main.querySelectorAll('[data-kcol]').forEach(col => {
+        col.addEventListener('dragover', e => { e.preventDefault(); col.classList.add('drag-over'); });
+        col.addEventListener('dragleave', () => col.classList.remove('drag-over'));
+        col.addEventListener('drop', async e => {
+          e.preventDefault(); col.classList.remove('drag-over');
+          if (!draggedId) return;
+          const idea = state.ideas.find(x => x.id === draggedId); if (!idea) return;
+          if (kanbanGroup === 'category' && idea.categoryId !== col.dataset.kcol) {
+            idea.categoryId = col.dataset.kcol; await persistIdea(idea); renderKanbanView();
+            showToast(`Moved to ${catById(col.dataset.kcol).name}`);
+          } else if (kanbanGroup === 'status' && idea.status !== col.dataset.kcol) {
+            idea.status = col.dataset.kcol; await persistIdea(idea); renderKanbanView();
+            showToast(`Status → ${col.dataset.kcol}`);
+          }
+        });
+      });
+      main.querySelectorAll('[data-kadd]').forEach(b => b.addEventListener('click', () => {
+        if (kanbanGroup === 'category') dumpCat = b.dataset.kadd;
+        else dumpStatus = b.dataset.kadd;
+        switchTab('stream');
+        setTimeout(() => document.getElementById('dump-body')?.focus(), 50);
+      }));
+    }
+
+    /* -------------------------------------------------------------------
+       VIEW 4: VISUALS & INSIGHTS (LIVE SVG CHARTS)
+       ------------------------------------------------------------------- */
+    function renderVisualsView() {
+      const main = document.getElementById('main-content');
+      const tot = Math.max(1, state.ideas.length);
+      const edges = computeEdges('explicit');
+      const avgLinks = (edges.length * 2 / tot).toFixed(1);
+      const orphaned = state.ideas.filter(i => i.status === 'Raw' && !(i.links?.length)).length;
+      const evergreens = state.ideas.filter(i => i.status === 'Evergreen').length;
+      const starred = state.ideas.filter(i => i.starred).length;
+
+      // Status Donut
+      const sCounts = STATUSES.map(s => ({ s, n: state.ideas.filter(i => i.status === s).length }));
+      const circ = 2 * Math.PI * 34;
+      let off = 0;
+      const donutSegs = sCounts.map(x => {
+        const len = (x.n / tot) * circ;
+        const g = `<circle cx="48" cy="48" r="34" fill="none" stroke="${STATUS_COLORS[x.s]}" stroke-width="12" stroke-dasharray="${len} ${circ}" stroke-dashoffset="-${off}" transform="rotate(-90 48 48)"/>`;
+        off += len; return g;
+      }).join('');
+
+      // Tag cloud
+      const tFreq = {};
+      state.ideas.forEach(i => (i.tags || []).forEach(t => { tFreq[t] = (tFreq[t]||0)+1; }));
+      const topTags = Object.entries(tFreq).sort((a,b)=>b[1]-a[1]).slice(0,28);
+
+      main.innerHTML = `
+        <h1 class="serif" style="font-size:28px; font-weight:700; margin-bottom:4px;">Visuals &amp; Insights</h1>
+        <p class="muted" style="font-size:13px; margin-bottom:16px;">Every chart recomputes live from all ${state.ideas.length} ideas and ${edges.length} explicit links.</p>
+
+        <div class="grid-4" style="margin-bottom:16px;">
+          <div class="card"><div class="mono muted" style="font-size:10px;">AVG LINKS / IDEA</div><div class="mono" style="font-size:26px; font-weight:700;">${avgLinks}</div></div>
+          <div class="card"><div class="mono muted" style="font-size:10px;">ORPHANED RAW NOTES</div><div class="mono" style="font-size:26px; font-weight:700; color:#F59E0B;">${orphaned}</div></div>
+          <div class="card"><div class="mono muted" style="font-size:10px;">EVERGREEN RATIO</div><div class="mono" style="font-size:26px; font-weight:700; color:#10B981;">${Math.round(evergreens/tot*100)}%</div></div>
+          <div class="card"><div class="mono muted" style="font-size:10px;">STARRED FOCUS</div><div class="mono" style="font-size:26px; font-weight:700; color:#8B5CF6;">${starred}</div></div>
+        </div>
+
+        <div class="grid-2" style="margin-bottom:16px;">
+          <div class="card">
+            <div class="mono muted" style="font-size:10px; margin-bottom:10px;">CATEGORY DISTRIBUTION (CLICK TO FILTER)</div>
+            <div style="display:flex; flex-direction:column; gap:8px;">
+              ${state.categories.map(c => {
+                const n = state.ideas.filter(i => i.categoryId === c.id).length;
+                return `<div style="cursor:pointer;" data-vcat="${c.id}">
+                  <div style="display:flex; justify-content:space-between; font-size:12px; margin-bottom:2px;">
+                    <span>${c.icon} ${esc(c.name)}</span><span class="mono muted">${n}</span>
+                  </div>
+                  <div style="height:7px; border-radius:999px; background:var(--surface-3); overflow:hidden;">
+                    <div style="height:100%; width:${Math.min(100,(n/tot)*320)}%; background:${c.color}; border-radius:999px;"></div>
+                  </div>
+                </div>`;
+              }).join('')}
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="mono muted" style="font-size:10px; margin-bottom:10px;">ERA / CAPTURE TIMELINE</div>
+            <svg viewBox="0 0 420 220" style="width:100%; height:auto;">
+              ${ERAS.map((e, i) => {
+                const n = state.ideas.filter(x => x.era === e).length;
+                const h = Math.min(155, n * 3.4);
+                const x = 14 + i * 67;
+                return `<rect x="${x}" y="${182-h}" width="44" height="${h}" rx="7" fill="var(--accent)" opacity="0.86"/>
+                  <text x="${x+22}" y="${174-h}" text-anchor="middle" font-size="11" font-weight="700" fill="var(--ink)" font-family="JetBrains Mono, monospace">${n}</text>
+                  <text x="${x+22}" y="202" text-anchor="middle" font-size="9" fill="var(--muted)">${e}</text>`;
+              }).join('')}
+            </svg>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card" style="display:flex; align-items:center; gap:20px;">
+            <svg viewBox="0 0 96 96" width="118" height="118" style="flex-shrink:0;">
+              ${donutSegs}
+              <text x="48" y="53" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink)" font-family="JetBrains Mono, monospace">${state.ideas.length}</text>
+            </svg>
+            <div style="display:flex; flex-direction:column; gap:5px; font-size:12px;">
+              <div class="mono muted" style="font-size:10px;">STATUS BREAKDOWN</div>
+              ${sCounts.map(x => `<span><span class="dot" style="background:${STATUS_COLORS[x.s]};"></span> ${x.s}: <strong>${x.n}</strong></span>`).join('')}
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="mono muted" style="font-size:10px; margin-bottom:10px;">INTERACTIVE TAG CLOUD</div>
+            <div style="display:flex; flex-wrap:wrap; gap:6px;">
+              ${topTags.map(([t, c]) => `<span class="chip" style="font-size:${Math.min(17,11+c*0.8)}px;" data-vtag="${esc(t)}">#${esc(t)} <span class="mono muted">${c}</span></span>`).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+
+      main.querySelectorAll('[data-vcat]').forEach(el => el.addEventListener('click', () => { streamFilters.cat = el.dataset.vcat; switchTab('stream'); }));
+      main.querySelectorAll('[data-vtag]').forEach(el => el.addEventListener('click', () => { streamFilters.q = el.dataset.vtag; switchTab('stream'); }));
+    }
+
+    /* -------------------------------------------------------------------
+       VIEW 5: TRASH & BACKUP
+       ------------------------------------------------------------------- */
+    function renderBackupView() {
+      const main = document.getElementById('main-content');
+      main.innerHTML = `
+        <h1 class="serif" style="font-size:28px; font-weight:700; margin-bottom:14px;">Trash, Sync &amp; Backup</h1>
+
+        <div class="grid-2" style="margin-bottom:16px;">
+          <div class="card">
+            <div class="mono muted" style="font-size:10px; margin-bottom:6px;">OFFLINE EXPORT &amp; IMPORT</div>
+            <p class="muted" style="font-size:12.5px; margin-bottom:12px;">Export your entire Brain Dump as portable JSON or formatted Markdown (.md) for offline reading without internet.</p>
+            <div style="display:flex; flex-wrap:wrap; gap:8px;">
+              <button class="btn btn-sm btn-primary" id="bk-json-exp">Export JSON</button>
+              <button class="btn btn-sm" id="bk-md-exp">Export Categorized .md</button>
+              <button class="btn btn-sm" id="bk-json-imp">Import JSON</button>
+              <input id="bk-file" type="file" accept="application/json" style="display:none;" />
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="mono muted" style="font-size:10px; margin-bottom:6px;">FIREBASE CLOUD SYNC</div>
+            <div style="font-size:13px; margin-bottom:8px;">Status: <strong>${esc(document.getElementById('sync-label').textContent)}</strong></div>
+            <div class="muted" style="font-size:12px; margin-bottom:12px;">Account: ${currentUser ? (currentUser.isAnonymous ? 'Guest Session' : esc(currentUser.email || currentUser.uid)) : 'Local only'}</div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button class="btn btn-sm" id="bk-auth-btn">${currentUser && !currentUser.isAnonymous ? 'Manage Account' : 'Sign in to Sync'}</button>
+              <button class="btn btn-sm btn-danger" id="bk-reset">Reset to Seed Archive</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+            <h2 class="serif" style="font-size:21px;">Trash (${state.trash.length})</h2>
+            ${state.trash.length ? `<button class="btn btn-sm btn-danger" id="bk-empty-trash">Empty Trash</button>` : ''}
+          </div>
+          ${state.trash.length === 0 ? `<p class="muted" style="font-size:13px;">Trash is empty.</p>` : `
+            <div style="display:flex; flex-direction:column; gap:8px;">
+              ${state.trash.map(t => `
+                <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; padding:10px; background:var(--surface-2); border:1px solid var(--border); border-radius:10px;">
+                  <div>
+                    <div style="font-weight:700; font-size:13.5px;">${esc(t.title)}</div>
+                    <div class="mono muted" style="font-size:10.5px;">${esc(catById(t.categoryId).name)} · deleted</div>
+                  </div>
+                  <div style="display:flex; gap:6px;">
+                    <button class="btn btn-xs" data-restore="${t.id}">Restore</button>
+                    <button class="btn btn-xs btn-danger" data-kill="${t.id}">Delete Forever</button>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          `}
+        </div>
+      `;
+
+      document.getElementById('bk-auth-btn').addEventListener('click', openAuthModal);
+      document.getElementById('bk-json-exp').addEventListener('click', () => {
+        const blob = new Blob([JSON.stringify({ ideas: state.ideas, categories: state.categories, trash: state.trash }, null, 2)], { type: 'application/json' });
+        const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'nana-brain-dump-backup.json'; a.click();
+        showToast('Exported JSON backup!');
+      });
+      document.getElementById('bk-md-exp').addEventListener('click', () => {
+        const md = state.categories.map(c => {
+          const items = state.ideas.filter(i => i.categoryId === c.id);
+          return `## ${c.icon} ${c.name} (${items.length})\n\n` + items.map(i => `### ${i.title}\n- Status: ${i.status} | Era: ${i.era} | Origin: ${i.origin}\n- Tags: ${(i.tags||[]).join(', ')}\n\n${i.body}\n`).join('\n');
+        }).join('\n---\n\n');
+        const blob = new Blob([md], { type: 'text/markdown' });
+        const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'nana-brain-dump-offline.md'; a.click();
+        showToast('Exported categorized Markdown (.md)!');
+      });
+      document.getElementById('bk-json-imp').addEventListener('click', () => document.getElementById('bk-file').click());
+      document.getElementById('bk-file').addEventListener('change', e => {
+        const f = e.target.files[0]; if (!f) return;
+        const r = new FileReader();
+        r.onload = async () => {
+          try {
+            const p = JSON.parse(r.result);
+            if (Array.isArray(p.categories)) for (const c of p.categories) await persistCategory(c);
+            if (Array.isArray(p.ideas)) for (const i of p.ideas) await persistIdea(i);
+            showToast('Imported JSON backup!');
+            renderBackupView();
+          } catch { showToast('Invalid JSON file.'); }
+        };
+        r.readAsText(f); e.target.value = '';
+      });
+      document.getElementById('bk-reset').addEventListener('click', () => {
+        openConfirmModal('Reset to Curated Seed Archive?', 'This will restore the 108 seed ideas and 10 categories.', 'Reset Seeds', async () => {
+          state.categories = structuredClone(SEED_CATEGORIES);
+          state.ideas = structuredClone(SEED_IDEAS);
+          state.trash = [];
+          saveLocalFallback();
+          if (currentUser && db) {
+            const batch = writeBatch(db);
+            SEED_CATEGORIES.forEach(c => batch.set(userDoc('categories', c.id), c));
+            SEED_IDEAS.forEach(i => batch.set(userDoc('ideas', i.id), i));
+            await batch.commit();
+          }
+          renderActiveTab();
+          showToast('Reset to 108 curated seed ideas!');
+        });
+      });
+      document.getElementById('bk-empty-trash')?.addEventListener('click', () => {
+        openConfirmModal('Empty Trash Forever?', `Permanently delete all ${state.trash.length} items in Trash?`, 'Empty Trash', async () => {
+          for (const t of [...state.trash]) await deleteForever(t.id);
+        });
+      });
+      main.querySelectorAll('[data-restore]').forEach(b => b.addEventListener('click', () => restoreFromTrash(b.dataset.restore)));
+      main.querySelectorAll('[data-kill]').forEach(b => b.addEventListener('click', () => {
+        openConfirmModal('Delete Forever?', 'This cannot be undone.', 'Delete Forever', () => deleteForever(b.dataset.kill));
+      }));
+    }
+
+    /* -------------------------------------------------------------------
+       SLIDE-OVER FULL EDIT DRAWER
+       ------------------------------------------------------------------- */
+    function openDrawer(ideaId) {
+      const idea = state.ideas.find(x => x.id === ideaId); if (!idea) return;
+      const drawer = document.getElementById('idea-drawer');
+      const body = document.getElementById('drawer-body');
+      const tagsStr = (idea.tags || []).join(', ');
+      const linked = (idea.links || []).map(id => state.ideas.find(x => x.id === id)).filter(Boolean);
+
+      body.innerHTML = `
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <span class="mono muted" style="font-size:10.5px;">EDIT IDEA · ${esc(idea.origin)}</span>
+          <button class="btn btn-sm" id="dr-close" type="button">Close</button>
+        </div>
+        <input id="dr-title" class="input serif" style="font-size:19px; font-weight:700;" value="${esc(idea.title)}" />
+        <textarea id="dr-body" class="textarea" style="min-height:130px;">${esc(idea.body)}</textarea>
+        <div class="grid-2">
+          <select id="dr-cat" class="select">${state.categories.map(c=>`<option value="${c.id}" ${idea.categoryId===c.id?'selected':''}>${c.icon} ${esc(c.name)}</option>`).join('')}</select>
+          <select id="dr-stat" class="select">${STATUSES.map(s=>`<option value="${s}" ${idea.status===s?'selected':''}>${s}</option>`).join('')}</select>
+        </div>
+        <div class="grid-2">
+          <select id="dr-era" class="select">${ERAS.map(e=>`<option value="${e}" ${idea.era===e?'selected':''}>${e}</option>`).join('')}</select>
+          <button id="dr-star" class="btn btn-sm ${idea.starred?'btn-primary':''}" type="button">${idea.starred?'★ Starred':'☆ Star'}</button>
+        </div>
+        <input id="dr-tags" class="input" placeholder="tags, comma-separated" value="${esc(tagsStr)}" />
+        <input id="dr-ref" class="input" placeholder="Notebook page or URL ref…" value="${esc(idea.ref||'')}" />
+
+        <div style="border-top:1px solid var(--border); padding-top:10px;">
+          <div class="mono muted" style="font-size:10px; margin-bottom:6px;">RELATED LINKS (${linked.length})</div>
+          <div style="display:flex; flex-wrap:wrap; gap:5px; margin-bottom:8px;">
+            ${linked.map(l => `<span class="chip" style="font-size:11px; padding:3px 8px;">
+              <span data-drjump="${l.id}">${esc(l.title.slice(0,22))}</span>
+              <span data-drunlink="${l.id}" style="color:var(--danger); margin-left:4px;">×</span>
+            </span>`).join('')}
+          </div>
+          <div style="display:flex; gap:6px;">
+            <select id="dr-link-sel" class="select" style="font-size:11.5px;">
+              <option value="">+ Link another idea…</option>
+              ${state.ideas.filter(x=>x.id!==idea.id).map(x=>`<option value="${x.id}">${esc(x.title.slice(0,42))}</option>`).join('')}
+            </select>
+            <button id="dr-link-btn" class="btn btn-sm" type="button">Link</button>
+          </div>
+        </div>
+
+        <div style="margin-top:auto; display:flex; justify-content:space-between; gap:8px; padding-top:12px; border-top:1px solid var(--border);">
+          <div style="display:flex; gap:6px;">
+            <button id="dr-del" class="btn btn-sm btn-danger" type="button">Trash</button>
+            <button id="dr-dup" class="btn btn-sm" type="button">Duplicate</button>
+          </div>
+          <button id="dr-save" class="btn btn-primary" type="button">Save Changes</button>
+        </div>
+      `;
+      drawer.classList.add('open');
+
+      document.getElementById('dr-close').addEventListener('click', () => drawer.classList.remove('open'));
+      document.getElementById('dr-star').addEventListener('click', e => {
+        idea.starred = !idea.starred;
+        e.target.classList.toggle('btn-primary', idea.starred);
+        e.target.textContent = idea.starred ? '★ Starred' : '☆ Star';
+      });
+      document.getElementById('dr-link-btn').addEventListener('click', async () => {
+        const tgt = document.getElementById('dr-link-sel').value; if (!tgt) return;
+        idea.links = Array.from(new Set([...(idea.links||[]), tgt]));
+        await persistIdea(idea); openDrawer(idea.id); showToast('Link added to Constellation!');
+      });
+      body.querySelectorAll('[data-drunlink]').forEach(el => el.addEventListener('click', async () => {
+        idea.links = (idea.links||[]).filter(id => id !== el.dataset.drunlink);
+        await persistIdea(idea); openDrawer(idea.id);
+      }));
+      body.querySelectorAll('[data-drjump]').forEach(el => el.addEventListener('click', () => openDrawer(el.dataset.drjump)));
+      document.getElementById('dr-dup').addEventListener('click', async () => {
+        await persistIdea({ ...idea, id: 'dup_'+Date.now(), title: idea.title + ' (copy)', updatedAt: new Date().toISOString() });
+        drawer.classList.remove('open'); renderActiveTab(); showToast('Duplicated idea!');
+      });
+      document.getElementById('dr-del').addEventListener('click', () => { drawer.classList.remove('open'); moveIdeaToTrash(idea.id); });
+      document.getElementById('dr-save').addEventListener('click', async () => {
+        idea.title = document.getElementById('dr-title').value.trim() || idea.title;
+        idea.body = document.getElementById('dr-body').value.trim();
+        idea.categoryId = document.getElementById('dr-cat').value;
+        idea.status = document.getElementById('dr-stat').value;
+        idea.era = document.getElementById('dr-era').value;
+        idea.tags = document.getElementById('dr-tags').value.split(',').map(s=>s.trim()).filter(Boolean);
+        idea.ref = document.getElementById('dr-ref').value.trim();
+        await persistIdea(idea);
+        drawer.classList.remove('open'); renderActiveTab(); showToast('Changes saved!');
+      });
+    }
+    document.getElementById('idea-drawer').addEventListener('click', e => { if (e.target.id === 'idea-drawer') e.target.classList.remove('open'); });
+
+    /* -------------------------------------------------------------------
+       CATEGORY MANAGER MODAL
+       ------------------------------------------------------------------- */
+    function openCategoryManager() {
+      const modal = document.getElementById('cat-modal');
+      const body = document.getElementById('cat-modal-body');
+      body.innerHTML = `
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <h3 class="serif" style="font-size:22px;">Category Manager</h3>
+          <button class="btn btn-sm" id="cm-close">Close</button>
+        </div>
+        <div style="display:flex; flex-direction:column; gap:8px; max-height:300px; overflow-y:auto;">
+          ${state.categories.map(c => `
+            <div style="display:flex; flex-wrap:wrap; gap:6px; align-items:center; padding:8px; background:var(--surface-2); border:1px solid var(--border); border-radius:10px;">
+              <input class="input" style="width:46px; padding:4px; text-align:center;" value="${esc(c.icon)}" data-cicon="${c.id}" />
+              <input type="color" class="input" style="width:40px; padding:2px;" value="${esc(c.color)}" data-ccol="${c.id}" />
+              <input class="input" style="flex:1; min-width:130px; padding:4px 8px;" value="${esc(c.name)}" data-cname="${c.id}" />
+              <button class="btn btn-xs btn-primary" data-csave="${c.id}">Save</button>
+              <button class="btn btn-xs btn-danger" data-cdel="${c.id}">Del</button>
+            </div>
+          `).join('')}
+        </div>
+        <hr style="border:none; border-top:1px solid var(--border);" />
+        <div style="font-weight:700; font-size:13px;">Add New Category</div>
+        <div style="display:flex; gap:6px; flex-wrap:wrap;">
+          <input id="nc-icon" class="input" style="width:52px;" value="✨" />
+          <input id="nc-color" type="color" class="input" style="width:44px; padding:2px;" value="#8B5CF6" />
+          <input id="nc-name" class="input" style="flex:1;" placeholder="Category name…" />
+        </div>
+        <input id="nc-kws" class="input" placeholder="Auto-categorize keywords, comma-separated…" />
+        <div style="display:flex; justify-content:flex-end;">
+          <button id="nc-add" class="btn btn-primary btn-sm">+ Create Category</button>
+        </div>
+      `;
+      modal.classList.add('open');
+      document.getElementById('cm-close').addEventListener('click', () => modal.classList.remove('open'));
+      body.querySelectorAll('[data-csave]').forEach(b => b.addEventListener('click', async () => {
+        const c = catById(b.dataset.csave);
+        c.icon = body.querySelector(`[data-cicon="${c.id}"]`).value.trim() || c.icon;
+        c.color = body.querySelector(`[data-ccol="${c.id}"]`).value;
+        c.name = body.querySelector(`[data-cname="${c.id}"]`).value.trim() || c.name;
+        await persistCategory(c); renderActiveTab(); showToast('Category updated!');
+      }));
+      body.querySelectorAll('[data-cdel]').forEach(b => b.addEventListener('click', async () => {
+        if (state.categories.length <= 1) return showToast('Keep at least one category.');
+        const id = b.dataset.cdel;
+        const fallback = state.categories.find(x => x.id !== id);
+        for (const i of state.ideas.filter(x => x.categoryId === id)) { i.categoryId = fallback.id; await persistIdea(i); }
+        state.categories = state.categories.filter(x => x.id !== id);
+        saveLocalFallback();
+        if (currentUser && db) await deleteDoc(userDoc('categories', id)).catch(()=>{});
+        openCategoryManager(); renderActiveTab(); showToast(`Merged ideas into ${fallback.name}`);
+      }));
+      document.getElementById('nc-add').addEventListener('click', async () => {
+        const name = document.getElementById('nc-name').value.trim(); if (!name) return;
+        await persistCategory({
+          id: 'cat_' + Date.now(), name,
+          icon: document.getElementById('nc-icon').value.trim() || '✨',
+          color: document.getElementById('nc-color').value,
+          description: '',
+          keywords: document.getElementById('nc-kws').value.split(',').map(s=>s.trim()).filter(Boolean)
+        });
+        openCategoryManager(); renderActiveTab(); showToast('Category created!');
+      });
+    }
+
+    /* -------------------------------------------------------------------
+       AUTHENTICATION MODAL
+       ------------------------------------------------------------------- */
+    function openAuthModal() {
+      const modal = document.getElementById('auth-modal');
+      const body = document.getElementById('auth-modal-body');
+      const signedIn = currentUser && !currentUser.isAnonymous;
+      body.innerHTML = signedIn ? `
+        <h3 class="serif" style="font-size:21px;">Cloud Sync Account</h3>
+        <p class="muted" style="font-size:13px;">Signed in as <strong>${esc(currentUser.email || currentUser.displayName || currentUser.uid)}</strong></p>
+        <div class="mono muted" style="font-size:11px;">UID: ${esc(currentUser.uid)}</div>
+        <div style="display:flex; justify-content:space-between; margin-top:8px;">
+          <button class="btn btn-sm" id="au-close">Close</button>
+          <button class="btn btn-sm btn-danger" id="au-out">Sign Out</button>
+        </div>
+      ` : `
+        <h3 class="serif" style="font-size:21px;">Sign in to Sync Across Devices</h3>
+        <p class="muted" style="font-size:12.5px;">Sync all ideas, categories, and links live between phone and laptop via Firebase Firestore.</p>
+        <button class="btn btn-primary" id="au-google" type="button">Continue with Google</button>
+        <div style="text-align:center;" class="mono muted">or email</div>
+        <input id="au-email" class="input" type="email" placeholder="Email address" />
+        <input id="au-pass" class="input" type="password" placeholder="Password (6+ chars)" />
+        <div style="display:flex; gap:8px; justify-content:space-between;">
+          <button class="btn btn-sm" id="au-login" type="button">Sign In</button>
+          <button class="btn btn-sm btn-primary" id="au-signup" type="button">Create Account</button>
+        </div>
+        <button class="btn btn-sm" id="au-close" type="button">Stay in Guest Mode</button>
+      `;
+      modal.classList.add('open');
+      document.getElementById('au-close').addEventListener('click', () => modal.classList.remove('open'));
+      document.getElementById('au-out')?.addEventListener('click', async () => { await signOut(auth); modal.classList.remove('open'); showToast('Signed out.'); });
+      document.getElementById('au-google')?.addEventListener('click', async () => {
+        try { await signInWithPopup(auth, new GoogleAuthProvider()); modal.classList.remove('open'); showToast('Signed in with Google!'); }
+        catch (e) { showToast(e.message || 'Google sign-in unavailable.'); }
+      });
+      document.getElementById('au-login')?.addEventListener('click', async () => {
+        try { await signInWithEmailAndPassword(auth, document.getElementById('au-email').value, document.getElementById('au-pass').value); modal.classList.remove('open'); showToast('Signed in!'); }
+        catch (e) { showToast(e.message || 'Sign-in failed.'); }
+      });
+      document.getElementById('au-signup')?.addEventListener('click', async () => {
+        try { await createUserWithEmailAndPassword(auth, document.getElementById('au-email').value, document.getElementById('au-pass').value); modal.classList.remove('open'); showToast('Account created & synced!'); }
+        catch (e) { showToast(e.message || 'Sign-up failed.'); }
+      });
+    }
+
+    /* -------------------------------------------------------------------
+       COMMAND PALETTE (CMD/CTRL+K OR '/')
+       ------------------------------------------------------------------- */
+    function openCommandPalette() {
+      const modal = document.getElementById('cmd-modal');
+      const body = document.getElementById('cmd-modal-body');
+      body.innerHTML = `
+        <input id="cp-in" class="input" placeholder="Search ideas or jump to view…" autofocus />
+        <div id="cp-list" style="display:flex; flex-direction:column; gap:4px; max-height:320px; overflow-y:auto;"></div>
+      `;
+      modal.classList.add('open');
+      const inp = document.getElementById('cp-in');
+      const list = document.getElementById('cp-list');
+      function render(q) {
+        const ql = q.toLowerCase();
+        const actions = [
+          { label: '✦ New Brain Dump', run: () => { switchTab('stream'); setTimeout(()=>document.getElementById('dump-body')?.focus(),40); } },
+          { label: '✧ Open Constellation Map', run: () => switchTab('constellation') },
+          { label: '▤ Open Vaults & Kanban', run: () => switchTab('kanban') },
+          { label: '◐ Open Visuals & Insights', run: () => switchTab('visuals') },
+          { label: 'Manage Categories', run: openCategoryManager },
+          { label: 'Toggle Theme (Light / Dark)', run: () => document.getElementById('theme-btn').click() }
+        ].filter(a => !ql || a.label.toLowerCase().includes(ql));
+        const ideas = state.ideas.filter(i => !ql || i.title.toLowerCase().includes(ql) || i.body.toLowerCase().includes(ql)).slice(0, 8);
+        list.innerHTML = actions.map((a,i)=>`<button class="btn btn-sm" style="justify-content:flex-start;" data-cact="${i}">${esc(a.label)}</button>`).join('') +
+          ideas.map(it => `<button class="btn btn-sm" style="justify-content:flex-start;" data-cidea="${it.id}"><span>${catById(it.categoryId).icon} ${esc(it.title)}</span></button>`).join('');
+        list.querySelectorAll('[data-cact]').forEach(b => b.addEventListener('click', () => { modal.classList.remove('open'); actions[b.dataset.cact].run(); }));
+        list.querySelectorAll('[data-cidea]').forEach(b => b.addEventListener('click', () => { modal.classList.remove('open'); openDrawer(b.dataset.cidea); }));
+      }
+      inp.addEventListener('input', e => render(e.target.value));
+      render('');
+      setTimeout(() => inp.focus(), 40);
+    }
+    document.getElementById('cmd-btn').addEventListener('click', openCommandPalette);
+    document.getElementById('cmd-modal').addEventListener('click', e => { if (e.target.id === 'cmd-modal') e.target.classList.remove('open'); });
+    document.getElementById('cat-modal').addEventListener('click', e => { if (e.target.id === 'cat-modal') e.target.classList.remove('open'); });
+    document.getElementById('auth-modal').addEventListener('click', e => { if (e.target.id === 'auth-modal') e.target.classList.remove('open'); });
+    document.getElementById('confirm-modal').addEventListener('click', e => { if (e.target.id === 'confirm-modal') e.target.classList.remove('open'); });
+
+    document.addEventListener('keydown', e => {
+      const tag = (e.target.tagName || '').toLowerCase();
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); openCommandPalette(); return; }
+      if (e.key === 'Escape') {
+        document.querySelectorAll('.modal-backdrop, .drawer-backdrop').forEach(el => el.classList.remove('open'));
+        return;
+      }
+      if (['input','textarea','select'].includes(tag)) return;
+      if (e.key === '/') { e.preventDefault(); openCommandPalette(); }
+      if (e.key.toLowerCase() === 'n') { switchTab('stream'); setTimeout(()=>document.getElementById('dump-body')?.focus(),40); }
+    });
+
+    window.addEventListener('online', () => setSyncStatus(currentUser && !currentUser.isAnonymous ? 'synced' : 'guest'));
+    window.addEventListener('offline', () => setSyncStatus('offline'));
+
+    initFirebase();
+  </script>
+</body>
+</html>
